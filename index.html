@@ -408,7 +408,10 @@ try{GOAL={...GOAL,...JSON.parse(localStorage.getItem("plan2027goal")||"{}")}}cat
 try{CMP=JSON.parse(localStorage.getItem("plan2027cmp")||"[]");if(!Array.isArray(CMP))CMP=[]}catch(e){CMP=[]}
 const saveA=()=>{try{localStorage.setItem("plan2027abl",JSON.stringify(ABL))}catch(e){}};
 const saveX=()=>{try{localStorage.setItem("plan2027goal",JSON.stringify(GOAL));localStorage.setItem("plan2027cmp",JSON.stringify(CMP))}catch(e){}};
-try{view=localStorage.getItem("plan2027tab")||"season";if(!["season","find","cmp","more"].includes(view))view="season"}catch(e){}
+try{view=localStorage.getItem("plan2027tab")||"season";if(!["season","find","cmp","more"].includes(view))view="season";
+}catch(e){}
+try{history.replaceState({v:view},"")}catch(e){}
+window.addEventListener("popstate",e=>{const s=e.state||{};if(!$("#sh").hidden&&!s.sh){closeSheet(1);return}if(!$("#pst").hidden&&!s.ps){closePoster(1);return}if(s.v&&s.v!==view)go(s.v,1)});
 
 function plan(){
   const r={},custom=[];
@@ -643,11 +646,12 @@ function poster(mode){
     empty=`아직 완주한 대회가 없어요.<br>대회를 마치면 대회를 눌러 <b>완주</b>로 바꾸고<br>기록과 목표를 적어보세요.`;
   }
   el.innerHTML=`<button type="button" class="px" id="pstx" aria-label="닫기">×</button><div class="ph">${head2}</div><div class="pl${fin?" fin":""}" id="pl">${m.length?rows:`<div class="pe">${empty}</div>`}</div>${foot}<p class="pm">${MOTTO()}</p>`;
+  if(el.hidden&&!(history.state&&history.state.ps))history.pushState({v:view,ps:1},"");
   el.hidden=false;document.body.style.overflow="hidden";
   const pl=$("#pl"),fit=(a,b)=>{let f=a;pl.style.setProperty("--pf",f+"px");while(f>b&&pl.scrollHeight>pl.clientHeight+1){f-=.5;pl.style.setProperty("--pf",f+"px")}return pl.scrollHeight<=pl.clientHeight+1};
   if(!fit(19,12)){pl.classList.add("cp");if(!fit(15,10)){pl.classList.add("c2");fit(13,7)}}
 }
-function closePoster(){$("#pst").hidden=true;document.body.style.overflow=""}
+function closePoster(fp){if($("#pst").hidden)return;$("#pst").hidden=true;document.body.style.overflow="";if(!fp&&history.state&&history.state.ps)history.back()}
 
 
 
@@ -838,7 +842,7 @@ function more(){
 }
 
 /* ---------- sheet ---------- */
-function openSheet(r){
+function openSheet(r){if(!(history.state&&history.state.sh))history.pushState({v:view,sh:1},"");
   cur=r;const isNew=!r.id,C=clash();
   const t=today(),dd=r.d?days(t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate(),r.d):null;
   const inp=(k,lab,w,type,ph)=>`<label class="${w?"w":""}">${lab}<input name="${k}" ${type==="n"?'type="number" inputmode="decimal" step="any"':type==="d"?'type="date"':""} value="${esc(r[k]??"")}" placeholder="${ph||""}"></label>`;
@@ -864,7 +868,7 @@ function openSheet(r){
   $("#sh").hidden=false;document.body.style.overflow="hidden";
   if($("#wx"))wxLoad(r,$("#wx"));else gearFill(r);
 }
-function closeSheet(){$("#sh").hidden=true;document.body.style.overflow="";cur=null;render()}
+function closeSheet(fp){const was=!$("#sh").hidden;$("#sh").hidden=true;document.body.style.overflow="";cur=null;render();if(was&&!fp&&history.state&&history.state.sh)history.back()}
 function field(t){
   if(!cur||!cur.id||!t.name)return;const k=t.name;let v=t.value.trim();
   if(k==="km"||k==="el")v=v===""?"":+v;
@@ -909,7 +913,7 @@ function render(){
   for(const v of["season","find","cmp","more"])$("#v-"+v).hidden=v!==view;
   if(view==="season")season();else if(view==="find")find();else if(view==="cmp")cmpView();else more();
 }
-function go(v){view=v;try{localStorage.setItem("plan2027tab",v)}catch(e){}render();window.scrollTo(0,v==="find"?$("main").offsetTop:0)}
+function go(v,fp){if(!fp&&v!==view)history.pushState({v},"");view=v;try{localStorage.setItem("plan2027tab",v)}catch(e){}render();window.scrollTo(0,v==="find"?$("main").offsetTop:0)}
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button,polygon,circle[data-id]");if(!t)return;
