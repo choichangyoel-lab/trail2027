@@ -1,0 +1,16 @@
+{
+  "name": "트레일 시즌 2027",
+  "short_name": "트레일 시즌",
+  "description": "2027 트레일러닝 대회 일정에서 내 시즌을 짜는 플래너",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17324a",
+  "theme_color": "#17324a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
