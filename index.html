@@ -216,6 +216,8 @@ nav.tabs button[aria-selected=true] svg{color:var(--rib)}
 .alert.x{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
 .alert.w{background:color-mix(in srgb,var(--amb) 18%,transparent);color:var(--warn)}
 .golink.gpx{background:var(--forest,#123128);color:#fff;border-color:transparent;margin-top:-6px}.golink.gpx small{opacity:.7;font-weight:600}.golink.off{color:var(--mute);border-style:dashed;margin-top:-6px;font-weight:600}
+.wxsrc{font-size:11px;line-height:1.55;color:var(--mute);opacity:.85;margin:8px 0 0}.wxsrc a{color:inherit}
+.terms{margin:26px 4px 0;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);text-align:center}.terms .tm{font:700 12px/1 var(--num);letter-spacing:.18em;color:var(--mute);margin:0 0 10px}.terms .tq{font-size:15px;font-weight:800;color:var(--ink);line-height:1.5;margin:0 0 6px}.terms .td{font-size:12.5px;color:var(--mute);line-height:1.65;margin:0}.terms .td a{color:inherit}
 .credit{text-align:center;font:500 11px/1 var(--num);letter-spacing:.2em;color:var(--mute);opacity:.55;margin:22px 0 4px}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 18px}.calt{display:flex;gap:10px;align-items:center;margin-bottom:12px;color:var(--plan)}.calt div{display:flex;flex-direction:column;color:var(--ink)}.calt b{font-size:16px}.calt span{font-size:13px;color:var(--mute)}.calc .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calc .btn:disabled{opacity:.45}.calw{font-size:13px;color:var(--warn);margin:10px 0 0;line-height:1.5}.golink.calone{width:100%;font:inherit;font-weight:700;margin-top:-6px}
 .golink.yt{margin-top:-6px}
@@ -422,7 +424,9 @@ details[open] summary::after{content:"–"}
 #bell[hidden]{display:none}#bell b{font:800 13px var(--num)}
 #rg{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-start;justify-content:center;padding:calc(56px + env(safe-area-inset-top)) 14px 14px;background:#0b1a14b8}
 #rg[hidden]{display:none}
-#rg .box{width:100%;max-width:460px;max-height:calc(100dvh - 80px);overflow:auto;background:var(--paper);border-radius:22px;padding:16px 14px 12px;box-shadow:0 20px 50px #0007;transition:transform .2s ease;touch-action:pan-x}
+#rg .box{width:100%;max-width:460px;max-height:calc(100vh - 90px - env(safe-area-inset-top));max-height:calc(100dvh - 90px - env(safe-area-inset-top));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper);border-radius:22px;padding:16px 14px 0;box-shadow:0 20px 50px #0007;transition:transform .2s ease;touch-action:pan-y}
+#rg .grab,#rg .hd{touch-action:none}
+@media (max-height:760px){#rg{padding-top:calc(14px + env(safe-area-inset-top))}#rg .box{max-height:calc(100vh - 28px - env(safe-area-inset-top));max-height:calc(100dvh - 28px - env(safe-area-inset-top));padding-top:12px}#rg .hd{margin-bottom:8px}#rg .it{padding:10px;margin-bottom:7px}#rg ol{gap:3px;margin-top:6px}#rg .nm{margin-top:5px}}
 #rg .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:-4px auto 12px}
 #rg .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 #rg .hd .ic{width:40px;height:40px;border-radius:12px;background:var(--forest);display:grid;place-items:center;color:#fff;flex:none}
@@ -443,7 +447,7 @@ details[open] summary::after{content:"–"}
 #rg .go{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-weight:800;color:var(--forest);font-size:14px}
 :root[data-skin=xmas] #rg .go{color:#1f6b4f}
 #rg .off{font-size:12px;color:var(--mute);font-weight:600;padding:6px 0 0;display:block;margin:0 0 0 auto}
-#rg .ft{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px}
+#rg .ft{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px;position:sticky;bottom:0;background:var(--paper);padding:8px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 12px -8px var(--paper)}
 #rg .ft button{min-height:48px;border-radius:13px;font-weight:800;font-size:15px}
 #rg .ft .x{color:var(--mute);background:var(--card);border:1px solid var(--line)}#rg .ft .ok{background:var(--rib);color:#fff}
 @media (prefers-color-scheme:dark){#rg .go{color:#8fd1b4}}
@@ -843,8 +847,8 @@ function wxHTML(r,x,compact){
   if(x.none)return head+`<p class="wxn">대회 위치가 없어요. 위치를 정하면 예보와 예년 날씨가 나와요.</p>`;
   if(x.past)return head+`<p class="wxn">이미 지난 대회예요.</p>`;
   const elv=x.elev!=null?`<p class="wxn">기준 고도 약 ${Math.round(x.elev)}m 날씨예요. 산 위는 1,000m 올라갈 때마다 약 6° 낮아져요.${x.old?" (인터넷이 안 돼서 예전에 받은 날씨)":""}</p>`:"";
-  if(x.kind==="fc")return head+`<div class="wxd">${x.days.map(d=>{const[ic,tx]=WC(d.c);return `<div><span class="ic" aria-hidden="true">${ic}</span>${md(d.d)} (${wkd(d.d)})<b><span class="lo">${Math.round(d.lo)}°</span> / <span class="hi">${Math.round(d.hi)}°</span></b>${tx}<br>비 ${d.pp??"-"}% · ${d.ps!=null?r1(d.ps)+"mm":""}<br>바람 ${Math.round(d.w||0)}km/h</div>`}).join("")}</div>${elv}`;
-  return head+`<div class="wxd"><div>예년 최저<b class="lo">${Math.round(x.lo)}°</b>가장 추운 날 ${Math.round(x.min)}°</div><div>예년 최고<b class="hi">${Math.round(x.hi)}°</b>가장 더운 날 ${Math.round(x.max)}°</div><div>비 온 날<b>${x.rain}/${x.n}</b>최근 ${x.yrs}년 같은 날짜</div></div><p class="wxn">대회 2주 전부터 실제 예보로 바뀌어요. 최대 바람 ${Math.round(x.w)}km/h.</p>${elv}`;
+  if(x.kind==="fc")return head+`<div class="wxd">${x.days.map(d=>{const[ic,tx]=WC(d.c);return `<div><span class="ic" aria-hidden="true">${ic}</span>${md(d.d)} (${wkd(d.d)})<b><span class="lo">${Math.round(d.lo)}°</span> / <span class="hi">${Math.round(d.hi)}°</span></b>${tx}<br>비 ${d.pp??"-"}% · ${d.ps!=null?r1(d.ps)+"mm":""}<br>바람 ${Math.round(d.w||0)}km/h</div>`}).join("")}</div>${elv}<p class="wxsrc">예보는 참고용이에요. 산 날씨는 빠르게 바뀌니 출발 전 기상청·대회 공지를 꼭 확인하세요.<br>날씨 정보 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · CC BY 4.0</p>`;
+  return head+`<div class="wxd"><div>예년 최저<b class="lo">${Math.round(x.lo)}°</b>가장 추운 날 ${Math.round(x.min)}°</div><div>예년 최고<b class="hi">${Math.round(x.hi)}°</b>가장 더운 날 ${Math.round(x.max)}°</div><div>비 온 날<b>${x.rain}/${x.n}</b>최근 ${x.yrs}년 같은 날짜</div></div><p class="wxn">대회 2주 전부터 실제 예보로 바뀌어요. 최대 바람 ${Math.round(x.w)}km/h.</p>${elv}<p class="wxsrc">예보는 참고용이에요. 산 날씨는 빠르게 바뀌니 출발 전 기상청·대회 공지를 꼭 확인하세요.<br>날씨 정보 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · CC BY 4.0</p>`;
 }
 const WXM={};
 async function wxLoad(r,box,compact){
@@ -1233,6 +1237,7 @@ function more(){
   <div class="panel"><h3>시즌 목표</h3><p>내 시즌의 기록 카드에 진행 막대로 보여요.</p><div class="fg"><label>100K급 완주 목표<input id="gk" type="number" inputmode="numeric" min="0" value="${GOAL.k}"></label><label>100M 완주 목표<input id="gm" type="number" inputmode="numeric" min="0" value="${GOAL.m}"></label></div></div>
   <div class="panel"><h3>홈 화면에 설치</h3><p>설치하면 앱처럼 열리고, 인터넷이 없는 산에서도 계획을 볼 수 있어요.</p>${instHTML()}</div>
   <div class="panel"><h3>대회 정보 출처</h3><p>일정은 @trailraceschedule 2026–2027 일정표(2026.12.11) 기준이에요. '2026 일정 기준'으로 표시된 대회는 2027 날짜가 아직 발표되지 않았어요. 접수 전 꼭 대회 공식 공지를 확인하세요.</p></div>
+  <div class="terms"><p class="tm">FOR RUNNERS, NOT FOR SALE</p><p class="tq">함께 달리는 사람들을 위해 만든<br>무료 비상업 앱이에요</p><p class="td">개인 용도로 자유롭게 쓰고 친구에게 나눠주세요.<br>판매하거나 광고를 붙이는 등 상업적으로 쓸 수 없어요.<br>대회 정보는 참고용이니 공식 홈페이지에서 확인하세요.<br>날씨 정보 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</p></div>
   <p class="credit">BY CHANGYOEL</p>`;
   $("#bktxt").value=JSON.stringify(plan());
 }
@@ -1379,7 +1384,7 @@ document.addEventListener("click",async e=>{
 });
 window.addEventListener("resize",()=>{if(view==="cmp")cmpView()});
 $("#rg").addEventListener("click",e=>{if(e.target.id==="rg")regClose()});
-(()=>{let y0=null,dy=0;const bx=$("#rgb");bx.addEventListener("touchstart",e=>{if(bx.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;bx.style.transition="none"},{passive:true});
+(()=>{let y0=null,dy=0;const bx=$("#rgb");bx.addEventListener("touchstart",e=>{if(bx.scrollTop>0||!e.target.closest(".grab,.hd"))return;y0=e.touches[0].clientY;dy=0;bx.style.transition="none"},{passive:true});
  bx.addEventListener("touchmove",e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);bx.style.transform=`translateY(${dy}px)`},{passive:true});
  bx.addEventListener("touchend",()=>{if(y0==null)return;bx.style.transition="";if(dy>90)regClose();else bx.style.transform="";y0=null})})();
 $("#sh").addEventListener("click",e=>{if(e.target.id==="sh")closeSheet()});
