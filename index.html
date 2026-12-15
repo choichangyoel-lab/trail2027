@@ -362,7 +362,7 @@ details[open] summary::after{content:"–"}
 <style>
 #pst .pl.fin{gap:.42em;justify-content:flex-start}
 #pst .fc{display:grid;grid-template-columns:3.9em 1fr auto;gap:.65em;align-items:center;background:#ffffff0d;border:1px solid #ffffff17;border-radius:.9em;padding:.42em}
-#pst .fph{position:relative;display:block;width:3.9em;height:3.9em;cursor:pointer}#pst .fph input{position:absolute;width:1px;height:1px;opacity:0}
+#pst .fph{position:relative;display:block;width:3.9em;height:3.9em;cursor:pointer;padding:0;border:0;background:none}#pst .fph input{position:absolute;width:1px;height:1px;opacity:0}
 #pst .fc img{width:3.9em;height:3.9em;border-radius:.62em;object-fit:cover;display:block}
 #pst .fph .cam{position:absolute;right:-.25em;bottom:-.25em;width:1.35em;height:1.35em;border-radius:50%;background:#e8336d;color:#fff;font:800 1em/1.3em var(--sans);text-align:center;box-shadow:0 0 0 2px #0d2a1f}
 #pst .ptip{margin:6px 0 0;font-size:12px;color:#9fbcaf;text-align:center}
@@ -704,7 +704,7 @@ function poster(mode){
     rows=m.map(r=>{const d=r.st==="DNF",h=hrs(r.rt),gh=hrs(r.goal),dif=!d&&h&&gh?h-gh:null,v=!d&&h&&num(r.km)?num(r.km)/h:0;
       const spec=[r.ev,num(r.km)?fmt(r.km)+"km":"",num(r.el)?fmt(r.el)+"m↑":""].filter(Boolean).map(esc).join(" · ");
       const big=d?(r.rk?esc(r.rk):"DNF"):esc(r.rt||"기록 없음"),small=d?(r.rt?esc(r.rt):"&nbsp;"):v?`${v.toFixed(1)} km/h`:"&nbsp;";
-      return `<div class="fc${d?" dnf":""}"><label class="fph" aria-label="${esc(r.n)} 사진 ${PH[r.id]?"바꾸기":"넣기"}"><img src="${phOf(r)}" alt="">${PH[r.id]?"":`<span class="cam" aria-hidden="true">+</span>`}<input type="file" accept="image/*" data-phid="${r.id}"></label><div class="fi"><div class="fn">${esc(r.n)}<small>${dSub(r).replace(/<\/?small>/g,"")}</small></div><div class="fs">${spec}</div>${dif!=null?`<div class="gd ${dif<=0?"ok":"ng"}">목표 ${esc(r.goal)} → ${dif<=0?kdur(dif)+" 단축":kdur(dif)+" 늦음"}</div>`:""}</div><div class="fr"><span class="ftag">${d?"DNF":"완주"}</span><b>${big}</b><small>${small}</small></div></div>`}).join("");
+      return `<div class="fc${d?" dnf":""}"><button type="button" class="fph" data-phpick="${r.id}" aria-label="${esc(r.n)} 사진 ${PH[r.id]?"바꾸기":"넣기"}"><img src="${phOf(r)}" alt="">${PH[r.id]?"":`<span class="cam" aria-hidden="true">+</span>`}</button><div class="fi"><div class="fn">${esc(r.n)}<small>${dSub(r).replace(/<\/?small>/g,"")}</small></div><div class="fs">${spec}</div>${dif!=null?`<div class="gd ${dif<=0?"ok":"ng"}">목표 ${esc(r.goal)} → ${dif<=0?kdur(dif)+" 단축":kdur(dif)+" 늦음"}</div>`:""}</div><div class="fr"><span class="ftag">${d?"DNF":"완주"}</span><b>${big}</b><small>${small}</small></div></div>`}).join("");
     foot=`<div class="pf p5"><div><b>${F.length}/${m.length}</b>완주</div><div><b>${fmt(Math.round(kmF))}</b>누적 km</div><div><b>${fmt(elF)}</b>누적 상승 m</div><div><b>${hm(th)||"0:00"}</b>레이스 시간</div><div><b>${avg?r1(avg):"–"}</b>평균 km/h</div></div>
     ${g.length||best?`<p class="ps">${[g.length?`목표 달성 <b>${gok}/${g.length}</b>`:"",best?`최고 점수 <b>${fmt(best)}</b>`:"",F.filter(big).length?`100K 이상 <b>${F.filter(big).length}</b>`:""].filter(Boolean).join(" · ")}</p>`:""}`;
     if(m.some(r=>!PH[r.id]))foot+=`<p class="ptip">사진을 누르면 사진첩에서 고를 수 있어요</p>`;
@@ -1024,7 +1024,7 @@ function openSheet(r){if(!(history.state&&history.state.sh))history.pushState({v
   ${isNew?`<h3 id="sht" style="margin:0 0 12px;font-size:21px">대회 직접 추가</h3><div class="fg" style="margin-bottom:14px">${inp("n","대회 이름",1,"","예: 우리 동네 트레일 30K")}${inp("d","시작일",0,"d")}${inp("e","종료일",0,"d")}</div>`:
   `<div class="sh-h"><h3 id="sht">${esc(r.n)}</h3>${dd!=null&&dd>=0?`<div class="dd">D-${dd}<small>${dd===0?"오늘":"남음"}</small></div>`:""}</div><div class="sub"><span>${rng(r)}</span><span>${esc(r.k)}</span><span>${r.c?"2027 날짜 확정":"2026 일정 기준"}</span></div>`}
   <div class="seg" role="group" aria-label="내 상태">${[...ST,"완주","DNF","드랍",""].map(s=>`<button type="button" class="s-${s}" data-s="${s}" aria-pressed="${(r.st||"")===s}">${s||"안 함"}</button>`).join("")}</div>
-  ${r.st==="완주"||r.st==="DNF"?`<div class="res${r.st==="DNF"?" dnf":""}"><div class="res-h">${r.st==="완주"?"내 완주 기록":"DNF 기록"}</div><div class="fg">${inp("rt",r.st==="완주"?"완주 기록":"멈춘 시간",0,"",r.st==="완주"?"12:31:05":"14:20:00")}${inp("rk",r.st==="완주"?"순위":"멈춘 지점",0,"",r.st==="완주"?"45 / 320":"62km CP4")}${r.st==="완주"?inp("sc","ITRA·UTMB 점수",0,"n","예: 520"):""}${inp("rv","한 줄 후기",r.st==="완주"?0:1,"","다음엔 초반 페이스 조절")}</div><div class="resx" id="resx">${resLine(r)}</div><div class="phx"><img src="${phOf(r)}" alt="대회 사진"><label>사진 ${PH[r.id]?"바꾸기":"넣기"}<input type="file" accept="image/*" id="phin"></label>${PH[r.id]?`<button type="button" id="phdel">사진 빼기</button>`:""}</div></div>`:""}
+  ${r.st==="완주"||r.st==="DNF"?`<div class="res${r.st==="DNF"?" dnf":""}"><div class="res-h">${r.st==="완주"?"내 완주 기록":"DNF 기록"}</div><div class="fg">${inp("rt",r.st==="완주"?"완주 기록":"멈춘 시간",0,"",r.st==="완주"?"12:31:05":"14:20:00")}${inp("rk",r.st==="완주"?"순위":"멈춘 지점",0,"",r.st==="완주"?"45 / 320":"62km CP4")}${r.st==="완주"?inp("sc","ITRA·UTMB 점수",0,"n","예: 520"):""}${inp("rv","한 줄 후기",r.st==="완주"?0:1,"","다음엔 초반 페이스 조절")}</div><div class="resx" id="resx">${resLine(r)}</div><div class="phx"><img src="${phOf(r)}" alt="대회 사진"><button type="button" data-phpick="${r.id}">사진 ${PH[r.id]?"바꾸기":"넣기"}</button>${PH[r.id]?`<button type="button" id="phdel">사진 빼기</button>`:""}</div></div>`:""}
   ${cl.length?`<div class="alert x">날짜가 겹쳐요: ${cl.map(x=>esc(x.n)).join(", ")}</div>`:""}
   ${g!=null&&g>=0&&g<14?`<div class="alert w">다음 대회까지 회복 기간이 ${g}일이에요.</div>`:""}
   ${r.cs&&r.cs.length?`<div class="cs-h">코스 선택</div><div class="cs">${r.cs.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${r.ev===c.n}"><b>${esc(c.n)}</b><span>${[num(c.km)?fmt(c.km)+"km":"",num(c.el)?fmt(c.el)+"m↑":"",c.tl?"제한 "+esc(c.tl):""].filter(Boolean).join("  ")||"정보 없음"}</span></button>`).join("")}</div>`:""}
@@ -1091,6 +1091,7 @@ function go(v,fp){if(!fp&&v!==view)history.pushState({v},"");view=v;try{localSto
 
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button,polygon,circle[data-id]");if(!t)return;
+  if(t.dataset.phpick){PHT=t.dataset.phpick;phPick.value="";phPick.click();return}
   if(t.dataset.v){go(t.dataset.v);return}
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.dataset.f){flt=t.dataset.f;find();return}
@@ -1147,7 +1148,7 @@ window.addEventListener("resize",()=>{if(view==="cmp")cmpView()});
 $("#sh").addEventListener("click",e=>{if(e.target.id==="sh")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lq"){e.preventDefault();$("#lqb").click();return}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#pst").hidden)closePoster();else if(!$("#sh").hidden)closeSheet()}});
-window.addEventListener("resize",()=>{if(!$("#pst").hidden)poster()});
+let pW=innerWidth;window.addEventListener("resize",()=>{if(innerWidth===pW)return;pW=innerWidth;if(!$("#pst").hidden)poster()});
 document.addEventListener("change",e=>{if(e.target.id==="ocrin"){const fs=[...(e.target.files||[])];e.target.value="";if(fs.length)ocrFiles(fs);}});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.oq;if(!k)return;const q=OQ.find(x=>String(x.k)===k);if(!q)return;const f=e.target.dataset.f,v=e.target.value;if(f==="tm")q.v.h=hrs(v)||null;else if(f==="km"||f==="el"||f==="hr")q.v[f]=v===""?null:num(v);else q.v[f]=v;if(f==="d")q.v.dGuess=0;e.target.classList.remove("miss")});
 function readURL(b){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>no(fr.error);fr.readAsDataURL(b)})}
@@ -1163,7 +1164,8 @@ async function photoTo(r,f){
   if(!savePH()){if(old)PH[r.id]=old;else delete PH[r.id];toast("폰 저장 공간이 부족해서 사진을 넣지 못했어요");return}
   toast(old?"사진을 바꿨어요":"사진을 넣었어요");if(!$("#pst").hidden)poster();else if(cur===r)openSheet(r);
 }
-document.addEventListener("change",e=>{const pid=e.target.dataset&&e.target.dataset.phid;if(!((e.target.id==="phin"&&cur)||pid))return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=pid?data.races.find(x=>String(x.id)===pid):cur;if(!r)return;photoTo(r,f).finally(()=>{try{e.target.value=""}catch(er){}})});
+let PHT=null;const phPick=document.createElement("input");phPick.type="file";phPick.accept="image/*";phPick.style.cssText="position:fixed;left:-9999px;width:1px;height:1px;opacity:0";document.body.appendChild(phPick);
+phPick.addEventListener("change",()=>{const f=phPick.files&&phPick.files[0];const r=data.races.find(x=>String(x.id)===String(PHT));if(f&&r)photoTo(r,f).finally(()=>{phPick.value=""});else phPick.value=""});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.gk;if(!k||!cur)return;const s=new Set(String(cur.gc||"").split(",").filter(Boolean));e.target.checked?s.add(k):s.delete(k);cur.gc=[...s].join(",");save();gearFill(cur)});
 document.addEventListener("input",e=>{
   if(e.target.dataset&&e.target.dataset.gk)return;
