@@ -1150,7 +1150,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#pst").hidde
 window.addEventListener("resize",()=>{if(!$("#pst").hidden)poster()});
 document.addEventListener("change",e=>{if(e.target.id==="ocrin"){const fs=[...(e.target.files||[])];e.target.value="";if(fs.length)ocrFiles(fs);}});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.oq;if(!k)return;const q=OQ.find(x=>String(x.k)===k);if(!q)return;const f=e.target.dataset.f,v=e.target.value;if(f==="tm")q.v.h=hrs(v)||null;else if(f==="km"||f==="el"||f==="hr")q.v[f]=v===""?null:num(v);else q.v[f]=v;if(f==="d")q.v.dGuess=0;e.target.classList.remove("miss")});
-document.addEventListener("change",e=>{const pid=e.target.dataset&&e.target.dataset.phid;if((e.target.id==="phin"&&cur)||pid){const f=e.target.files&&e.target.files[0];if(!f)return;const r=pid?data.races.find(x=>String(x.id)===pid):cur;if(!r)return;e.target.value="";u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),o=Math.min(360,s),c=document.createElement("canvas");c.width=c.height=o;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,o,o);URL.revokeObjectURL(u);PH[r.id]=c.toDataURL("image/jpeg",.78);if(!savePH()){delete PH[r.id];toast("폰 저장 공간이 부족해서 사진을 넣지 못했어요")}else toast("사진을 넣었어요");if(!$("#pst").hidden)poster();else openSheet(r)};im.onerror=()=>{URL.revokeObjectURL(u);toast("이 사진은 열 수 없어요. 다른 사진을 골라주세요")};im.src=u;return}});
+function readURL(b){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>no(fr.error);fr.readAsDataURL(b)})}
+function imgFrom(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error("decode"));im.src=src})}
+function loadHeic(){return new Promise((ok,no)=>{if(window.heic2any)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";s.onload=ok;s.onerror=()=>no(new Error("load"));document.head.appendChild(s)})}
+async function photoTo(r,f){
+  toast("사진을 넣는 중…");let im;
+  try{im=await imgFrom(await readURL(f))}catch(e){
+    if(/hei[cf]/i.test(f.type+f.name)||!f.type){try{await loadHeic();const jb=await heic2any({blob:f,toType:"image/jpeg",quality:.85});im=await imgFrom(await readURL(Array.isArray(jb)?jb[0]:jb))}catch(e2){toast("이 사진 형식은 열 수 없어요. 갤러리에서 JPG로 저장한 사진이나 캡처를 골라주세요");return}}
+    else{toast("이 사진은 열 수 없어요. 다른 사진을 골라주세요");return}}
+  const s=Math.min(im.naturalWidth||im.width,im.naturalHeight||im.height),W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,o=Math.min(360,s),c=document.createElement("canvas");c.width=c.height=o;c.getContext("2d").drawImage(im,(W-s)/2,(H-s)/2,s,s,0,0,o,o);
+  const old=PH[r.id];PH[r.id]=c.toDataURL("image/jpeg",.78);
+  if(!savePH()){if(old)PH[r.id]=old;else delete PH[r.id];toast("폰 저장 공간이 부족해서 사진을 넣지 못했어요");return}
+  toast(old?"사진을 바꿨어요":"사진을 넣었어요");if(!$("#pst").hidden)poster();else if(cur===r)openSheet(r);
+}
+document.addEventListener("change",e=>{const pid=e.target.dataset&&e.target.dataset.phid;if(!((e.target.id==="phin"&&cur)||pid))return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=pid?data.races.find(x=>String(x.id)===pid):cur;if(!r)return;photoTo(r,f).finally(()=>{try{e.target.value=""}catch(er){}})});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.gk;if(!k||!cur)return;const s=new Set(String(cur.gc||"").split(",").filter(Boolean));e.target.checked?s.add(k):s.delete(k);cur.gc=[...s].join(",");save();gearFill(cur)});
 document.addEventListener("input",e=>{
   if(e.target.dataset&&e.target.dataset.gk)return;
