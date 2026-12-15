@@ -218,6 +218,7 @@ nav.tabs button[aria-selected=true] svg{color:var(--rib)}
 .golink.gpx{background:var(--forest,#123128);color:#fff;border-color:transparent;margin-top:-6px}.golink.gpx small{opacity:.7;font-weight:600}.golink.off{color:var(--mute);border-style:dashed;margin-top:-6px;font-weight:600}
 .wxsrc{font-size:11px;line-height:1.55;color:var(--mute);opacity:.85;margin:8px 0 0}.wxsrc a{color:inherit}
 .terms{margin:26px 4px 0;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);text-align:center}.terms .tm{font:700 12px/1 var(--num);letter-spacing:.18em;color:var(--mute);margin:0 0 10px}.terms .tq{font-size:15px;font-weight:800;color:var(--ink);line-height:1.5;margin:0 0 6px}.terms .td{font-size:12.5px;color:var(--mute);line-height:1.65;margin:0}.terms .td a{color:inherit}
+.ctg{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:800;line-height:1.5;vertical-align:1px;background:color-mix(in srgb,var(--plan) 14%,transparent);color:var(--plan)}.ctg.m{background:color-mix(in srgb,var(--rib) 16%,transparent);color:var(--rib)}
 .credit{text-align:center;font:500 11px/1 var(--num);letter-spacing:.2em;color:var(--mute);opacity:.55;margin:22px 0 4px}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 18px}.calt{display:flex;gap:10px;align-items:center;margin-bottom:12px;color:var(--plan)}.calt div{display:flex;flex-direction:column;color:var(--ink)}.calt b{font-size:16px}.calt span{font-size:13px;color:var(--mute)}.calc .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calc .btn:disabled{opacity:.45}.calw{font-size:13px;color:var(--warn);margin:10px 0 0;line-height:1.5}.golink.calone{width:100%;font:inherit;font-weight:700;margin-top:-6px}
 .golink.yt{margin-top:-6px}
@@ -496,10 +497,11 @@ const gl=u=>/utmb\.world/.test(u)?"코스 GPX 받기":/itra\.run/.test(u)?"코�
 const lt=u=>/itra\.run/.test(u)?"ITRA 대회 페이지":/naver\.com|google\.com/.test(u)?"검색해서 찾기":"공식 홈페이지";
 const KW={"TRANSJEJU":"트랜스제주 제주","Hiroshima":"히로시마 일본","KAGA":"가가스파 일본","Chiang Mai":"치앙마이 태국","FUJI":"후지 일본","SEOUL100K":"서울100k","UTNP":"울주 나인피크 영남알프스","GEOJE":"거제","TNF100":"노스페이스 강릉","KOREA50K":"코리아50k","Australia":"호주 uta","Lavaredo":"라바레도 이탈리아","HONGKONG":"홍콩","Lantau":"홍콩 란타우","Xtrail":"대만 켄팅","Vietnam":"베트남","Oman":"오만","Mont-Blanc":"몽블랑 샤모니 utmb","TOR330":"토르","Western":"웨스턴스테이츠 미국","Canyons":"캐니언스 미국","Lake Biwa":"비와 일본","Xiamen":"샤먼 중국","Tarawera":"타라웨라 뉴질랜드","Malaysia":"말레이시아","Kenting":"켄팅"};
 const hay=r=>{let s=r.n+" "+r.k+" "+(r.ev||"");for(const k in KW)if(r.n.includes(k))s+=" "+KW[k];return s.toLowerCase().replace(/\s/g,"")};
-/* UTMB식 km-effort(거리+상승/100) 반영: 라바레도 120K·TDS·트랜스그란카나리아처럼 거리는 짧아도 험한 코스는 100M */
-const catOf=(km,ev,el)=>{km=num(km);if(!km)return"";if(/100\s*M|mile|마일/i.test(ev||"")||km>=150)return"M";const ke=km+(num(el)||0)/100;if(ke>=175)return"M";if(km>=90||ke>=135)return"K";return"S"};
+/* UTMB 공식 기준: km-effort(거리+상승/100) 170 이상 100M, 100 이상 100K. 상승고도 정보가 없으면 거리로 판단 */
+const catOf=(km,ev,el)=>{km=num(km);if(!km)return"";if(/100\s*M|mile|마일/i.test(ev||""))return"M";el=num(el);if(!el)return km>=150?"M":km>=90?"K":"S";const ke=km+el/100;return ke>=170?"M":ke>=100?"K":"S"};
 const big=r=>{const c=catOf(r.km,r.ev,r.el);return c==="K"||c==="M"};
 const is100M=r=>catOf(r.km,r.ev,r.el)==="M";
+const catsOf=r=>{const L=(r.cs&&r.cs.length?r.cs.map(c=>catOf(c.km,c.n,c.el)):[]);L.push(catOf(r.km,r.ev,r.el));return new Set(L)};
 const hrs=s=>{s=String(s||"").trim();if(!s)return 0;let m=s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);if(m)return +m[1]+ +m[2]/60+(+m[3]||0)/3600;let h=0,f=0;m=s.match(/(\d+(?:\.\d+)?)\s*(?:h|시간)/i);if(m){h+=+m[1];f=1}m=s.match(/(\d+)\s*(?:m(?!s)|분)/i);if(m){h+=m[1]/60;f=1}return f?h:(/^\d+(\.\d+)?$/.test(s)?+s:0)};
 const hm=h=>{if(!h)return"";const t=Math.round(h*60);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 const ke=r=>num(r.km)+num(r.el)/100;
@@ -616,7 +618,7 @@ function clash(){const m=mine(),o={},g={};m.forEach((a,i)=>{o[a.id]=m.filter(b=>
 function head(){
   const m=mine(),C=clash();
   const km=m.reduce((a,r)=>a+num(r.km),0),el=m.reduce((a,r)=>a+num(r.el),0);
-  $("#stats").innerHTML=`<div><b>${m.length}</b>대회</div><div><b>${fmt(Math.round(km))}</b>km</div><div><b>${fmt(el)}</b>m 상승</div><div><b>${m.filter(big).length}</b>100K 이상</div>`;
+  $("#stats").innerHTML=`<div><b>${m.length}</b>대회</div><div><b>${fmt(Math.round(km))}</b>km</div><div><b>${fmt(el)}</b>m 상승</div><div><b>${m.filter(r=>big(r)&&!is100M(r)).length}·${m.filter(is100M).length}</b>100K급·100M</div>`;
   const cnt=s=>m.filter(r=>r.st===s).length;
   const sw={"완주":"background:#3fbf7f","DNF":"box-shadow:inset 0 0 0 2px #ff6b7d","확정":"background:var(--rib)","예정":"background:var(--plan)","후보":"box-shadow:inset 0 0 0 2px #8fb3d6","대기":"background:var(--amb)"};
   $("#legend").innerHTML=[...ST,...["완주","DNF"].filter(s=>cnt(s))].map(s=>`<span><i style="${sw[s]}"></i>${s} ${cnt(s)}</span>`).join("")+(m.some(r=>C.o[r.id].length)?`<span style="color:#ff8fa8;font-weight:700">겹침 있음</span>`:"");
@@ -793,7 +795,7 @@ function poster(mode){
     head2+=`</div><div class="pfl" role="tablist" aria-label="대회 구분">${[["all","전체",all.length],["확정","확정",nC],["예정","예정",nP]].map(([k,l,n])=>`<button type="button" role="tab" data-pf="${k}" aria-selected="${pF===k}"><i class="d-${k}"></i>${l} <b>${n}</b></button>`).join("")}`;
     rows=m.map(r=>{const dd=days(ts,r.d);
       return `<div class="pr" data-st="${r.st}"><div class="dt"><i></i>${dSub(r)}</div><div class="nm">${esc(r.n)}<small>${pF==="all"?`<em class="sx s-${r.st}">${r.st}</em>`:""}${[r.ev,num(r.km)?fmt(r.km)+"km":"",num(r.el)?fmt(r.el)+"m↑":"",r.tl?"제한 "+r.tl:""].filter(Boolean).map(esc).join("  ")}</small></div><div class="kv">${dd>=0?"D-"+dd:""}<small>${r.goal?"목표 "+esc(r.goal):"&nbsp;"}</small></div></div>`}).join("");
-    foot=`<div class="pf"><div><b>${m.length}</b>대회</div><div><b>${fmt(Math.round(km))}</b>km</div><div><b>${fmt(e2)}</b>m 상승</div><div><b>${m.filter(big).length}</b>100K 이상</div></div>`;
+    foot=`<div class="pf"><div><b>${m.length}</b>대회</div><div><b>${fmt(Math.round(km))}</b>km</div><div><b>${fmt(e2)}</b>m 상승</div><div><b>${m.filter(r=>big(r)&&!is100M(r)).length}·${m.filter(is100M).length}</b>100K급·100M</div></div>`;
     empty=pF==="all"?`아직 확정·예정 대회가 없어요.<br>대회를 누르고 <b>확정</b>이나 <b>예정</b>을 고르면 여기에 모여요.`:`${pF} 대회가 없어요.`;
   }else{
     const F=m.filter(r=>r.st==="완주"),dnf=m.length-F.length;
@@ -806,7 +808,7 @@ function poster(mode){
       const big=d?(r.rk?esc(r.rk):"DNF"):esc(r.rt||"기록 없음"),small=d?(r.rt?esc(r.rt):"&nbsp;"):v?`${v.toFixed(1)} km/h`:"&nbsp;";
       return `<div class="fc${d?" dnf":""}"><label class="fph" for="phpick" data-phpick="${r.id}" aria-label="${esc(r.n)} 사진 ${PH[r.id]?"바꾸기":"넣기"}"><img src="${phOf(r)}" alt="">${PH[r.id]?"":`<span class="cam" aria-hidden="true">+</span>`}</label><div class="fi"><div class="fn">${esc(r.n)}<small>${dSub(r).replace(/<\/?small>/g,"")}</small></div><div class="fs">${spec}</div>${dif!=null?`<div class="gd ${dif<=0?"ok":"ng"}">목표 ${esc(r.goal)} → ${dif<=0?kdur(dif)+" 단축":kdur(dif)+" 늦음"}</div>`:""}</div><div class="fr"><span class="ftag">${d?"DNF":"완주"}</span><b>${big}</b><small>${small}</small></div></div>`}).join("");
     foot=`<div class="pf p5"><div><b>${F.length}/${m.length}</b>완주</div><div><b>${fmt(Math.round(kmF))}</b>누적 km</div><div><b>${fmt(elF)}</b>누적 상승 m</div><div><b>${hm(th)||"0:00"}</b>레이스 시간</div><div><b>${avg?r1(avg):"–"}</b>평균 km/h</div></div>
-    ${g.length||best?`<p class="ps">${[g.length?`목표 달성 <b>${gok}/${g.length}</b>`:"",best?`최고 점수 <b>${fmt(best)}</b>`:"",F.filter(big).length?`100K 이상 <b>${F.filter(big).length}</b>`:""].filter(Boolean).join(" · ")}</p>`:""}`;
+    ${g.length||best?`<p class="ps">${[g.length?`목표 달성 <b>${gok}/${g.length}</b>`:"",best?`최고 점수 <b>${fmt(best)}</b>`:"",F.filter(big).length?`100K급 <b>${F.filter(r=>big(r)&&!is100M(r)).length}</b> · 100M <b>${F.filter(is100M).length}</b>`:""].filter(Boolean).join(" · ")}</p>`:""}`;
     if(m.some(r=>!PH[r.id]))foot+=`<p class="ptip">사진을 누르면 사진첩에서 고를 수 있어요</p>`;
     empty=`아직 완주한 대회가 없어요.<br>대회를 마치면 대회를 눌러 <b>완주</b>로 바꾸고<br>기록과 사진을 넣어보세요.`;
   }
@@ -1205,7 +1207,7 @@ function find(){
     el.innerHTML=`<div class="bar"><div class="srch"><input id="q" type="search" placeholder="대회 이름, 지역 검색" aria-label="대회 검색" autocomplete="off"><button type="button" id="addc">+ 직접 추가</button></div><div class="chips" id="chips"></div></div><div id="list"></div>`;
     el.dataset.ready=1;
   }
-  const fl=[["all","전체"],["rec","추천"],["mine","내 대회"],["kr","국내"],["ov","해외"],["conf","2027 날짜 확정"],["big","100K 이상"]];
+  const fl=[["all","전체"],["rec","추천"],["mine","내 대회"],["kr","국내"],["ov","해외"],["conf","2027 날짜 확정"],["k","100K급"],["m","100M"]];
   $("#chips").innerHTML=fl.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${flt===k}">${t}</button>`).join("");
   list();
 }
@@ -1217,14 +1219,15 @@ function list(){
     if(flt==="ov"&&String(r.k).startsWith("국내"))return false;
     if(flt==="mine"&&!r.st)return false;
     if(flt==="conf"&&!r.c)return false;
-    if(flt==="big"&&!big(r))return false;
+    if(flt==="k"&&!catsOf(r).has("K"))return false;
+    if(flt==="m"&&!catsOf(r).has("M"))return false;
     return !qq||hay(r).includes(qq.replace(/\s/g,""))});
   const hl=s=>{const e=esc(s);if(!qq)return e;const i=s.toLowerCase().indexOf(qq);return i<0?e:esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+qq.length))+"</mark>"+esc(s.slice(i+qq.length))};
   let h=`<div class="count">${l.length}개 대회</div>`,lm="";
   for(const r of l){
     const d=pd(r.d),key=d.getFullYear()+"-"+d.getMonth();
     if(key!==lm){h+=`<div class="mh">${d.getFullYear()>2027?d.getFullYear()+"년 ":""}${d.getMonth()+1}월</div>`;lm=key}
-    h+=`<div class="row${r.st==="드랍"?" drop":""}"><button type="button" data-id="${r.id}"><span class="d">${rng(r)}</span><span class="nm">${hl(r.n)}<small>${esc(r.k)}${num(r.km)?" "+fmt(r.km)+"km":""}${r.cs&&r.cs.length>1?" 외 "+(r.cs.length-1)+"개 코스":""}${r.c?"":'<span style="margin-left:8px;opacity:.8">2026 일정 기준</span>'}</small></span>${r.st?`<span class="tag t-${r.st}">${r.st}</span>`:'<span class="add" aria-hidden="true">+</span>'}</button>${okU(r.u)?`<a href="${esc(r.u)}" target="_blank" rel="noopener" aria-label="${esc(r.n)} ${lt(r.u)}">${ext}</a>`:""}</div>`;
+    h+=`<div class="row${r.st==="드랍"?" drop":""}"><button type="button" data-id="${r.id}"><span class="d">${rng(r)}</span><span class="nm">${hl(r.n)}<small>${esc(r.k)}${num(r.km)?" "+fmt(r.km)+"km":""}${(()=>{const c=catOf(r.km,r.ev,r.el);return c==="M"?'<span class="ctg m">100M</span>':c==="K"?'<span class="ctg">100K급</span>':""})()}${r.cs&&r.cs.length>1?" 외 "+(r.cs.length-1)+"개 코스":""}${r.c?"":'<span style="margin-left:8px;opacity:.8">2026 일정 기준</span>'}</small></span>${r.st?`<span class="tag t-${r.st}">${r.st}</span>`:'<span class="add" aria-hidden="true">+</span>'}</button>${okU(r.u)?`<a href="${esc(r.u)}" target="_blank" rel="noopener" aria-label="${esc(r.n)} ${lt(r.u)}">${ext}</a>`:""}</div>`;
   }
   if(!l.length)h+=`<div class="empty">'${esc(q)}'에 맞는 대회가 없어요.<br>표에 없는 대회라면 <b>직접 추가</b>로 넣을 수 있어요.</div>`;
   $("#list").innerHTML=h;
