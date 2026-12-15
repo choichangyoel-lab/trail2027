@@ -496,8 +496,10 @@ const gl=u=>/utmb\.world/.test(u)?"코스 GPX 받기":/itra\.run/.test(u)?"코�
 const lt=u=>/itra\.run/.test(u)?"ITRA 대회 페이지":/naver\.com|google\.com/.test(u)?"검색해서 찾기":"공식 홈페이지";
 const KW={"TRANSJEJU":"트랜스제주 제주","Hiroshima":"히로시마 일본","KAGA":"가가스파 일본","Chiang Mai":"치앙마이 태국","FUJI":"후지 일본","SEOUL100K":"서울100k","UTNP":"울주 나인피크 영남알프스","GEOJE":"거제","TNF100":"노스페이스 강릉","KOREA50K":"코리아50k","Australia":"호주 uta","Lavaredo":"라바레도 이탈리아","HONGKONG":"홍콩","Lantau":"홍콩 란타우","Xtrail":"대만 켄팅","Vietnam":"베트남","Oman":"오만","Mont-Blanc":"몽블랑 샤모니 utmb","TOR330":"토르","Western":"웨스턴스테이츠 미국","Canyons":"캐니언스 미국","Lake Biwa":"비와 일본","Xiamen":"샤먼 중국","Tarawera":"타라웨라 뉴질랜드","Malaysia":"말레이시아","Kenting":"켄팅"};
 const hay=r=>{let s=r.n+" "+r.k+" "+(r.ev||"");for(const k in KW)if(r.n.includes(k))s+=" "+KW[k];return s.toLowerCase().replace(/\s/g,"")};
-const big=r=>num(r.km)>=90||/100M/i.test(r.ev||"");
-const is100M=r=>/100\s*M|mile|마일/i.test(r.ev||"")||num(r.km)>=150;
+/* UTMB식 km-effort(거리+상승/100) 반영: 라바레도 120K·TDS·트랜스그란카나리아처럼 거리는 짧아도 험한 코스는 100M */
+const catOf=(km,ev,el)=>{km=num(km);if(!km)return"";if(/100\s*M|mile|마일/i.test(ev||"")||km>=150)return"M";const ke=km+(num(el)||0)/100;if(ke>=175)return"M";if(km>=90||ke>=135)return"K";return"S"};
+const big=r=>{const c=catOf(r.km,r.ev,r.el);return c==="K"||c==="M"};
+const is100M=r=>catOf(r.km,r.ev,r.el)==="M";
 const hrs=s=>{s=String(s||"").trim();if(!s)return 0;let m=s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);if(m)return +m[1]+ +m[2]/60+(+m[3]||0)/3600;let h=0,f=0;m=s.match(/(\d+(?:\.\d+)?)\s*(?:h|시간)/i);if(m){h+=+m[1];f=1}m=s.match(/(\d+)\s*(?:m(?!s)|분)/i);if(m){h+=m[1]/60;f=1}return f?h:(/^\d+(\.\d+)?$/.test(s)?+s:0)};
 const hm=h=>{if(!h)return"";const t=Math.round(h*60);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 const ke=r=>num(r.km)+num(r.el)/100;
@@ -862,7 +864,7 @@ function nextWx(){const t=iso(today()),nx=mine().find(r=>ST.includes(r.st)&&ed(r
 
 /* ---------- gear ---------- */
 function gearList(r){
-  const km=num(r.km),tl=hrs(r.tl),ov=!String(r.k).startsWith("국내"),cat=catOf(r.km,r.ev)||"S",multi=ed(r)!==r.d,night=km>=50||tl>=10||multi,x=wxNow(r);
+  const km=num(r.km),tl=hrs(r.tl),ov=!String(r.k).startsWith("국내"),cat=catOf(r.km,r.ev,r.el)||"S",multi=ed(r)!==r.d,night=km>=50||tl>=10||multi,x=wxNow(r);
   let cold=0,hot=0,rain=0;if(x&&x.kind==="fc"){cold=Math.min(...x.days.map(d=>d.lo))<=5;hot=Math.max(...x.days.map(d=>d.hi))>=27;rain=x.days.some(d=>(d.pp||0)>=50||(d.ps||0)>=3)}else if(x&&x.kind==="cl"){cold=x.lo<=5;hot=x.hi>=27;rain=x.rain/x.n>=.3}
   const water=cat==="S"&&km<30?"0.5L 이상":cat==="S"?"1L 이상":"1.5L 이상";
   const L=[["phone","휴대폰 (완충, 비상 연락처 저장)"],["water","물통·소프트플라스크 "+water],["cup","재사용 컵"],["food","비상식 (에너지젤·바)"],["blanket","생존 담요 (은박, 1.4×2m 이상)"],["whistle","호루라기"],["jacket","방수 자켓 (후드, 심실링)"],["bib","배번·칩"]];
@@ -1105,7 +1107,6 @@ gpPick.addEventListener("change",async()=>{const f=gpPick.files&&gpPick.files[0]
   finally{gpPick.value=""}});
 
 /* ---------- recommend ---------- */
-const catOf=(km,ev)=>{km=num(km);if(!km)return"";if(/100\s*M|mile|마일/i.test(ev||"")||km>=150)return"M";if(km>=90)return"K";return"S"};
 const CATN={M:"100M",K:"100K급",S:"짧은·중거리"};
 function trainSet(){const td=iso(today()),a=addD(td,-84);return TR.filter(x=>x.d>=a&&x.d<=td&&num(x.km)>=10&&num(x.h)>0)}
 function trainModel(){const S=trainSet();if(S.length<3)return null;const kk=x=>num(x.km)+num(x.el)/100;
@@ -1120,7 +1121,7 @@ function model(){
 }
 function recCalc(){
   const t0=today(),ts=t0.getFullYear()+"-"+String(t0.getMonth()+1).padStart(2,"0")+"-"+String(t0.getDate()).padStart(2,"0");
-  const base=data.races.filter(r=>["확정","예정","완주","대기"].includes(r.st)).map(r=>({d:r.d,e:ed(r),cat:catOf(r.km,r.ev),n:r.n,w:r.st==="대기"}));
+  const base=data.races.filter(r=>["확정","예정","완주","대기"].includes(r.st)).map(r=>({d:r.d,e:ed(r),cat:catOf(r.km,r.ev,r.el),n:r.n,w:r.st==="대기"}));
   const M=model(),gp=Math.max(0,+ABL.gp||0),TS=trainSet(),TRN=TS.length>=3?(()=>{const S=trnStats(),L=TR.filter(x=>x.d>=addD(ts,-112));return{w:S.r4.km/4,lg:Math.max(0,...L.map(x=>num(x.km)))}})():null;
   const lg=Math.max(num(ABL.lg),TRN?TRN.lg:0);
   const have={M:0,K:0,S:0};for(const b of base)if(b.cat&&!b.w)have[b.cat]++;
@@ -1131,7 +1132,7 @@ function recCalc(){
     if(ABL.sc==="kr"&&!String(r.k).startsWith("국내"))continue;
     const opts=r.cs&&r.cs.length?r.cs.map(c=>({n:c.n,km:c.km,el:c.el,tl:c.tl})):[{n:r.ev||"",km:r.km,el:r.el,tl:r.tl}];
     if(!opts.some(o=>num(o.km))){skipped++;continue}
-    for(const o of opts){const cat=catOf(o.km,o.n);if(!cat)continue;const k=num(o.km)+num(o.el)/100;
+    for(const o of opts){const cat=catOf(o.km,o.n,o.el);if(!cat)continue;const k=num(o.km)+num(o.el)/100;
       const why=[];let sc=50,pr=M&&num(o.el)?M.f(k):0,tl=hrs(o.tl),ok=true;if(M&&!num(o.el))why.push(["","고도 정보 없음"]);
       if(pr&&tl){const q=tl/pr;if(q<1.08){ok=false}else if(q<1.25){sc+=2;why.push(["w",`예상 ${hm(pr)} · 제한 ${o.tl} 빠듯`])}else{sc+=15;why.push(["g",`예상 ${hm(pr)} · 제한 ${o.tl} 여유`])}}
       else if(pr)why.push(["",`예상 ${hm(pr)}`]);else if(tl)why.push(["",`제한 ${o.tl}`]);
