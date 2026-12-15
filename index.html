@@ -253,6 +253,23 @@ nav.tabs button[aria-selected=true] svg{color:var(--rib)}
 .stn{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font:800 11px/1.6 var(--num);letter-spacing:.02em;background:color-mix(in srgb,var(--amb) 22%,transparent);color:light-dark(#8a5a00,#f2c86b);vertical-align:1px}.stn.x2{background:var(--amb);color:#3a2600}.stn.no{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
 .wsl{font-size:12.5px;line-height:1.55;margin:-4px 0 12px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--amb) 12%,var(--card));border:1px solid color-mix(in srgb,var(--amb) 35%,transparent)}.wsl b{font-weight:800}
 .golink.lt{border-color:color-mix(in srgb,var(--rib) 45%,transparent)}.golink.lt .dot{width:9px;height:9px;border-radius:50%;background:var(--rib);box-shadow:0 0 0 4px color-mix(in srgb,var(--rib) 22%,transparent);flex:none}
+#wel{position:fixed;inset:0;z-index:90;background:#f7f2e6;color:#14271f;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom));text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .28s ease,transform .28s ease}
+#wel.out{opacity:0;transform:scale(1.02);pointer-events:none}
+#wel .wl{width:100%;max-width:360px}
+#wel svg{width:100%;height:auto;display:block;margin:0 auto 18px}
+#wel .rg{fill:none;stroke:#14271f;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:620;stroke-dashoffset:620;animation:weld 1.6s .15s cubic-bezier(.45,.1,.25,1) forwards}
+#wel .pk{fill:#c8323c;opacity:0;animation:welp .4s 1.55s ease forwards}
+@keyframes weld{to{stroke-dashoffset:0}}@keyframes welp{to{opacity:1}}
+#wel .wk{font:700 15px/1 var(--num);letter-spacing:.5em;margin:0 0 2px;padding-left:.5em;color:#5d6f66}
+#wel svg.wt{margin:0 auto 24px;overflow:visible}#wel .wt text{font:800 70px var(--num);fill:#14271f}
+#wel .wm{font-size:22px;font-weight:800;line-height:1.42;margin:0 0 12px;letter-spacing:-.02em}
+#wel .ws{font-size:15px;line-height:1.65;color:#4c5d55;margin:0 0 26px}
+#wel .wmo{font:italic 600 17px/1.3 var(--num);white-space:nowrap;color:#c8323c;margin:0;display:flex;align-items:center;justify-content:center;gap:10px}#wel .wmo::before,#wel .wmo::after{content:"";width:22px;height:1.5px;background:currentColor;opacity:.6}
+#wel .wby{font:700 12px/1 var(--num);letter-spacing:.3em;color:#8b968f;margin:14px 0 0;padding-left:.3em}
+#wel .wtap{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));margin:0;font-size:13px;color:#8b968f;opacity:0;animation:welp .5s 1.9s ease forwards}
+@media (max-width:380px){#wel .wmo{font-size:15px}#wel .wmo::before,#wel .wmo::after{width:14px}#wel .wm{font-size:20px}}
+@media (max-height:680px){#wel svg{margin-bottom:10px}#wel svg.wt{margin-bottom:16px}#wel .ws{margin-bottom:18px}}
+@media (prefers-reduced-motion:reduce){#wel .rg{animation:none;stroke-dashoffset:0}#wel .pk,#wel .wtap{animation:none;opacity:1}#wel{transition:none}}
 .credit{text-align:center;font:500 11px/1 var(--num);letter-spacing:.2em;color:var(--mute);opacity:.55;margin:22px 0 4px}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 18px}.calt{display:flex;gap:10px;align-items:center;margin-bottom:12px;color:var(--plan)}.calt div{display:flex;flex-direction:column;color:var(--ink)}.calt b{font-size:16px}.calt span{font-size:13px;color:var(--mute)}.calc .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calc .btn:disabled{opacity:.45}.calw{font-size:13px;color:var(--warn);margin:10px 0 0;line-height:1.5}.golink.calone{width:100%;font:inherit;font-weight:700;margin-top:-6px}
 .golink.yt{margin-top:-6px}
@@ -1475,6 +1492,18 @@ function instHTML(){
   if(isAnd)return`<button type="button" class="btn pri inst" ${dp?"":"hidden"} style="width:100%;margin-top:6px">앱 설치</button><ol class="isteps"><li><span class="ic">${dotsI}</span><span>크롬 오른쪽 위 <b>⋮</b> 메뉴</span></li><li><span class="ic">${plusI}</span><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b></span></li><li><span class="ic">${okI}</span><span><b>설치</b>를 누르면 끝</span></li></ol>`;
   return`<p style="margin:6px 0 0">휴대폰에서 이 주소를 열면 홈 화면에 설치할 수 있어요.</p><div class="btns"><button type="button" class="btn cplink">링크 복사</button></div><span class="sm cpmsg"></span>`;
 }
+function welcome(){let seen=false;try{seen=!!localStorage.getItem("plan2027welcome")}catch(e){}if(seen)return false;
+  const w=document.createElement("div");w.id="wel";w.setAttribute("role","dialog");w.setAttribute("aria-label","Trail Finisher에 오신 걸 환영해요");w.tabIndex=0;
+  w.innerHTML=`<div class="wl"><svg viewBox="0 0 300 92" aria-hidden="true"><polyline class="rg" points="4,86 34,70 52,76 78,48 96,58 124,24 140,40 156,14 176,44 196,36 220,62 242,52 266,72 296,86"/><path class="pk" d="M156 2l3.3 6.7 7.4 1.1-5.3 5.2 1.2 7.3-6.6-3.5-6.6 3.5 1.2-7.3-5.3-5.2 7.4-1.1z"/></svg>
+  <p class="wk">TRAIL</p><svg class="wt" viewBox="0 0 300 66" role="img" aria-label="FINISHER"><text x="150" y="58" text-anchor="middle" textLength="292" lengthAdjust="spacingAndGlyphs">FINISHER</text></svg>
+  <p class="wm">트레일러너라면 누구나<br>가져다 쓰세요</p>
+  <p class="ws">이 작은 앱이 여러분의 시즌과<br>완주에 도움이 되길 바라요.</p>
+  <p class="wmo">Injury-free miles, happy trails.</p>
+  <p class="wby">BY CHANGYOEL</p></div>
+  <p class="wtap">화면을 누르면 시작해요</p>`;
+  const go=()=>{if(w.classList.contains("out"))return;try{localStorage.setItem("plan2027welcome","1")}catch(e){}w.classList.add("out");document.body.style.overflow="";setTimeout(()=>{w.remove();regAuto()},300)};
+  w.addEventListener("click",go);w.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "||e.key==="Escape"){e.preventDefault();go()}});
+  document.body.appendChild(w);document.body.style.overflow="hidden";setTimeout(()=>w.focus(),50);return true}
 function hint(){const h=$("#hint");if(!h||standalone)return;if(!inApp)try{if(localStorage.getItem("plan2027hint"))return}catch(e){}
   h.innerHTML=`<button type="button" id="hintx" aria-label="안내 닫기">×</button><b>${inApp?"먼저 브라우저에서 열어주세요":"홈 화면에 설치하면 앱처럼 쓸 수 있어요"}</b>${instHTML()}<span class="sm">설치 방법은 백업 탭에서 다시 볼 수 있어요.</span>`;h.hidden=false}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;document.querySelectorAll(".inst").forEach(b=>b.hidden=false)});
@@ -1594,7 +1623,7 @@ document.addEventListener("input",e=>{
 document.addEventListener("change",async e=>{if(e.target.id==="bkin"){const f=e.target.files[0];if(!f)return;$("#bktxt").value=await f.text();e.target.value="";$("#bkmsg").textContent="파일을 읽었어요. 불러오기를 누르세요."}});
 new ResizeObserver(()=>prof(mine())).observe($("#prof"));
 render();
-regAuto();
+if(!welcome())regAuto();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }</script>
