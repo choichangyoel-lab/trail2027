@@ -362,7 +362,10 @@ details[open] summary::after{content:"–"}
 <style>
 #pst .pl.fin{gap:.42em;justify-content:flex-start}
 #pst .fc{display:grid;grid-template-columns:3.9em 1fr auto;gap:.65em;align-items:center;background:#ffffff0d;border:1px solid #ffffff17;border-radius:.9em;padding:.42em}
+#pst .fph{position:relative;display:block;width:3.9em;height:3.9em;cursor:pointer}#pst .fph input{position:absolute;width:1px;height:1px;opacity:0}
 #pst .fc img{width:3.9em;height:3.9em;border-radius:.62em;object-fit:cover;display:block}
+#pst .fph .cam{position:absolute;right:-.25em;bottom:-.25em;width:1.35em;height:1.35em;border-radius:50%;background:#e8336d;color:#fff;font:800 1em/1.3em var(--sans);text-align:center;box-shadow:0 0 0 2px #0d2a1f}
+#pst .ptip{margin:6px 0 0;font-size:12px;color:#9fbcaf;text-align:center}
 #pst .fc.dnf img{filter:grayscale(.85) brightness(.8)}
 #pst .fn{font-weight:700;font-size:.92em;line-height:1.22;color:#fff}#pst .fn small{font:600 .8em var(--num);color:#9fbcaf;margin-left:.35em;white-space:nowrap}
 #pst .fs{font:700 .82em/1.25 var(--num);color:#cfe0d8;margin-top:.2em;letter-spacing:.02em}
@@ -398,17 +401,17 @@ details[open] summary::after{content:"–"}
 .tsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .tsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12px;color:var(--mute);line-height:1.35}
 .tsum b{display:block;font:800 22px/1.1 var(--num);color:var(--ink)}.tsum em{font-style:normal;font-weight:700;color:var(--ink)}
-.tg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}
-.tg h4{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}.tg h4 small{font-weight:500;color:var(--mute);font-size:12px}
-.tg ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
-.tg li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.tg li b{font:800 17px var(--num);white-space:nowrap}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.tcard h4{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}.tg h4 small{font-weight:500;color:var(--mute);font-size:12px}
+.tcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.tcard li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.tg li b{font:800 17px var(--num);white-space:nowrap}
 .up{color:var(--fin)}.dn{color:var(--bad)}
 .tch{width:100%;height:auto;display:block}
 .tl2{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
-.tr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
-.tr .dd{font:800 15px/1.1 var(--num);color:var(--mute);text-align:center;min-width:34px}.tr .dd small{display:block;font-size:11px}
-.tr .nm{font-weight:700;font-size:14px;line-height:1.3}.tr .sp{font:700 13px var(--num);color:var(--mute)}.tr .sp b{color:var(--ink)}
-.tr button{color:var(--mute);font-size:20px;width:34px;height:34px}
+.trow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.trow .dd{font:800 15px/1.1 var(--num);color:var(--mute);text-align:center;min-width:34px}.tr .dd small{display:block;font-size:11px}
+.trow .nm{font-weight:700;font-size:14px;line-height:1.3}.tr .sp{font:700 13px var(--num);color:var(--mute)}.tr .sp b{color:var(--ink)}
+.trow button{color:var(--mute);font-size:20px;width:34px;height:34px}
 </style>
 <div id="toast" hidden role="status"><span id="tt"></span><button type="button" id="tu">되돌리기</button></div>
 
@@ -700,10 +703,11 @@ function poster(mode){
     head2=`<h2><span>내 트레일 시즌 완주 기록</span>2027</h2><div class="cnt"><b>${F.length}</b>FINISHES${dnf?` · DNF ${dnf}`:""}</div>`;
     rows=m.map(r=>{const d=r.st==="DNF",h=hrs(r.rt),gh=hrs(r.goal),dif=!d&&h&&gh?h-gh:null,v=!d&&h&&num(r.km)?num(r.km)/h:0;
       const spec=[r.ev,num(r.km)?fmt(r.km)+"km":"",num(r.el)?fmt(r.el)+"m↑":""].filter(Boolean).map(esc).join(" · ");
-      const big=d?(r.rk?esc(r.rk):"DNF"):esc(r.rt||"기록 없음"),small=d?(r.rt?esc(r.rt):"&nbsp;"):v?`${r1(v)} km/h`:"&nbsp;";
-      return `<div class="fc${d?" dnf":""}"><img src="${phOf(r)}" alt=""><div class="fi"><div class="fn">${esc(r.n)}<small>${dSub(r).replace(/<\/?small>/g,"")}</small></div><div class="fs">${spec}</div>${dif!=null?`<div class="gd ${dif<=0?"ok":"ng"}">목표 ${esc(r.goal)} → ${dif<=0?kdur(dif)+" 단축":kdur(dif)+" 늦음"}</div>`:""}</div><div class="fr"><span class="ftag">${d?"DNF":"완주"}</span><b>${big}</b><small>${small}</small></div></div>`}).join("");
+      const big=d?(r.rk?esc(r.rk):"DNF"):esc(r.rt||"기록 없음"),small=d?(r.rt?esc(r.rt):"&nbsp;"):v?`${v.toFixed(1)} km/h`:"&nbsp;";
+      return `<div class="fc${d?" dnf":""}"><label class="fph" aria-label="${esc(r.n)} 사진 ${PH[r.id]?"바꾸기":"넣기"}"><img src="${phOf(r)}" alt="">${PH[r.id]?"":`<span class="cam" aria-hidden="true">+</span>`}<input type="file" accept="image/*" data-phid="${r.id}"></label><div class="fi"><div class="fn">${esc(r.n)}<small>${dSub(r).replace(/<\/?small>/g,"")}</small></div><div class="fs">${spec}</div>${dif!=null?`<div class="gd ${dif<=0?"ok":"ng"}">목표 ${esc(r.goal)} → ${dif<=0?kdur(dif)+" 단축":kdur(dif)+" 늦음"}</div>`:""}</div><div class="fr"><span class="ftag">${d?"DNF":"완주"}</span><b>${big}</b><small>${small}</small></div></div>`}).join("");
     foot=`<div class="pf p5"><div><b>${F.length}/${m.length}</b>완주</div><div><b>${fmt(Math.round(kmF))}</b>누적 km</div><div><b>${fmt(elF)}</b>누적 상승 m</div><div><b>${hm(th)||"0:00"}</b>레이스 시간</div><div><b>${avg?r1(avg):"–"}</b>평균 km/h</div></div>
     ${g.length||best?`<p class="ps">${[g.length?`목표 달성 <b>${gok}/${g.length}</b>`:"",best?`최고 점수 <b>${fmt(best)}</b>`:"",F.filter(big).length?`100K 이상 <b>${F.filter(big).length}</b>`:""].filter(Boolean).join(" · ")}</p>`:""}`;
+    if(m.some(r=>!PH[r.id]))foot+=`<p class="ptip">사진을 누르면 사진첩에서 고를 수 있어요</p>`;
     empty=`아직 완주한 대회가 없어요.<br>대회를 마치면 대회를 눌러 <b>완주</b>로 바꾸고<br>기록과 사진을 넣어보세요.`;
   }
   el.innerHTML=`<button type="button" class="px" id="pstx" aria-label="닫기">×</button><div class="ph">${head2}</div><div class="pl${fin?" fin":""}" id="pl">${m.length?rows:`<div class="pe">${empty}</div>`}</div>${foot}<p class="pm">${MOTTO()}</p>`;
@@ -874,8 +878,8 @@ function trnView(){
   if(!S.T.length){el.innerHTML=h+`<div class="empty" style="padding:36px 12px"><b>아직 훈련 기록이 없어요</b><br>운동 기록 캡처를 올리면 주간 거리와 상승,<br>장거리 기록, 성장 추이가 여기에 쌓여요.</div>`;return}
   const v4=pct(S.r4.km,S.p4.km),e4=pct(S.r4.el,S.p4.el),ef=S.e4&&S.ep?pct(S.e4,S.ep):null;
   h+=`<div class="tsum"><div>이번 주<b>${fmt(r1(S.wk.km))}</b>km · ${fmt(Math.round(S.wk.el))}m<br>${S.wk.n}회</div><div>최근 4주 주평균<b>${fmt(r1(S.r4.km/4))}</b>km · ${fmt(Math.round(S.r4.el/4))}m<br>${ch(v4)}</div><div>${S.yr.km?new Date().getFullYear()+"년 누적":"누적"}<b>${fmt(Math.round((S.yr.km||0)))}</b>km · ${fmt(Math.round(S.yr.el))}m<br>${hm(S.yr.h)} · ${S.yr.n}회</div></div>`;
-  h+=`<div class="tg"><h4>주간 거리<small>최근 12주 · km</small></h4>${wkChart(S.weeks,"km","var(--plan)","거리")}</div><div class="tg"><h4>주간 상승<small>최근 12주 · m</small></h4>${wkChart(S.weeks,"el","var(--rib)","상승")}</div>`;
-  h+=`<div class="tg"><h4>성장 지표<small>최근 4주 vs 그 전 4주</small></h4><ul>
+  h+=`<div class="tcard"><h4>주간 거리<small>최근 12주 · km</small></h4>${wkChart(S.weeks,"km","var(--plan)","거리")}</div><div class="tcard"><h4>주간 상승<small>최근 12주 · m</small></h4>${wkChart(S.weeks,"el","var(--rib)","상승")}</div>`;
+  h+=`<div class="tcard"><h4>성장 지표<small>최근 4주 vs 그 전 4주</small></h4><ul>
    <li><span>주간 거리</span><b>${fmt(r1(S.r4.km/4))}km ${ch(v4)}</b></li>
    <li><span>주간 상승</span><b>${fmt(Math.round(S.r4.el/4))}m ${ch(e4)}</b></li>
    ${S.e4?`<li><span>시간당 노력거리 <small style="color:var(--mute)">(km+상승÷100)</small></span><b>${r1(S.e4)} ${ch(ef)}</b></li>`:""}
@@ -883,7 +887,7 @@ function trnView(){
    ${S.le?`<li><span>최대 상승 · ${esc(md(S.le.d))}</span><b>${fmt(Math.round(num(S.le.el)))}m</b></li>`:""}
    ${nx&&num(nx.km)&&S.lr?`<li><span>${esc(nx.n.length>12?nx.n.slice(0,12)+"…":nx.n)}까지 ${days(iso(today()),nx.d)}일<br><small style="color:var(--mute)">최장 훈련 거리 ÷ 대회 거리</small></span><b>${Math.round(num(S.lr.km)/num(nx.km)*100)}%</b></li>`:""}
   </ul></div>`;
-  h+=`<h2>훈련 기록 ${S.T.length}개</h2><div class="tl2">${[...S.T].reverse().map(x=>`<div class="tr"><div class="dd">${md(x.d)}<small>${x.d.slice(0,4)}</small></div><div><div class="nm">${esc(x.t||"훈련")}</div><div class="sp"><b>${fmt(r1(num(x.km)))}</b>km · ${hms2(num(x.h))||"–"} · <b>${fmt(Math.round(num(x.el)))}</b>m↑${num(x.h)&&num(x.km)?` · ${Math.floor(num(x.h)*60/num(x.km))}:${String(Math.round(num(x.h)*60/num(x.km)%1*60)).padStart(2,"0")}/km`:""}${num(x.hr)?` · ${num(x.hr)}bpm`:""}</div></div><button type="button" data-trd="${x.id}" aria-label="기록 지우기">×</button></div>`).join("")}</div>`;
+  h+=`<h2>훈련 기록 ${S.T.length}개</h2><div class="tl2">${[...S.T].reverse().map(x=>`<div class="trow"><div class="dd">${md(x.d)}<small>${x.d.slice(0,4)}</small></div><div><div class="nm">${esc(x.t||"훈련")}</div><div class="sp"><b>${fmt(r1(num(x.km)))}</b>km · ${hms2(num(x.h))||"–"} · <b>${fmt(Math.round(num(x.el)))}</b>m↑${num(x.h)&&num(x.km)?` · ${Math.floor(num(x.h)*60/num(x.km))}:${String(Math.round(num(x.h)*60/num(x.km)%1*60)).padStart(2,"0")}/km`:""}${num(x.hr)?` · ${num(x.hr)}bpm`:""}</div></div><button type="button" data-trd="${x.id}" aria-label="기록 지우기">×</button></div>`).join("")}</div>`;
   el.innerHTML=h;
 }
 
@@ -1146,7 +1150,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#pst").hidde
 window.addEventListener("resize",()=>{if(!$("#pst").hidden)poster()});
 document.addEventListener("change",e=>{if(e.target.id==="ocrin"){const fs=[...(e.target.files||[])];e.target.value="";if(fs.length)ocrFiles(fs);}});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.oq;if(!k)return;const q=OQ.find(x=>String(x.k)===k);if(!q)return;const f=e.target.dataset.f,v=e.target.value;if(f==="tm")q.v.h=hrs(v)||null;else if(f==="km"||f==="el"||f==="hr")q.v[f]=v===""?null:num(v);else q.v[f]=v;if(f==="d")q.v.dGuess=0;e.target.classList.remove("miss")});
-document.addEventListener("change",e=>{if(e.target.id==="phin"&&cur){const f=e.target.files&&e.target.files[0];if(!f)return;const r=cur,u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),o=Math.min(360,s),c=document.createElement("canvas");c.width=c.height=o;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,o,o);URL.revokeObjectURL(u);PH[r.id]=c.toDataURL("image/jpeg",.78);if(!savePH()){delete PH[r.id];toast("폰 저장 공간이 부족해서 사진을 넣지 못했어요")}else toast("사진을 넣었어요");openSheet(r)};im.onerror=()=>{URL.revokeObjectURL(u);toast("이 사진은 열 수 없어요. 다른 사진을 골라주세요")};im.src=u;return}});
+document.addEventListener("change",e=>{const pid=e.target.dataset&&e.target.dataset.phid;if((e.target.id==="phin"&&cur)||pid){const f=e.target.files&&e.target.files[0];if(!f)return;const r=pid?data.races.find(x=>String(x.id)===pid):cur;if(!r)return;e.target.value="";u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),o=Math.min(360,s),c=document.createElement("canvas");c.width=c.height=o;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,o,o);URL.revokeObjectURL(u);PH[r.id]=c.toDataURL("image/jpeg",.78);if(!savePH()){delete PH[r.id];toast("폰 저장 공간이 부족해서 사진을 넣지 못했어요")}else toast("사진을 넣었어요");if(!$("#pst").hidden)poster();else openSheet(r)};im.onerror=()=>{URL.revokeObjectURL(u);toast("이 사진은 열 수 없어요. 다른 사진을 골라주세요")};im.src=u;return}});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.gk;if(!k||!cur)return;const s=new Set(String(cur.gc||"").split(",").filter(Boolean));e.target.checked?s.add(k):s.delete(k);cur.gc=[...s].join(",");save();gearFill(cur)});
 document.addEventListener("input",e=>{
   if(e.target.dataset&&e.target.dataset.gk)return;
