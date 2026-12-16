@@ -279,8 +279,8 @@ nav.tabs button[aria-selected=true] svg{color:var(--rib)}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 18px}.calt{display:flex;gap:10px;align-items:center;margin-bottom:12px;color:var(--plan)}.calt div{display:flex;flex-direction:column;color:var(--ink)}.calt b{font-size:16px}.calt span{font-size:13px;color:var(--mute)}.calc .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calc .btn:disabled{opacity:.45}.calw{font-size:13px;color:var(--warn);margin:10px 0 0;line-height:1.5}.golink.calone{width:100%;font:inherit;font-weight:700;margin-top:-6px}
 .golink.yt{margin-top:-6px}
 .aibox{margin:-6px 0 14px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.aih{display:flex;align-items:center;gap:7px;color:var(--plan);margin-bottom:9px}.aih b{font-size:14.5px}
-.ais{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.ais a{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:800;font-size:13.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
-.ais a.gpt{box-shadow:inset 0 -3px 0 #10a37f}.ais a.plx{box-shadow:inset 0 -3px 0 #20808d}.ais a.cld{box-shadow:inset 0 -3px 0 #c96442}.ais a:active{transform:translateY(1px)}
+.ais{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.ais a{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:800;font-size:13.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
+.ais a.gpt{box-shadow:inset 0 -3px 0 #10a37f}.ais a.plx{box-shadow:inset 0 -3px 0 #20808d}.ais a.gem{box-shadow:inset 0 -3px 0 #4285f4}.ais a.cld{box-shadow:inset 0 -3px 0 #c96442}.ais a:active{transform:translateY(1px)}
 .aibox small{display:block;margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--mute)}
 .rgbox{display:block;text-decoration:none;color:inherit;margin:0 0 14px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.rgh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.rgh b{font-size:14.5px}
 .rgbox ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:12.5px}.rgbox li{display:flex;gap:7px;align-items:baseline;color:var(--ink)}.rgbox li i{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none;transform:translateY(-1px)}.rgbox li.on i{background:var(--rib)}.rgbox li.on{font-weight:700}.rgbox li.done{color:var(--mute);text-decoration:line-through}.rgbox .nt{font-size:12px;color:var(--mute);margin-top:7px;line-height:1.5}
@@ -1159,8 +1159,8 @@ function aiBox(r){const nm=r.n.replace(/\s*\(.*?\)/g,"").trim(),yr=(r.d||"").sli
   const q=`${nm} ${yr} 트레일러닝 대회 정보를 최신 자료로 찾아서 한국어로 정리해줘. 대회 날짜와 장소, 코스별 거리·누적상승·제한시간, 참가비, 참가 접수 일정(오픈·마감 일시), 참가 자격(UTMB 인덱스·ITRA 등), 공식 홈페이지 주소. 확실하지 않은 내용은 따로 표시해줘.`,e=encodeURIComponent(q);
   const A=(u,n,c)=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${n}</a>`;
   return `<div class="aibox"><div class="aih"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><b>AI에게 이 대회 물어보기</b></div>
-  <div class="ais">${A("https://chatgpt.com/?hints=search&q="+e,"ChatGPT","gpt")}${A("https://www.perplexity.ai/search?q="+e,"Perplexity","plx")}${A("https://claude.ai/new?q="+e,"Claude","cld")}</div>
-  <small>일정·코스·참가비·접수일을 찾아달라는 질문이 미리 채워져요. AI 답은 틀릴 수 있으니 공식 홈페이지에서 한 번 더 확인하세요.</small></div>`}
+  <div class="ais">${A("https://chatgpt.com/?hints=search&q="+e,"ChatGPT","gpt")}${A("https://www.perplexity.ai/search?q="+e,"Perplexity","plx")}<a class="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-aiq="${esc(q)}">Gemini</a>${A("https://claude.ai/new?q="+e,"Claude","cld")}</div>
+  <small>일정·코스·참가비·접수일을 찾아달라는 질문이 미리 채워져요. Gemini는 질문이 복사되니 입력창에 붙여넣기만 하세요. AI 답은 틀릴 수 있으니 공식 홈페이지에서 한 번 더 확인하세요.</small></div>`}
 /* ---------- 대회별 접수 일정 ---------- */
 function regBox(r){const it=(REG.items||[]).find(x=>String(x.id)===String(r.id));if(!it)return"";const now=new Date(),s=regFull(it,now);
   const P=s?s.P:(it.phases||[]).map(p=>({...p,S:kst(p.s),E:p.e?kst(p.e):null}));
@@ -1263,8 +1263,8 @@ function nuBase(r){
   return{h,src:"거리·상승고도로 잡은 일반 러너 기준 시간"};
 }
 function nuGet(r){const b=nuBase(r);if(!b)return null;const s=NU[gpKey(r)]||{};
-  const h=hrs(s.h)||b.h;const dc=h<2.5?45:h<6?60:70;
-  return{h,hSet:!!hrs(s.h),src:hrs(s.h)?"직접 입력한 예상 시간":b.src,c:num(s.c)||dc,f:num(s.f)||NUD.f,s:num(s.s)||NUD.s,g:num(s.g)||NUD.g}}
+  const h=hrs(s.h)||b.h;const dc=h<2.5?40:h<6?50:60,dp=h<2.5?100:50;
+  return{h,hSet:!!hrs(s.h),src:hrs(s.h)?"직접 입력한 예상 시간":b.src,c:num(s.c)||dc,f:num(s.f)||NUD.f,s:num(s.s)||NUD.s,g:num(s.g)||NUD.g,p:Math.min(100,num(s.p)||dp)}}
 const r5=v=>Math.round(v/5)*5,half=v=>Math.ceil(v*2)/2;
 function nuSegs(g){
   if(!g)return[];const cps=g.cp.filter(c=>c.d>0.5&&c.d<g.km-0.5);let bk=cps.map(c=>({d:c.d,n:c.n}));let auto=false;
@@ -1276,7 +1276,7 @@ function nuSegs(g){
 }
 function nuBox(r){
   const N=nuGet(r);if(!N)return"";const k=gpKey(r),H=N.h;
-  const C=N.c*H,F=N.f*H,S=N.s*H,gels=C/N.g;
+  const C=N.c*H,F=N.f*H,S=N.s*H,gels=C*N.p/100/N.g,food=C*(100-N.p)/100;
   let h=`<div class="nu" data-nuk="${esc(k)}"><h4>🍌 보급 계획<button type="button" data-nug="1">보급 가이드</button></h4>
   <p class="nsrc">${esc(r.ev||"이 코스")} · 예상 <b>${hm(H)}</b> (${esc(N.src)})<br>숫자를 바꾸면 바로 다시 계산돼요.</p>
   <div class="nin">
@@ -1285,10 +1285,11 @@ function nuBox(r){
    <label><span>물 <i class="u">ml/시간</i></span><input inputmode="numeric" data-nuf="f" value="${N.f}"></label>
    <label><span>나트륨 <i class="u">mg/시간</i></span><input inputmode="numeric" data-nuf="s" value="${N.s}"></label>
    <label><span>젤 1개당 <i class="u">탄수화물 g</i></span><input inputmode="numeric" data-nuf="g" value="${N.g}"></label>
-   <label style="justify-content:flex-end"><button type="button" class="golink" data-nureset="1" style="min-height:44px;margin:0;font-size:13px">기본값으로</button></label>
+   <label><span>젤로 먹는 비율 <i class="u">%</i></span><input inputmode="numeric" data-nuf="p" value="${N.p}"></label>
+   <label style="justify-content:flex-end;grid-column:1/-1"><button type="button" class="golink" data-nureset="1" style="min-height:44px;margin:0;font-size:13px">기본값으로</button></label>
   </div>
-  <div class="ntot"><div><b>${fmt(r5(C))}</b>g 탄수화물</div><div><b>${half(gels)}</b>젤 환산</div><div><b>${(F/1000).toFixed(1)}</b>L 물</div><div><b>${fmt(Math.round(S/50)*50)}</b>mg 나트륨</div></div>
-  <p class="nrh">⏱ <b>20~30분마다</b> 탄수화물 <b>${r5(N.c/2.5)}~${r5(N.c/2)}g</b>, 물 몇 모금씩. 시간당 젤 ${(N.c/N.g).toFixed(1)}개 정도예요.${H>6?" 긴 레이스는 젤만 먹으면 질리니 주먹밥·바나나·국물 같은 진짜 음식을 섞으세요.":""}</p>`;
+  <div class="ntot"><div><b>${fmt(r5(C))}</b>g 탄수화물</div><div><b>${half(gels)}</b>챙길 젤</div><div><b>${(F/1000).toFixed(1)}</b>L 물</div><div><b>${fmt(Math.round(S/50)*50)}</b>mg 나트륨</div></div>
+  <p class="nrh">⏱ <b>20~30분마다</b> 탄수화물 <b>${r5(N.c/2.5)}~${r5(N.c/2)}g</b>, 물 몇 모금씩. 시간당 젤 ${(N.c*N.p/100/N.g).toFixed(1)}개 정도예요.${food>=5?` 나머지 탄수화물 <b>${fmt(r5(food))}g</b>은 CP의 바나나·주먹밥·콜라·국물로 채워요.`:""}</p>`;
   const g=GP[k],sg=nuSegs(g);
   if(!g)h+=`<div class="ncp"><h5>CP별 보급표</h5><p>위의 고도표에 이 코스의 <b>GPX 파일</b>을 넣으면 CP(보급소) 구간마다 먹을 양을 표로 보여줘요.</p></div>`;
   else{
@@ -1296,7 +1297,7 @@ function nuBox(r){
     h+=`<div class="ncp"><h5>${sg.auto?"구간별":"CP별"} 보급표</h5><p>${sg.auto?"GPX에 CP 표시가 없어 일정 거리로 나눴어요. ":""}구간 시간은 거리와 오르막을 반영해 나눴어요. <b>출발할 때 첫 구간 양을 챙기고</b>, 각 CP에서 다음 구간 양을 채우세요.</p>
     <table><thead><tr><th>다음 구간</th><th>거리·상승</th><th>예상</th><th>탄수화물</th><th>물</th></tr></thead><tbody>`;
     for(const x of sg.L){const th=H*(x.km+x.up/100)/totK;acc+=th;const c=N.c*th,f=N.f*th;cC+=c;cF+=f;
-      h+=`<tr><td>${esc(x.n)}<small>${fmt(Math.round(x.b*10)/10)}km</small></td><td>${x.km.toFixed(1)}km<small>+${fmt(Math.round(x.up/10)*10)}m</small></td><td>${hm(th)}<small>누적 ${hm(acc)}</small></td><td>${fmt(r5(c))}g<small>젤 ${half(c/N.g)}</small></td><td>${fmt(Math.round(f/50)*50)}ml<small>${(N.s*th/1000).toFixed(1)}g 나트륨</small></td></tr>`}
+      h+=`<tr><td>${esc(x.n)}<small>${fmt(Math.round(x.b*10)/10)}km</small></td><td>${x.km.toFixed(1)}km<small>+${fmt(Math.round(x.up/10)*10)}m</small></td><td>${hm(th)}<small>누적 ${hm(acc)}</small></td><td>${fmt(r5(c))}g<small>젤 ${half(c*N.p/100/N.g)}</small></td><td>${fmt(Math.round(f/50)*50)}ml<small>${(N.s*th/1000).toFixed(1)}g 나트륨</small></td></tr>`}
     h+=`<tr class="fin"><td>합계</td><td>${g.km}km<small>+${fmt(g.up)}m</small></td><td>${hm(H)}</td><td>${fmt(r5(cC))}g</td><td>${(cF/1000).toFixed(1)}L</td></tr></tbody></table></div>`;
   }
   return h+`<p class="nwarn">일반적인 스포츠 영양 권장 범위로 계산한 참고값이에요. 몸무게·더위·땀 양·위장 상태에 따라 필요한 양이 달라요. 대회 전에 훈련에서 꼭 먼저 연습해보세요.</p></div>`;
@@ -1315,7 +1316,7 @@ function nuGuide(){const el=$("#gpv");el.classList.add("guide");
   <li>출발 2~4시간 전에 물을 <b>1kg당 5~7ml</b>(70kg이면 350~500ml) 마시고, 출발 직전엔 몇 모금만 마셔요.</li>
   <li>새벽 출발이라 일찍 먹기 어려우면 바나나·젤처럼 가벼운 걸로 대신해요.</li></ul></section>
   <section><h4>레이스 중 <small>가장 중요해요</small></h4><ul>
-  <li><b>탄수화물:</b> 2.5시간 이하면 시간당 30~60g, 더 긴 레이스는 시간당 60~90g까지 먹어요. 60g이 넘으면 포도당+과당이 섞인 제품이 흡수가 잘 되고, 위장도 훈련으로 익혀야 해요.</li>
+  <li><b>탄수화물:</b> 2.5시간 이하면 시간당 30~60g, 더 긴 레이스는 시간당 50~70g이 무난하고, 위장 훈련을 하면 90g까지도 먹어요. 이 앱은 6시간 넘는 레이스를 시간당 60g, 그중 절반은 젤·절반은 CP 음식으로 잡아요. 60g이 넘으면 포도당+과당이 섞인 제품이 흡수가 잘 되고, 위장도 훈련으로 익혀야 해요.</li>
   <li><b>먹는 리듬:</b> 배고프기 전에, <b>20~30분마다 조금씩</b> 먹어요. 시계 알림을 맞춰두면 잊지 않아요.</li>
   <li><b>물:</b> 갈증을 기준으로 시간당 <b>400~800ml</b> 정도예요. 덥거나 땀이 많으면 더 늘려요.</li>
   <li><b>나트륨:</b> 시간당 <b>300~600mg</b> 정도예요. 덥고 땀을 많이 흘리면 더 필요할 수 있어요. 전해질 음료·소금 정제·짠 음식으로 채워요.</li>
@@ -1696,6 +1697,10 @@ async function photoTo(r,f){
 }
 let PHT=null;try{PHT=sessionStorage.getItem("plan2027pht")}catch(e){}const phPick=document.createElement("input");phPick.type="file";phPick.id="phpick";phPick.accept="image/*";phPick.style.cssText="position:fixed;left:-9999px;width:1px;height:1px;opacity:0";document.body.appendChild(phPick);
 let phBusy=0;const phGo=()=>{if(phBusy)return;const f=phPick.files&&phPick.files[0];if(!f)return;let id=PHT;try{id=id||sessionStorage.getItem("plan2027pht")}catch(e){}const r=data.races.find(x=>String(x.id)===String(id));if(!r){toast("어느 대회 사진인지 몰라서 넣지 못했어요. 사진을 다시 눌러주세요");phPick.value="";return}phBusy=1;photoTo(r,f).finally(()=>{phBusy=0;phPick.value=""})};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-aiq]");if(!a)return;const q=a.dataset.aiq;
+  const done=()=>toast("질문을 복사했어요. Gemini 입력창에 붙여넣기 하세요");
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(done).catch(()=>{fb()});}else fb()}catch(er){fb()}
+  function fb(){try{const ta=document.createElement("textarea");ta.value=q;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done()}catch(er){}}},true);
 document.addEventListener("input",e=>{const f=e.target.dataset&&e.target.dataset.nuf;if(!f)return;const b=e.target.closest(".nu");if(!b)return;const k=b.dataset.nuk;NU[k]=NU[k]||{};const v=e.target.value.trim();if(v)NU[k][f]=v;else delete NU[k][f];saveNU();clearTimeout(nuRefresh.t);nuRefresh.t=setTimeout(()=>nuRefresh(k),f==="h"?700:350)});
 phPick.addEventListener("change",phGo);phPick.addEventListener("input",phGo);
 document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest("[data-phpick]");if(!l)return;PHT=l.dataset.phpick;try{sessionStorage.setItem("plan2027pht",PHT)}catch(er){}phPick.value=""},true);
