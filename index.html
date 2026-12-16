@@ -15,7 +15,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 :focus-visible{outline:3px solid var(--rib);outline-offset:2px;border-radius:6px}
 .n{font-family:var(--num);font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<script data-goatcounter="https://trailfinisher.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head><body>
 
 <style>
 #top{background:var(--forest);color:#eaf2ee;padding:calc(14px + env(safe-area-inset-top)) 18px 0;position:relative;overflow:hidden}
@@ -1421,7 +1423,7 @@ function more(){
   <div class="panel"><h3>시즌 목표</h3><p>내 시즌의 기록 카드에 진행 막대로 보여요.</p><div class="fg"><label>100K급 완주 목표<input id="gk" type="number" inputmode="numeric" min="0" value="${GOAL.k}"></label><label>100M 완주 목표<input id="gm" type="number" inputmode="numeric" min="0" value="${GOAL.m}"></label></div></div>
   <div class="panel"><h3>홈 화면에 설치</h3><p>설치하면 앱처럼 열리고, 인터넷이 없는 산에서도 계획을 볼 수 있어요.</p>${instHTML()}</div>
   <div class="panel"><h3>대회 정보 출처</h3><p>일정은 @trailraceschedule 2026–2027 일정표(2026.12.11) 기준이에요. '2026 일정 기준'으로 표시된 대회는 2027 날짜가 아직 발표되지 않았어요. 접수 전 꼭 대회 공식 공지를 확인하세요.</p></div>
-  <div class="terms"><p class="tm">FOR RUNNERS, NOT FOR SALE</p><p class="tq">함께 달리는 사람들을 위해 만든<br>무료 비상업 앱이에요</p><p class="td">개인 용도로 자유롭게 쓰고 친구에게 나눠주세요.<br>판매하거나 광고를 붙이는 등 상업적으로 쓸 수 없어요.<br>대회 정보는 참고용이니 공식 홈페이지에서 확인하세요.<br>날씨 정보 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</p></div>
+  <div class="terms"><p class="tm">FOR RUNNERS, NOT FOR SALE</p><p class="tq">함께 달리는 사람들을 위해 만든<br>무료 비상업 앱이에요</p><p class="td">개인 용도로 자유롭게 쓰고 친구에게 나눠주세요.<br>판매하거나 광고를 붙이는 등 상업적으로 쓸 수 없어요.<br>대회 정보는 참고용이니 공식 홈페이지에서 확인하세요.<br>날씨 정보 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)<br>방문 수만 익명으로 세고, 개인정보는 모으지 않아요 (GoatCounter).</p></div>
   <p class="credit">BY CHANGYOEL</p>`;
   $("#bktxt").value=JSON.stringify(plan());
 }
