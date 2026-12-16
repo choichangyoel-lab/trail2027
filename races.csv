@@ -7,8 +7,8 @@
 3,2027-01-16,2027-01-16,1/16,VTM Vietnam Trail Marathon,해외,O,https://vietnamtrailseries.com/trail-marathon/,50km,50.2,2000,,,"20.85,104.65|목쩌우"
 3,2027-01-16,2027-01-16,1/16,VTM Vietnam Trail Marathon,해외,O,https://vietnamtrailseries.com/trail-marathon/,21km,21,850,,,"20.85,104.65|목쩌우"
 3,2027-01-16,2027-01-16,1/16,VTM Vietnam Trail Marathon,해외,O,https://vietnamtrailseries.com/trail-marathon/,10km,10,,,,"20.85,104.65|목쩌우"
-4,2027-01-21,2027-01-24,1/21~24,HONGKONG100,해외(WTM),O,http://www.hk100-ultra.com/,100K,100,5142,30h,,"22.4,114.27|사이쿵"
-4,2027-01-21,2027-01-24,1/21~24,HONGKONG100,해외(WTM),O,http://www.hk100-ultra.com/,Half 50K,50.24,1956,14h,,"22.4,114.27|사이쿵"
+4,2027-01-21,2027-01-24,1/21~24,HONGKONG100,해외(WTM),O,https://hk100ultra.com/,100K,100,5142,30h,,"22.4,114.27|사이쿵"
+4,2027-01-21,2027-01-24,1/21~24,HONGKONG100,해외(WTM),O,https://hk100ultra.com/,Half 50K,50.24,1956,14h,,"22.4,114.27|사이쿵"
 5,2027-01-23,2027-01-24,1/23~24,스노우 트레일런 태백,국내,O,https://snowtrail.kr/,30K,30.51,1810,,,"37.16,128.99|태백"
 5,2027-01-23,2027-01-24,1/23~24,스노우 트레일런 태백,국내,O,https://snowtrail.kr/,13K,13.15,517,,,"37.16,128.99|태백"
 6,2027-01-30,2027-01-30,1/30,대관령 시리즈 겨울편 트레일런&트레킹,국내,O,https://daegwallyeongrun.com/ko/races/go-winter,11km,11,,,,"37.69,128.75|대관령"
@@ -114,8 +114,8 @@
 47,2027-06-06,2027-06-07,6/6~7,JEJU TRAIL RUN,국내,,https://m.search.naver.com/search.naver?query=JEJU%20TRAIL%20RUN%202027,,,,,,"33.36,126.53|제주"
 48,2027-06-06,2027-06-06,6/6,NAMHAE RUN TO SEA,국내,,https://m.search.naver.com/search.naver?query=NAMHAE%20RUN%20TO%20SEA%202027,20km,20,,,,"34.84,127.89|남해"
 48,2027-06-06,2027-06-06,6/6,NAMHAE RUN TO SEA,국내,,https://m.search.naver.com/search.naver?query=NAMHAE%20RUN%20TO%20SEA%202027,10km,10,,,,"34.84,127.89|남해"
-49,2027-06-06,2027-06-06,6/6,도시가스 트레일온런 강원,국내,,http://citygasonrun.com/,24K,24,,,,
-49,2027-06-06,2027-06-06,6/6,도시가스 트레일온런 강원,국내,,http://citygasonrun.com/,12K,12,,,,
+49,2027-06-06,2027-06-06,6/6,도시가스 트레일온런 강원,국내,,https://citygasonrun.com/,24K,24,,,,
+49,2027-06-06,2027-06-06,6/6,도시가스 트레일온런 강원,국내,,https://citygasonrun.com/,12K,12,,,,
 50,2027-06-07,2027-06-07,6/7,KOREA50K 춘천 (CC),국내,,https://korea50k.com/,CC50,51.01,3069,13h,https://itra.run/Races/RaceCourse/KOREA.50K.CHUNCHEON.CC50/2026/118770,"37.88,127.73|춘천"
 50,2027-06-07,2027-06-07,6/7,KOREA50K 춘천 (CC),국내,,https://korea50k.com/,CC20,24.2,1538,7h,https://itra.run/Races/RaceCourse/KOREA.50K.CHUNCHEON.CC50/2026/118770,"37.88,127.73|춘천"
 50,2027-06-07,2027-06-07,6/7,KOREA50K 춘천 (CC),국내,,https://korea50k.com/,CC15,14.43,691,6h,https://itra.run/Races/RaceCourse/KOREA.50K.CHUNCHEON.CC50/2026/118770,"37.88,127.73|춘천"
@@ -129,8 +129,8 @@
 55,2027-06-17,2027-06-20,6/17~20,KAGA SPA Trail Endurance 100 by UTMB,해외(UTMB),O,https://kagaspa.utmb.world,50K,50,,,https://kagaspa.utmb.world/races,"36.3,136.31|가가"
 55,2027-06-17,2027-06-20,6/17~20,KAGA SPA Trail Endurance 100 by UTMB,해외(UTMB),O,https://kagaspa.utmb.world,20K,20,,,https://kagaspa.utmb.world/races,"36.3,136.31|가가"
 56,2027-06-20,2027-06-26,6/20~26,Gobi March (몽골),해외(RTP 6스테이지),O,https://www.racingtheplanet.com/gobimarch,250km (6스테이지),250,,,,
-57,2027-06-21,2027-06-21,6/21,MOUNTAIN RACE (원주),국내,,https://m.search.naver.com/search.naver?query=MOUNTAIN%20RACE%20%28%EC%9B%90%EC%A3%BC%29%202027,35K Pine,35.92,1962,,,"37.34,127.92|원주"
-57,2027-06-21,2027-06-21,6/21,MOUNTAIN RACE (원주),국내,,https://m.search.naver.com/search.naver?query=MOUNTAIN%20RACE%20%28%EC%9B%90%EC%A3%BC%29%202027,15K Forest,15.59,951,,,"37.34,127.92|원주"
+57,2027-06-21,2027-06-21,6/21,MOUNTAIN RACE (원주),국내,,https://www.mountain-race.com/,35K Pine,35.92,1962,,,"37.34,127.92|원주"
+57,2027-06-21,2027-06-21,6/21,MOUNTAIN RACE (원주),국내,,https://www.mountain-race.com/,15K Forest,15.59,951,,,"37.34,127.92|원주"
 58,2027-06-21,2027-06-21,6/21,SPINDLE TRAIL RUN,국내,,https://m.search.naver.com/search.naver?query=SPINDLE%20TRAIL%20RUN%202027,20K,20,,,,
 58,2027-06-21,2027-06-21,6/21,SPINDLE TRAIL RUN,국내,,https://m.search.naver.com/search.naver?query=SPINDLE%20TRAIL%20RUN%202027,12K,12,,,,
 59,2027-06-23,2027-06-27,6/23~27,Lavaredo Ultra Trail by UTMB,해외(UTMB),O,https://lavaredo.utmb.world,120K,120,5800,30h,https://lavaredo.utmb.world/races/lavaredo120k,"46.54,12.14|코르티나담페초"
@@ -187,9 +187,9 @@
 80,2027-09-04,2027-09-04,9/4,레드푸드 레이스,국내,O,https://rocknrun.kr,16km,16,,,,
 80,2027-09-04,2027-09-04,9/4,레드푸드 레이스,국내,O,https://rocknrun.kr,10km,10,,,,
 80,2027-09-04,2027-09-04,9/4,레드푸드 레이스,국내,O,https://rocknrun.kr,5km,5,,,,
-81,2027-09-05,2027-09-05,9/5,다이나핏 태백트레일,국내,,http://taebaektrail.com/,51K,51.0,2548,10h30,,"37.16,128.99|태백"
-81,2027-09-05,2027-09-05,9/5,다이나핏 태백트레일,국내,,http://taebaektrail.com/,24K,24.3,1030,6h,,"37.16,128.99|태백"
-81,2027-09-05,2027-09-05,9/5,다이나핏 태백트레일,국내,,http://taebaektrail.com/,13K,13.1,497,6h,,"37.16,128.99|태백"
+81,2027-09-05,2027-09-05,9/5,다이나핏 태백트레일,국내,,https://taebaektrail.com/,51K,51.0,2548,10h30,,"37.16,128.99|태백"
+81,2027-09-05,2027-09-05,9/5,다이나핏 태백트레일,국내,,https://taebaektrail.com/,24K,24.3,1030,6h,,"37.16,128.99|태백"
+81,2027-09-05,2027-09-05,9/5,다이나핏 태백트레일,국내,,https://taebaektrail.com/,13K,13.1,497,6h,,"37.16,128.99|태백"
 82,2027-09-05,2027-09-05,9월,지리산 릿지레이스,국내,,https://m.search.naver.com/search.naver?query=%EC%A7%80%EB%A6%AC%EC%82%B0%20%EB%A6%BF%EC%A7%80%EB%A0%88%EC%9D%B4%EC%8A%A4%202027,67K,67.5,4184,16h,,"35.34,127.73|지리산"
 83,2027-09-09,2027-09-12,9/9~12,Wildstrubel by UTMB,해외(UTMB 메이저),O,https://wildstrubel.utmb.world,Wild 110 Crans-Montana,113,6600,,,"46.31,7.48|크랑몬타나"
 83,2027-09-09,2027-09-12,9/9~12,Wildstrubel by UTMB,해외(UTMB 메이저),O,https://wildstrubel.utmb.world,Wild 70 Kandersteg,72,4600,,,"46.31,7.48|크랑몬타나"
