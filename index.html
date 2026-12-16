@@ -130,8 +130,8 @@ mark{background:#e8336d33;color:inherit;border-radius:3px}
 .msg{font-size:14px;color:var(--plan);min-height:20px;margin-top:8px;font-weight:500}
 .steps{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
 #guide .g0{color:var(--ink);margin-bottom:10px}
-.gd{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;line-height:1.55}
-.gd dt{font-weight:800;white-space:nowrap}.gd dd{margin:0;color:var(--mute)}
+.ugd{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;line-height:1.55}
+.ugd dt{font-weight:800;white-space:nowrap}.ugd dd{margin:0;color:var(--mute)}
 #guide .btn{width:100%}
 #cm{position:fixed;inset:0;z-index:60;cursor:pointer}
 .cm-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(10,16,14,.62);transition:all .25s ease;pointer-events:none}
@@ -1859,7 +1859,7 @@ document.addEventListener("keydown",e=>{if(!CMA)return;if(e.key==="Escape")cmEnd
 addEventListener("resize",()=>{if(CMA)cmShow()});
 const GUIDE=`<div class="panel" id="guide"><h3>사용법</h3>
 <p class="g0">처음이라면 <b>대회 찾기</b>에서 대회를 골라 확정·예정·대기로 표시해 보세요. 고른 대회는 <b>내 시즌</b>에 모여요.</p>
-<dl class="gd">
+<dl class="ugd">
 <dt>내 시즌</dt><dd>고른 대회의 일정·고도표·완주 기록을 봐요. 대회를 누르면 코스, 필수장비 체크, 보급 계획, 날씨, 숙소·항공이 나와요. 종 아이콘은 참가 접수 알림이에요.</dd>
 <dt>대회 찾기</dt><dd>이름·지역으로 검색하고 국내·해외·UTMB·거리별로 걸러 봐요. 목록에 없는 대회는 직접 추가해요.</dd>
 <dt>훈련</dt><dd>운동 요약 화면 캡처를 올리면 기록이 자동으로 들어가요. 시계 활동 파일을 올리면 심박 분석을 받아요.</dd>
