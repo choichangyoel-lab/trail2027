@@ -146,7 +146,7 @@ mark{background:#e8336d33;color:inherit;border-radius:3px}
 .pc-ev{position:relative;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:11px 12px;margin-bottom:8px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 78px;gap:10px;align-items:center;color:var(--ink);cursor:pointer}
 .pc-ev:before{content:"";position:absolute;left:-19px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--dot);border:3px solid var(--paper)}
 .pc-l{display:block;min-width:0}.pc-d{display:block;font-size:12px;color:var(--mute);font-weight:700}.pc-n{display:block;font-size:15px;font-weight:800;margin:2px 0 3px;line-height:1.3}.pc-n small{font-size:12px;color:var(--mute);font-weight:600}
-.pc-s{display:block;font-size:12.5px;color:var(--mute)}.pc-rk{white-space:nowrap}.pc-auto{font-size:10.5px;font-weight:800;color:var(--plan);background:color-mix(in srgb,var(--plan) 12%,transparent);border-radius:5px;padding:1px 5px;margin-left:4px}#v-past .pc{margin-top:8px}.pf-msg b{font-size:inherit}.pc-s b{color:var(--ink);font:900 16px var(--num);margin-right:6px}
+.pc-s{display:block;font-size:12.5px;color:var(--mute)}.pc-rk{white-space:nowrap}.rkp{display:flex;align-items:center;gap:6px}.rkp input[data-rk]{flex:1;min-width:0}.rkp>span{font-weight:800;color:var(--mute)}.rkp input.filled{border:2px solid var(--amb)}.pf-f .rkp{display:flex;margin:0}.pf-f .rkp>span{display:inline;margin:0;font-size:16px}.rkp input{font-weight:400;color:var(--ink)}.tinh{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin-top:3px;line-height:1.4;letter-spacing:-.2px}.pf-h2{margin:-4px 0 8px}.pc-auto{font-size:10.5px;font-weight:800;color:var(--plan);background:color-mix(in srgb,var(--plan) 12%,transparent);border-radius:5px;padding:1px 5px;margin-left:4px}#v-past .pc{margin-top:8px}.pf-msg b{font-size:inherit}.pc-s b{color:var(--ink);font:900 16px var(--num);margin-right:6px}
 .pc-cm{display:block;font-size:12px;color:var(--ink);opacity:.8;margin-top:6px;background:color-mix(in srgb,var(--mute) 9%,transparent);border-radius:8px;padding:5px 7px;line-height:1.45}
 .pc-tag{font-size:10.5px;font-weight:800;color:var(--rib);background:color-mix(in srgb,var(--rib) 13%,transparent);border-radius:5px;padding:1px 5px;margin-left:4px}
 .pc-ev svg{width:78px;height:34px}
@@ -924,7 +924,7 @@ function pastOpen(id,auto){
   ${pfi("pf-n","대회명",PED.n,"text",'list="pf-nl" placeholder="예: 트랜스제주"')}<datalist id="pf-nl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
   ${pfi("pf-c","코스",PED.c,"text",'placeholder="예: 60K"')}
   <div class="pf-g3">${pfi("pf-km","거리 km",PED.km,"text",'inputmode="decimal"')}${pfi("pf-el","상승 m",PED.el,"text",'inputmode="numeric"')}${pfi("pf-dk","멈춘 지점 km",PED.dk,"text",'inputmode="decimal"'+(PED.st==="DNF"?"":" disabled"))}</div>
-  <div class="pf-g">${pfi("pf-t",PED.st==="DNF"?"멈춘 시간":"완주 기록",PED.t,"text",'placeholder="10:42:15" inputmode="numeric"')}${pfi("pf-rk","순위",PED.rk,"text",'placeholder="214 / 611"')}</div>
+  <div class="pf-g">${pfi("pf-t",PED.st==="DNF"?"멈춘 시간":"완주 기록",PED.t,"text",'placeholder="예: 104215" inputmode="numeric" class="tin" autocomplete="off"')}<label class="pf-f"><span>순위</span>${rkPair('id="pf-rk"',PED.rk)}</label></div><small class="tinh pf-h2">완주 기록은 시·분·초 순서로 숫자만 쳐요 · 104215 → 10:42:15</small>
   <p class="pf-cat" id="pfcat"></p>
   <label class="pf-f"><span>메모</span><textarea id="pf-memo" rows="2" placeholder="다음 대회에 기억할 것">${esc(PED.memo||"")}</textarea></label>
   <div id="pfan">${pAnHTML(PED.an)}</div>
@@ -937,7 +937,7 @@ function pfRead(){const v=id=>{const e=$("#"+id);return e?e.value.trim():""};ret
 function pfCat(){const x=pfRead(),c=pcat(x),e=$("#pfcat");if(e)e.innerHTML=c?`거리 급 ${pbadge(c,x.st==="DNF")} <small>거리+상승으로 자동으로 정해요</small>`:`<small>거리와 상승을 넣으면 거리 급(20K·50K·100K·100M)이 정해져요</small>`}
 function pfClose(){const o=$("#pdl");if(o){o.hidden=true;o.innerHTML=""}PED=null;PSRC=null;document.body.style.overflow=""}
 function pfMsg(h){const m=$("#pfmsg");if(m){m.hidden=false;m.innerHTML=h}}
-function pfSet(id,v){const e=$("#"+id);if(!e||v==null||v===""||e.value)return 0;e.value=v;e.classList.add("filled");return 1}
+function pfSet(id,v){const e=$("#"+id);if(!e||v==null||v===""||e.value)return 0;e.value=v;e.classList.add("filled");if(e.type==="hidden")rkSync(e);return 1}
 async function pfCert(f){
   pfMsg("글자 읽는 중… <small>처음엔 10~20초 걸려요</small>");
   try{let file=f;if(/hei[cf]/i.test(f.type+f.name)){try{await loadHeic();const jb=await heic2any({blob:f,toType:"image/jpeg",quality:.85});file=Array.isArray(jb)?jb[0]:jb}catch(e){}}
@@ -998,6 +998,14 @@ document.addEventListener("click",e=>{const t=e.target;
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="pfcert"&&t.files&&t.files[0]){pfCert(t.files[0]);t.value=""}else if(t.id==="pffile"&&t.files&&t.files[0]){pfFile(t.files[0]);t.value=""}else if(t.id==="pf-st"){const d=$("#pf-dk");if(d)d.disabled=t.value!=="DNF";const l=$("#pf-t");if(l)l.closest("label").firstElementChild.textContent=t.value==="DNF"?"멈춘 시간":"완주 기록";pfCat()}});
 document.addEventListener("input",e=>{if(/^pf-(km|el|n|c)$/.test(e.target.id))pfCat()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#pdl")&&!$("#pdl").hidden)pfClose()});
+
+/* ---------- 숫자만으로 시간·순위 입력 ---------- */
+function tinFmt(s){const d=String(s).replace(/\D/g,"").slice(0,7),n=d.length;if(n<=2)return d;if(n<=4)return d.slice(0,n-2)+":"+d.slice(-2);return d.slice(0,n-4)+":"+d.slice(n-4,n-2)+":"+d.slice(-2)}
+document.addEventListener("input",e=>{const el=e.target;if(!el.classList||!el.classList.contains("tin"))return;const f=tinFmt(el.value);if(f!==el.value){el.value=f;try{el.setSelectionRange(f.length,f.length)}catch(er){}}},true);
+function rkPair(attr,val){const m=String(val||"").match(/(\d+)\D+(\d+)/),a=m?m[1]:String(val||"").replace(/\D/g,""),b=m?m[2]:"";
+  return `<span class="rkp"><input inputmode="numeric" data-rk="a" value="${esc(a)}" placeholder="내 순위" aria-label="내 순위" autocomplete="off"><span aria-hidden="true">/</span><input inputmode="numeric" data-rk="b" value="${esc(b)}" placeholder="전체" aria-label="전체 인원" autocomplete="off"><input type="hidden" ${attr} value="${esc(val||"")}"></span>`}
+function rkSync(h){const w=h&&h.closest(".rkp");if(!w)return;const m=String(h.value||"").match(/(\d+)\D+(\d+)/);w.querySelector('[data-rk="a"]').value=m?m[1]:String(h.value||"").replace(/\D/g,"");w.querySelector('[data-rk="b"]').value=m?m[2]:"";w.querySelectorAll("[data-rk]").forEach(i=>i.classList.add("filled"))}
+document.addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.rk)return;e.stopPropagation();el.value=el.value.replace(/\D/g,"");const w=el.closest(".rkp"),a=w.querySelector('[data-rk="a"]').value,b=w.querySelector('[data-rk="b"]').value,h=w.querySelector('input[type=hidden]');h.value=a&&b?`${a} / ${b}`:a;if(h.name&&h.closest("#shb"))field(h)},true);
 function season(){
   const m=mine(),C=clash(),el=$("#v-season");
   if(!m.length){el.innerHTML=`<div id="hint" hidden></div><div class="here" id="here"></div><div class="quick"><button type="button" id="recb" style="grid-column:1/-1">나에게 맞는 대회 추천받기</button><a href="https://utmb.world" target="_blank" rel="noopener">UTMB 공식 ${ext}</a><a href="https://itra.run" target="_blank" rel="noopener">ITRA 공식 ${ext}</a><div class="tape"><span>테이핑 방법 영상</span><a href="https://www.youtube.com/results?search_query=%ED%97%88%EB%B2%85%EC%A7%80+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>허벅지</a><a href="https://www.youtube.com/results?search_query=%EB%AC%B4%EB%A6%8E+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>무릎</a><a href="https://www.youtube.com/results?search_query=%EC%A2%85%EC%95%84%EB%A6%AC+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>종아리</a><a href="https://www.youtube.com/results?search_query=%EB%B0%9C%EB%AA%A9+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>발목</a></div><button type="button" class="ngbtn" data-nug="1">🍌 트레일 보급 가이드</button></div><div class="empty"><b>아직 고른 대회가 없어요.</b><br>대회 찾기에서 대회를 누르고<br>확정·예정·후보·대기 중 하나를 고르면<br>여기에 내 시즌 코스가 그려져요.<br><button type="button" data-go="find">대회 찾기</button></div>`;hint();hereRender();return}
@@ -1369,7 +1377,7 @@ async function rsGo(){
     const t1=(await w.recognize(c)).data.text;let a=parseAct(t1,null),b=parseCert(t1);
     if(!a.km||!(a.h||b.h)||a.el==null||!b.rk){const t2=(await w.recognize(oc)).data.text,a2=parseAct(t2,null),b2=parseCert(t2);for(const k of["km","h","el","hr"])if(a[k]==null||a[k]==="")a[k]=a2[k];for(const k of["h","rk","sc"])if(!b[k])b[k]=b2[k]}
     const h=b.h||a.h;if(cur!==r)return;
-    const put=[];const set=(k,v,lab)=>{if(v==null||v===""||v===0)return;const el=$(`#shb [name="${k}"]`);if(!el)return;el.value=v;field(el);el.classList.add("filled");put.push(lab)};
+    const put=[];const set=(k,v,lab)=>{if(v==null||v===""||v===0)return;const el=$(`#shb [name="${k}"]`);if(!el)return;el.value=v;field(el);el.classList.add("filled");if(el.type==="hidden")rkSync(el);put.push(lab)};
     set("rt",h?hms2(h):"",r.st==="완주"?"기록":"멈춘 시간");
     if(r.st==="완주")set("rk",b.rk,"순위");
     set("ak",a.km?r1(a.km):"","거리");set("ae",a.el?Math.round(a.el):"","상승");set("ahr",a.hr,"평균 심박");
@@ -1383,10 +1391,10 @@ rsPick.addEventListener("change",rsGo);
 const hms2=h=>{if(!h)return"";const s=Math.round(h*3600);return Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 function oqHTML(q){
   if(q.busy)return `<div class="oq"><div class="top">${q.thumb?`<img src="${q.thumb}" alt="">`:""}<div><b>글자 읽는 중…</b><small>처음 한 번은 인식 프로그램(약 5MB)을 받느라 10~20초 걸려요.</small></div></div></div>`;
-  const v=q.v,f=(k,lab,val,ph,miss,type)=>`<label>${lab}<input data-oq="${q.k}" data-f="${k}" ${type==="n"?'inputmode="decimal"':type==="d"?'type="date"':""} value="${esc(val??"")}" placeholder="${ph}" class="${miss?"miss":""}"></label>`;
+  const v=q.v,f=(k,lab,val,ph,miss,type)=>`<label>${lab}<input data-oq="${q.k}" data-f="${k}" ${type==="n"?'inputmode="decimal"':type==="d"?'type="date"':type==="t"?'inputmode="numeric" autocomplete="off"':""} value="${esc(val??"")}" placeholder="${ph}" class="${miss?"miss":""}${type==="t"?" tin":""}">${type==="t"?'<small class="tinh">시·분·초 순서로 숫자만 쳐요 · 104215 → 10:42:15</small>':""}</label>`;
   const dup=TR.find(x=>x.d===v.d&&Math.abs(num(x.km)-num(v.km))<.15&&num(v.km));
   return `<div class="oq"><div class="top">${q.thumb?`<img src="${q.thumb}" alt="">`:""}<div><b>${q.err?"직접 입력해 주세요":"읽은 내용을 확인하세요"}</b><small>${q.err?esc(q.err):"틀린 숫자만 고치고 저장하면 돼요. 노란 칸은 읽지 못한 칸이에요."}</small></div></div>
-  <div class="fg">${f("d","날짜",v.d,"",v.dGuess,"d")}${f("t","제목",v.t,"예: 대모산 트레일",0)}${f("km","거리 km",v.km,"102.6",!v.km,"n")}${f("tm","시간",hms2(v.h),"25:43:51",!v.h)}${f("el","상승 m",v.el,"5004",v.el==null,"n")}${f("hr","평균 심박",v.hr,"123",0,"n")}</div>
+  <div class="fg">${f("d","날짜",v.d,"",v.dGuess,"d")}${f("t","제목",v.t,"예: 대모산 트레일",0)}${f("km","거리 km",v.km,"102.6",!v.km,"n")}${f("tm","시간",hms2(v.h),"예: 254351",!v.h,"t")}${f("el","상승 m",v.el,"5004",v.el==null,"n")}${f("hr","평균 심박",v.hr,"123",0,"n")}</div>
   ${v.dGuess?'<p class="warn">날짜를 찾지 못해서 사진 저장 날짜를 넣었어요. 운동한 날짜인지 확인하세요.</p>':""}${dup?'<p class="warn">같은 날 같은 거리 기록이 이미 있어요.</p>':""}
   <div class="ob"><button type="button" data-oqx="${q.k}">버리기</button><button type="button" class="sv" data-oqs="${q.k}">저장</button></div></div>`;
 }
@@ -1657,7 +1665,7 @@ function nuBox(r){
   let h=`<div class="nu" data-nuk="${esc(k)}"><h4>🍌 보급 계획<button type="button" data-nug="1">보급 가이드</button></h4>
   <p class="nsrc">${esc(r.ev||"이 코스")} · 예상 <b>${hm(H)}</b> (${esc(N.src)})<br>숫자를 바꾸면 바로 다시 계산돼요.</p>
   <div class="nin">
-   <label><span>예상 시간 <i class="u">시:분</i></span><input inputmode="text" data-nuf="h" value="${N.hSet?esc(NU[k].h):hm(H)}" placeholder="12:30"></label>
+   <label><span>예상 시간 <i class="u">시:분</i></span><input inputmode="numeric" class="tin" autocomplete="off" data-nuf="h" value="${N.hSet?esc(NU[k].h):hm(H)}" placeholder="예: 1230"><small class="tinh">시·분 순서로 숫자만 · 1230 → 12:30</small></label>
    <label><span>탄수화물 <i class="u">g/시간</i></span><input inputmode="numeric" data-nuf="c" value="${N.c}"></label>
    <label><span>물 <i class="u">ml/시간</i></span><input inputmode="numeric" data-nuf="f" value="${N.f}"></label>
    <label><span>나트륨 <i class="u">mg/시간</i></span><input inputmode="numeric" data-nuf="s" value="${N.s}"></label>
@@ -1814,10 +1822,10 @@ function rcard(c,alt){const r=c.r,o=c.o;
   <button type="button" class="ad" data-ra="${r.id}" data-rc="${esc(o.n||"")}">예정으로 담기</button></div>`}
 function recView(){
   const A=ABL,M=model(),open=!M||!(GOAL.k||GOAL.m||GOAL.s);
-  const inp2=(id,lab,v,ph,type)=>`<label>${lab}<input id="${id}" ${type==="n"?'type="number" inputmode="decimal" step="any"':""} value="${esc(v??"")}" placeholder="${ph||""}"></label>`;
+  const inp2=(id,lab,v,ph,type)=>`<label>${lab}<input id="${id}" ${type==="n"?'type="number" inputmode="decimal" step="any"':type==="t"?'inputmode="numeric" class="tin" autocomplete="off"':""} value="${esc(v??"")}" placeholder="${ph||""}">${type==="t"?'<small class="tinh">시·분·초 순서로 숫자만 쳐요 · 104215 → 10:42:15</small>':""}</label>`;
   return `<details class="rset" ${open?"open":""}><summary>내 능력치와 올해 목표</summary>
   <h5>능력치 (아는 것만 적어도 돼요)</h5><div class="fg">${inp2("ab-idx","UTMB 인덱스",A.idx,"예: 415","n")}${inp2("ab-itra","ITRA 점수",A.itra,"예: 520","n")}${inp2("ab-lg","가장 길게 뛴 거리 km",A.lg,"예: 60","n")}</div>
-  <h5>최근에 뛴 대회 기록 하나 (선택)</h5><div class="fg" style="grid-template-columns:1fr 1fr 1.2fr">${inp2("ab-rk","거리 km",A.rk,"52","n")}${inp2("ab-re","상승 m",A.re,"3300","n")}${inp2("ab-rt","기록",A.rt,"12:30:00")}</div>
+  <h5>최근에 뛴 대회 기록 하나 (선택)</h5><div class="fg" style="grid-template-columns:1fr 1fr 1.2fr">${inp2("ab-rk","거리 km",A.rk,"52","n")}${inp2("ab-re","상승 m",A.re,"3300","n")}${inp2("ab-rt","기록",A.rt,"예: 123000","t")}</div>
   <h5>올해 목표 대회 수</h5><div class="fg" style="grid-template-columns:1fr 1fr 1fr">${inp2("ab-gk","100K급",GOAL.k,"4","n")}${inp2("ab-gm","100M",GOAL.m,"2","n")}${inp2("ab-gs","짧은·중거리",GOAL.s,"3","n")}</div>
   <h5>범위와 회복 기간</h5><div class="tg2"><button type="button" data-sc="all" aria-pressed="${A.sc!=="kr"}">해외 포함</button><button type="button" data-sc="kr" aria-pressed="${A.sc==="kr"}">국내만</button></div>
   <div class="fg" style="margin-top:10px">${inp2("ab-gp","장거리 대회 사이 최소 회복일",A.gp,"28","n")}</div></details>
@@ -1892,13 +1900,13 @@ function more(){
 function openSheet(r){if(!(history.state&&history.state.sh))history.pushState({v:view,sh:1},"");
   cur=r;const isNew=!r.id,C=clash();
   const t=today(),dd=r.d?days(t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate(),r.d):null;
-  const inp=(k,lab,w,type,ph)=>`<label class="${w?"w":""}">${lab}<input name="${k}" ${type==="n"?'type="number" inputmode="decimal" step="any"':type==="d"?'type="date"':""} value="${esc(r[k]??"")}" placeholder="${ph||""}"></label>`;
+  const inp=(k,lab,w,type,ph)=>type==="rk"?`<label class="${w?"w":""}">${lab}${rkPair(`name="${k}"`,r[k])}</label>`:`<label class="${w?"w":""}">${lab}<input name="${k}" ${type==="n"?'type="number" inputmode="decimal" step="any"':type==="d"?'type="date"':type==="t"?'inputmode="numeric" class="tin" autocomplete="off"':""} value="${esc(r[k]??"")}" placeholder="${ph||""}">${type==="t"?'<small class="tinh">시·분·초 순서로 숫자만 쳐요 · 104215 → 10:42:15</small>':""}</label>`;
   const cl=!isNew&&ST2.includes(r.st)?C.o[r.id]:[],g=!isNew&&ST.includes(r.st)?C.g[r.id]:null;
   $("#shb").innerHTML=`<div class="grab"></div>
   ${isNew?`<h3 id="sht" style="margin:0 0 12px;font-size:21px">대회 직접 추가</h3><div class="fg" style="margin-bottom:14px">${inp("n","대회 이름",1,"","예: 우리 동네 트레일 30K")}${inp("d","시작일",0,"d")}${inp("e","종료일",0,"d")}</div>`:
   `<div class="sh-h"><h3 id="sht">${esc(r.n)}</h3>${dd!=null&&dd>=0?`<div class="dd">D-${dd}<small>${dd===0?"오늘":"남음"}</small></div>`:""}</div><div class="sub"><span>${rng(r)}</span><span>${esc(r.k)}</span><span>${r.c?"2027 날짜 확정":"2026 일정 기준"}</span></div>`}
   <div class="seg" role="group" aria-label="내 상태">${[...ST,"완주","DNF","드랍",""].map(s=>`<button type="button" class="s-${s}" data-s="${s}" aria-pressed="${(r.st||"")===s}">${s||"안 함"}</button>`).join("")}</div>
-  ${r.st==="완주"||r.st==="DNF"?`<div class="res${r.st==="DNF"?" dnf":""}"><div class="res-h">${r.st==="완주"?"내 완주 기록":"DNF 기록"}</div><label class="rsup" for="rspick" id="rsup">📷 시계·기록증 사진으로 채우기</label><div class="rsmsg" id="rsmsg" hidden></div><div class="fg">${inp("rt",r.st==="완주"?"완주 기록":"멈춘 시간",0,"",r.st==="완주"?"12:31:05":"14:20:00")}${inp("rk",r.st==="완주"?"순위":"멈춘 지점",0,"",r.st==="완주"?"45 / 320":"62km CP4")}${inp("ak",r.st==="완주"?"실제 거리 km":"달린 거리 km",0,"n","시계 기록")}${inp("ae","실제 상승 m",0,"n","시계 기록")}${inp("ahr","평균 심박",0,"n","예: 135")}${r.st==="완주"?inp("sc","ITRA·UTMB 점수",0,"n","예: 520"):""}${inp("rv","한 줄 후기",r.st==="완주"?0:1,"","다음엔 초반 페이스 조절")}</div><div class="resx" id="resx">${resLine(r)}</div><div class="phx"><img src="${phOf(r)}" alt="대회 사진"><label for="phpick" data-phpick="${r.id}">사진 ${PH[r.id]?"바꾸기":"넣기"}</label>${PH[r.id]?`<button type="button" id="phdel">사진 빼기</button>`:""}</div></div>`:""}
+  ${r.st==="완주"||r.st==="DNF"?`<div class="res${r.st==="DNF"?" dnf":""}"><div class="res-h">${r.st==="완주"?"내 완주 기록":"DNF 기록"}</div><label class="rsup" for="rspick" id="rsup">📷 시계·기록증 사진으로 채우기</label><div class="rsmsg" id="rsmsg" hidden></div><div class="fg">${inp("rt",r.st==="완주"?"완주 기록":"멈춘 시간",0,"t",r.st==="완주"?"예: 123105":"예: 142000")}${inp("rk",r.st==="완주"?"순위":"멈춘 지점",0,r.st==="완주"?"rk":"",r.st==="완주"?"45 / 320":"62km CP4")}${inp("ak",r.st==="완주"?"실제 거리 km":"달린 거리 km",0,"n","시계 기록")}${inp("ae","실제 상승 m",0,"n","시계 기록")}${inp("ahr","평균 심박",0,"n","예: 135")}${r.st==="완주"?inp("sc","ITRA·UTMB 점수",0,"n","예: 520"):""}${inp("rv","한 줄 후기",r.st==="완주"?0:1,"","다음엔 초반 페이스 조절")}</div><div class="resx" id="resx">${resLine(r)}</div><div class="phx"><img src="${phOf(r)}" alt="대회 사진"><label for="phpick" data-phpick="${r.id}">사진 ${PH[r.id]?"바꾸기":"넣기"}</label>${PH[r.id]?`<button type="button" id="phdel">사진 빼기</button>`:""}</div></div>`:""}
   ${cl.length?`<div class="alert x">날짜가 겹쳐요: ${cl.map(x=>esc(x.n)).join(", ")}</div>`:""}
   ${g!=null&&g>=0&&g<14?`<div class="alert w">다음 대회까지 회복 기간이 ${g}일이에요.</div>`:""}
   ${!isNew&&(isWS(r)||isFinal(r))?`<div class="wsl">${isFinal(r)?"<b>UTMB 월드시리즈 파이널</b> · UTMB·CCC·OCC는 스톤 대신 추첨·자격으로 참가하고, TDS·MCC·ETC·YCC는 스톤을 줘요.":isMajor(r)?"<b>UTMB 월드시리즈 메이저</b> · 완주하면 러닝스톤을 <b>2배</b>로 받아요 (20K 2 · 50K 4 · 100K 6 · 100M 8).":"<b>UTMB 월드시리즈</b> · 완주하면 러닝스톤을 받아요 (20K 1 · 50K 2 · 100K 3 · 100M 4)."}</div>`:""}
