@@ -414,20 +414,24 @@ details[open] summary::after{content:"–"}
 .gl em{font-style:normal;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:auto;white-space:nowrap}
 .gl em.w{background:color-mix(in srgb,var(--plan) 15%,transparent);color:var(--plan)}
 .gl em.n{background:color-mix(in srgb,var(--amb) 20%,transparent);color:var(--warn)}
-.here{margin:0 0 14px}
-.here-go{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--plan) 45%,var(--line));background:color-mix(in srgb,var(--plan) 6%,var(--card));color:var(--plan);font:inherit;cursor:pointer}
-.here-go svg{width:22px;height:22px;flex:none}.here-go span{display:flex;flex-direction:column}.here-go b{font-size:15.5px;color:var(--ink)}.here-go small{font-size:12.5px;color:var(--mute);margin-top:2px}
-.here:has(.here-h){background:linear-gradient(160deg,color-mix(in srgb,var(--plan) 14%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--plan) 25%,var(--line));border-radius:18px;padding:12px 14px}
-.here-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.here-h span{display:flex;align-items:center;gap:6px;color:var(--plan);min-width:0}.here-h b{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.here-h button{font:inherit;font-size:12.5px;font-weight:700;color:var(--plan);background:none;border:0;padding:6px 0;cursor:pointer;white-space:nowrap}
-.here-m{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:6px 0 8px}
-.here-m .hic{font-size:40px;line-height:1}.here-m .ht b{display:block;font:800 40px/1 var(--num);color:var(--ink)}.here-m .ht small{font-size:12.5px;color:var(--mute);white-space:nowrap}
-.here-m .hlh{text-align:right;font:800 15px var(--num)}.here-m .hlh .lo{color:var(--plan)}.here-m .hlh .hi{color:var(--rib)}.here-m .hlh small{display:block;font:600 11.5px var(--sans);color:var(--mute);margin-bottom:2px}.hdet{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin:0 0 8px}
-.haq{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.haq .q{font-size:12px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--mute) 12%,transparent)}.haq .q b{font-weight:800}
-.haq .q.g{background:color-mix(in srgb,#2f7ad1 15%,transparent);color:#2f6fb8}.haq .q.n{background:color-mix(in srgb,#2e9d5b 15%,transparent);color:#23804a}.haq .q.b{background:color-mix(in srgb,#e3a008 22%,transparent);color:#a86a00}.haq .q.x{background:color-mix(in srgb,#d1243b 16%,transparent);color:#c21f35}
-.hhr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.hhr div{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px}.hhr small{font-size:11px;color:var(--mute)}.hhr span{font-size:18px}.hhr b{font:800 14px var(--num)}.hhr .pp{color:var(--plan);font-weight:700}
-.htip{font-size:13px;line-height:1.55;margin:8px 0 0;font-weight:600}
+.here{margin:0 0 12px}
+.here-go{width:100%;display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--plan) 45%,var(--line));background:color-mix(in srgb,var(--plan) 5%,var(--card));color:var(--plan);font:inherit;cursor:pointer}
+.here-go b{font-size:14px;color:var(--ink)}.here-go small{font-size:12px;color:var(--mute);margin-left:auto}
+.here-c{background:color-mix(in srgb,var(--plan) 7%,var(--card));border:1px solid color-mix(in srgb,var(--plan) 22%,var(--line));border-radius:14px;padding:0 12px}
+.hrow{width:100%;display:flex;align-items:center;gap:8px;padding:8px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:48px}
+.hrow .hic{font-size:24px;line-height:1}.hrow .ht{font:800 24px/1 var(--num);color:var(--ink)}
+.hrow .hd{flex:1;min-width:0;font-size:12.5px;color:var(--mute);line-height:1.35}.hrow .hd b{color:var(--ink);font-weight:700}
+.hrow .hd small{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrow .hd small svg{vertical-align:-1px}
+.hrow .q{font-style:normal;font-weight:800}.q.g{color:#2f6fb8}.q.n{color:#23804a}.q.b{color:#b07000}.q.x{color:#c21f35}
+.hrow .hlh{font:800 14px var(--num);white-space:nowrap}.hrow .hlh .lo{color:var(--plan)}.hrow .hlh .hi{color:var(--rib)}
+.hrow .chev{font-size:12px;color:var(--mute)}
+.hloc{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--plan)}.hmsg{flex:1;font-size:12.5px;color:var(--mute)}
+.hre{font:inherit;font-size:12px;font-weight:700;color:var(--plan);background:none;border:0;padding:4px 0;cursor:pointer;margin-left:auto}
+.hdet{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;color:var(--mute);padding:6px 0;border-top:1px solid var(--line)}
+.hhr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:6px 0;border-top:1px solid var(--line)}
+.hhr div{display:flex;flex-direction:column;align-items:center;font-size:11px}.hhr small{font-size:10.5px;color:var(--mute)}.hhr span{font-size:15px}.hhr b{font:800 13px var(--num)}.hhr .pp{color:var(--plan);font-weight:700}
+.htip{font-size:12.5px;line-height:1.5;margin:4px 0 0;font-weight:600}
+.here-c .wxsrc{margin:4px 0 10px;font-size:10.5px}
 .nxw{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0 0}
 .nxw .wx{margin:0;background:none;border:0;padding:0}
 </style>
@@ -1026,20 +1030,21 @@ function hereTip(c,aq){const L=[];const f=c.feel;
   if(aq&&((aq.p25!=null&&aq.p25>35)||(aq.p10!=null&&aq.p10>80)))L.push("미세먼지가 나빠요. 강도를 낮추거나 실내 운동을 고려하세요.");
   if(!L.length)L.push("달리기 좋은 날씨예요. 즐런하세요!");
   return L.join(" ")}
+let HEREOPEN=0;try{HEREOPEN=+localStorage.getItem("plan2027hereopen")||0}catch(e){}
 function hereHTML(){
-  const pin='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-  if(!HERE)return `<button type="button" class="here-go" data-here="1">${pin}<span><b>지금 내 위치 날씨 보기</b><small>기온·체감·미세먼지와 오늘 달리기 팁을 알려줘요</small></span></button>`;
+  const pin='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  if(!HERE)return `<button type="button" class="here-go" data-here="1">${pin}<b>내 위치 날씨 보기</b><small>기온·미세먼지·달리기 팁</small></button>`;
   const v=HEREV,nm=esc(HERE.name||"현재 위치");
-  const head=`<div class="here-h"><span>${pin}<b>${nm}</b></span><button type="button" data-here="1" aria-label="현재 위치 다시 찾기">${HEREBUSY?"찾는 중…":"새로고침"}</button></div>`;
-  if(!v)return head+`<p class="wxn">날씨를 불러오는 중…</p>`;
-  if(v.err)return head+`<p class="wxn">${esc(v.err)}</p>`;
+  if(!v||v.err)return `<div class="here-c"><div class="hrow"><span class="hloc">${pin}${nm}</span><span class="hmsg">${v?esc(v.err):HEREBUSY?"위치 찾는 중…":"날씨 불러오는 중…"}</span><button type="button" class="hre" data-here="1">다시</button></div></div>`;
   const c=v.c,[ic,tx]=WC(c.code),aq=v.aq;
-  const P25=aq?pmLv(aq.p25,15,35,75):null,P10=aq?pmLv(aq.p10,30,80,150):null;
-  return head+`<div class="here-m"><span class="hic" aria-hidden="true">${ic}</span><div class="ht"><b>${Math.round(c.t)}°</b><small>${tx} · 체감 ${Math.round(c.feel)}°</small></div><div class="hlh"><small>오늘</small><span class="lo">${Math.round(c.lo)}°</span> / <span class="hi">${Math.round(c.hi)}°</span></div></div><div class="hdet"><span>☔ 비 ${c.pp??"-"}%</span><span>💨 바람 ${Math.round(c.wind)}km/h</span><span>💧 습도 ${Math.round(c.hum)}%</span></div>
-  ${P25||P10?`<div class="haq">${P10?`<span class="q ${P10[1]}">미세먼지 <b>${P10[0]}</b> ${Math.round(aq.p10)}</span>`:""}${P25?`<span class="q ${P25[1]}">초미세먼지 <b>${P25[0]}</b> ${Math.round(aq.p25)}</span>`:""}</div>`:""}
+  const P25=aq?pmLv(aq.p25,15,35,75):null,P10=aq?pmLv(aq.p10,30,80,150):null,RK={g:0,n:1,b:2,x:3},W=[P10,P25].filter(Boolean).sort((a,b)=>RK[b[1]]-RK[a[1]])[0];
+  const top=`<button type="button" class="hrow" data-hereopen="1" aria-expanded="${!!HEREOPEN}"><span class="hic" aria-hidden="true">${ic}</span><b class="ht">${Math.round(c.t)}°</b><span class="hd"><b>${tx}</b> · 체감 ${Math.round(c.feel)}°<small>${pin} ${esc(String(HERE.name||"현재 위치").split(" ").pop())}${W?` · 미세먼지 <i class="q ${W[1]}">${W[0]}</i>`:""}</small></span><span class="hlh"><span class="lo">${Math.round(c.lo)}°</span>/<span class="hi">${Math.round(c.hi)}°</span></span><span class="chev" aria-hidden="true">${HEREOPEN?"▴":"▾"}</span></button>`;
+  if(!HEREOPEN)return `<div class="here-c">${top}</div>`;
+  return `<div class="here-c open">${top}
+  <div class="hdet"><span>☔ 비 ${c.pp??"-"}%</span><span>💨 ${Math.round(c.wind)}km/h</span><span>💧 ${Math.round(c.hum)}%</span>${aq&&aq.p10!=null?`<span>PM10 ${Math.round(aq.p10)} · PM2.5 ${Math.round(aq.p25)}</span>`:""}<button type="button" class="hre" data-here="1">위치 새로고침</button></div>
   <div class="hhr">${v.hr.map(h=>{const[i]=WC(h.c);return `<div><small>${h.h}시</small><span aria-hidden="true">${i}</span><b>${Math.round(h.t)}°</b><small class="pp">${h.pp!=null&&h.pp>=20?h.pp+"%":"&nbsp;"}</small></div>`}).join("")}</div>
   <p class="htip">🏃 ${esc(hereTip(c,aq))}</p>
-  <p class="wxsrc">위치는 이 폰에만 저장돼요. 날씨와 동네 이름을 찾을 때만 좌표를 날씨 서비스에 보내요. 미세먼지는 모델 추정값이라 에어코리아와 다를 수 있어요.<br>날씨 정보 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · CC BY 4.0</p>`}
+  <p class="wxsrc">위치는 이 폰에만 저장돼요. 날씨와 동네 이름을 찾을 때만 좌표를 날씨 서비스에 보내요. 미세먼지는 모델 추정값이라 에어코리아와 다를 수 있어요. 날씨 정보 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · CC BY 4.0</p></div>`}
 function hereRender(){const b=$("#here");if(!b)return;b.innerHTML=hereHTML();if(HERE&&!HEREV)hereFetch()}
 async function hereFetch(){
   if(!HERE)return;const{la,lo}=HERE;
@@ -1726,6 +1731,7 @@ document.addEventListener("click",async e=>{
     TR.push({id:Date.now(),d:v.d,t:String(v.t||"").slice(0,60),km:num(v.km),h:num(v.h),el:num(v.el),hr:num(v.hr)});saveTR();OQ=OQ.filter(x=>x!==q);trnView();toast("훈련 기록을 저장했어요");return}
   if(t.dataset.trd){const x=TR.find(y=>String(y.id)===t.dataset.trd);if(!x)return;const i=TR.indexOf(x);TR.splice(i,1);saveTR();trnView();undo=()=>{TR.splice(i,0,x);saveTR();trnView()};toast("기록을 지웠어요",true);return}
   if(t.dataset.pv){PV=t.dataset.pv;try{localStorage.setItem("plan2027pv",PV)}catch(er){}prof(mine());toast(PV==="line"?"1년 시즌을 고도표 한 장으로 보여줘요":"완주하면 산이 초록색으로 바뀌어요");return}
+  if(t.dataset.hereopen){HEREOPEN=HEREOPEN?0:1;try{localStorage.setItem("plan2027hereopen",HEREOPEN)}catch(er){}const b=$("#here");if(b)b.innerHTML=hereHTML();return}
   if(t.dataset.here){hereLocate();return}
   if(t.id==="bell"){regOpen(false);return}
   if(t.id==="rgok"||t.id==="rgx"){regClose();return}
