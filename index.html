@@ -129,6 +129,18 @@ mark{background:#e8336d33;color:inherit;border-radius:3px}
 #bktxt{width:100%;height:90px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font:13px/1.4 ui-monospace,monospace;padding:10px;margin-bottom:8px}
 .msg{font-size:14px;color:var(--plan);min-height:20px;margin-top:8px;font-weight:500}
 .steps{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
+#guide .g0{color:var(--ink);margin-bottom:10px}
+.gd{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;line-height:1.55}
+.gd dt{font-weight:800;white-space:nowrap}.gd dd{margin:0;color:var(--mute)}
+#guide .btn{width:100%}
+#cm{position:fixed;inset:0;z-index:60;cursor:pointer}
+.cm-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(10,16,14,.62);transition:all .25s ease;pointer-events:none}
+.cm-tip{position:fixed;left:14px;right:14px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:14px;padding:14px 14px 10px;box-shadow:0 8px 28px rgba(0,0,0,.3);transition:top .25s ease;cursor:default}
+.cm-tip b{font-size:16px;display:block;margin-bottom:4px}.cm-tip p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--mute)}
+.cm-f{display:flex;align-items:center;gap:8px}.cm-f span{flex:1;text-align:center;font:700 12px var(--num);color:var(--mute)}
+.cm-skip{font-size:13px;color:var(--mute);min-height:40px;padding:0 4px;text-decoration:underline}
+.cm-next{min-height:40px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:800;font-size:14px}
+@media (prefers-reduced-motion:reduce){.cm-hole,.cm-tip{transition:none}}
 </style>
 <section class="view" id="v-more" aria-label="백업과 설정" hidden></section>
 <style>
@@ -1698,7 +1710,7 @@ function list(){
 
 /* ---------- more ---------- */
 function more(){
-  $("#v-more").innerHTML=`<div class="panel"><h3>계획 백업</h3><p>계획은 이 휴대폰에만 저장돼요. 휴대폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요. 백업 내용을 카톡 '나와의 채팅'에 붙여넣어 두면 편해요.</p><textarea id="bktxt" aria-label="백업 내용" placeholder="여기에 백업 내용을 붙여넣고 불러오기를 누르세요"></textarea><div class="btns"><button type="button" class="btn" id="bkcopy">백업 복사</button><button type="button" class="btn" id="bkfile">파일로 저장</button><label class="btn">파일에서 읽기<input id="bkin" type="file" accept=".json,application/json,text/plain" hidden></label><button type="button" class="btn pri" id="bkload">불러오기</button></div><div class="msg" id="bkmsg"></div></div>
+  $("#v-more").innerHTML=`${GUIDE}<div class="panel" data-p="bk"><h3>계획 백업</h3><p>계획은 이 휴대폰에만 저장돼요. 휴대폰을 바꾸거나 브라우저 기록을 지우기 전에 백업해 두세요. 백업 내용을 카톡 '나와의 채팅'에 붙여넣어 두면 편해요.</p><textarea id="bktxt" aria-label="백업 내용" placeholder="여기에 백업 내용을 붙여넣고 불러오기를 누르세요"></textarea><div class="btns"><button type="button" class="btn" id="bkcopy">백업 복사</button><button type="button" class="btn" id="bkfile">파일로 저장</button><label class="btn">파일에서 읽기<input id="bkin" type="file" accept=".json,application/json,text/plain" hidden></label><button type="button" class="btn pri" id="bkload">불러오기</button></div><div class="msg" id="bkmsg"></div></div>
   <div class="panel"><h3>폰 캘린더</h3><p>내 시즌의 캘린더 버튼으로 대회를 폰 캘린더에 넣을 수 있어요. 대회 1주 전과 전날에 알림이 와요. 한 번 넣는 방식이라, 대회를 드랍하면 캘린더에서 직접 지워주세요. 캘린더 일정을 지우고 처음부터 다시 넣고 싶으면 기록을 초기화하세요.</p><button type="button" class="btn" id="calreset" style="width:100%;margin-top:12px">캘린더 추가 기록 초기화</button><div class="msg" id="calmsg"></div></div>
   <div class="panel"><h3>크리스마스 테마</h3><p>눈 내리는 상단, 눈 덮인 산, 가장 높은 대회 위의 별. 자동은 12월부터 1월 6일까지만 켜져요.</p><div class="skin3">${[["auto","자동"],["on","항상 켜기"],["off","끄기"]].map(([k,l])=>`<button type="button" data-skin="${k}" aria-pressed="${SKIN===k}">${l}</button>`).join("")}</div></div>
   <div class="panel"><h3>시즌 목표</h3><p>내 시즌의 기록 카드에 진행 막대로 보여요.</p><div class="fg"><label>100K급 완주 목표<input id="gk" type="number" inputmode="numeric" min="0" value="${GOAL.k}"></label><label>100M 완주 목표<input id="gm" type="number" inputmode="numeric" min="0" value="${GOAL.m}"></label></div></div>
@@ -1793,12 +1805,74 @@ function hint(){const h=$("#hint");if(!h||standalone)return;if(!inApp)try{if(loc
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;document.querySelectorAll(".inst").forEach(b=>b.hidden=false)});
 
 /* ---------- render ---------- */
+
+/* ---------- 따라하기 안내 (코치마크) ---------- */
+const CMS={
+ season:[
+  ["#prof","내 시즌 고도표","고른 대회가 산 모양으로 쌓여요. 산을 누르면 그 대회가 열리고, 위 버튼으로 그림 모양을 바꿀 수 있어요."],
+  ["#bell","접수 알림","다가오는 참가 접수 일정을 모아서 알려줘요. 숫자가 보이면 눌러보세요."],
+  ["#here","내 위치 날씨","누르면 지금 있는 곳의 기온·미세먼지와 달리기 팁이 나와요."],
+  [".rec","내 레이스 기록","완주 기록과 시즌 목표 진행률이에요. 대회가 끝나면 결과를 넣어 두세요."],
+  [".tl .row,.tl","내 대회 일정","대회를 누르면 코스·필수장비·보급 계획·날씨·숙소까지 한 화면에 나와요."],
+  ['nav.tabs [data-v="find"]',"대회 추가는 여기서","대회 찾기에서 대회를 골라 확정·예정·대기로 표시하면 내 시즌에 모여요."]],
+ find:[
+  ["#q","검색","대회 이름이나 지역으로 찾아요."],
+  ["#chips","필터","추천·국내·해외·UTMB와 거리별(20K·50K·100K·100M)로 골라 볼 수 있어요."],
+  ["#list .row","대회 고르기","대회를 누르면 상세 정보가 열려요. 거기서 확정·예정·대기를 고르면 내 시즌에 들어가요."],
+  ["#addc","직접 추가","목록에 없는 대회는 직접 추가할 수 있어요."]],
+ trn:[
+  [".tadd label","캡처로 기록 추가","시계 앱의 운동 요약 화면을 캡처해서 올리면 거리·시간·상승이 자동으로 채워져요."],
+  ["#trman","직접 입력","캡처가 없으면 숫자를 직접 넣어도 돼요."],
+  [".hrup","심박 분석","시계 활동 파일(GPX·TCX·FIT)을 올리면 어디서 심박이 높았는지, 무리했는지 알려줘요."]],
+ cmp:[
+  [".pick","코스 고르기","코스를 2개 이상 고르면 거리·고도·경사를 나란히 비교해요."],
+  ["#sc","코스 지도","내 시즌 코스를 거리와 상승으로 한눈에 비교해요."]],
+ more:[
+  ["#guide","사용법","탭별 사용법을 한 페이지로 모아 뒀어요. 안내를 다시 보고 싶으면 여기서 켜요."],
+  [".panel[data-p=bk]","계획 백업","계획은 이 폰에만 저장돼요. 폰을 바꾸기 전에 꼭 백업 복사해 두세요."]]};
+let CMSEEN={};try{CMSEEN=JSON.parse(localStorage.getItem("plan2027cm")||"{}")}catch(e){}
+const cmSave=()=>{try{localStorage.setItem("plan2027cm",JSON.stringify(CMSEEN))}catch(e){}};
+let CMA=null,CMT=0;
+const cmVis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0};
+const cmBlocked=()=>!!$("#wel")||["#rg","#sh","#pst","#gpv"].some(s=>{const e=$(s);return e&&!e.hidden});
+function cmQueue(v){clearTimeout(CMT);if(CMSEEN.off||CMSEEN[v]||CMA||!CMS[v])return;let n=0;const tick=()=>{if(view!==v||CMA||CMSEEN[v]||CMSEEN.off)return;if(cmBlocked()){if(++n<120)CMT=setTimeout(tick,1000);return}cmStart(v)};CMT=setTimeout(tick,700)}
+function cmStart(v){
+  const steps=CMS[v].map(([s,h,x])=>{const el=s.split(",").map(q=>$(q)).find(cmVis);return el?{el,h,x}:null}).filter(Boolean);
+  if(!steps.length){CMSEEN[v]=1;cmSave();return}
+  const o=document.createElement("div");o.id="cm";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","사용법 안내");
+  o.innerHTML=`<div class="cm-hole"></div><div class="cm-tip" role="document"><b id="cmh"></b><p id="cmx"></p><div class="cm-f"><button type="button" class="cm-skip" data-cm="skip">안내 그만 보기</button><span id="cmn"></span><button type="button" class="cm-next" data-cm="next">다음</button></div></div>`;
+  document.body.appendChild(o);CMA={v,steps,i:0,o};document.body.style.overflow="hidden";cmShow()}
+function cmShow(){
+  const {steps,i,o}=CMA,s=steps[i];s.el.scrollIntoView({block:"center",behavior:"instant"});
+  requestAnimationFrame(()=>{if(!CMA)return;const r=s.el.getBoundingClientRect(),vh=innerHeight,vw=innerWidth,pad=6;
+    const top=Math.max(6,r.top-pad),bot=Math.min(vh-6,r.bottom+pad),hole=o.querySelector(".cm-hole");
+    Object.assign(hole.style,{left:Math.max(4,r.left-pad)+"px",top:top+"px",width:Math.min(vw-8,r.width+pad*2)+"px",height:Math.max(24,bot-top)+"px"});
+    $("#cmh").textContent=s.h;$("#cmx").textContent=s.x;$("#cmn").textContent=`${i+1} / ${steps.length}`;
+    const nx=o.querySelector(".cm-next");nx.textContent=i===steps.length-1?"시작하기":"다음";
+    const tip=o.querySelector(".cm-tip"),th=tip.offsetHeight;
+    let y=bot+12;if(y+th>vh-12)y=top-12-th;if(y<12)y=Math.max(12,Math.min(vh-th-12,(vh-th)/2));tip.style.top=y+"px";
+    nx.focus({preventScroll:true})})}
+function cmEnd(all){if(!CMA)return;CMSEEN[CMA.v]=1;if(all)CMSEEN.off=1;cmSave();CMA.o.remove();CMA=null;document.body.style.overflow="";if(all)toast("안내를 껐어요. 백업 탭 사용법에서 다시 켤 수 있어요")}
+document.addEventListener("click",e=>{if(!CMA||!e.target.closest("#cm"))return;e.stopPropagation();e.preventDefault();const b=e.target.closest("[data-cm]");
+  if(b&&b.dataset.cm==="skip")return cmEnd(1);if(CMA.i<CMA.steps.length-1){CMA.i++;cmShow()}else cmEnd(0)},true);
+document.addEventListener("keydown",e=>{if(!CMA)return;if(e.key==="Escape")cmEnd(0);else if(e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();if(CMA.i<CMA.steps.length-1){CMA.i++;cmShow()}else cmEnd(0)}});
+addEventListener("resize",()=>{if(CMA)cmShow()});
+const GUIDE=`<div class="panel" id="guide"><h3>사용법</h3>
+<p class="g0">처음이라면 <b>대회 찾기</b>에서 대회를 골라 확정·예정·대기로 표시해 보세요. 고른 대회는 <b>내 시즌</b>에 모여요.</p>
+<dl class="gd">
+<dt>내 시즌</dt><dd>고른 대회의 일정·고도표·완주 기록을 봐요. 대회를 누르면 코스, 필수장비 체크, 보급 계획, 날씨, 숙소·항공이 나와요. 종 아이콘은 참가 접수 알림이에요.</dd>
+<dt>대회 찾기</dt><dd>이름·지역으로 검색하고 국내·해외·UTMB·거리별로 걸러 봐요. 목록에 없는 대회는 직접 추가해요.</dd>
+<dt>훈련</dt><dd>운동 요약 화면 캡처를 올리면 기록이 자동으로 들어가요. 시계 활동 파일을 올리면 심박 분석을 받아요.</dd>
+<dt>코스 비교</dt><dd>코스를 2개 이상 골라 거리·고도·경사를 나란히 비교해요.</dd>
+<dt>백업</dt><dd>계획은 이 폰에만 저장돼요. 폰을 바꾸기 전에 <b>백업 복사</b>를 눌러 카톡 '나와의 채팅'에 붙여넣어 두세요.</dd>
+</dl><button type="button" class="btn" id="cmre">화면 안내 다시 보기</button></div>`;
 function render(){
   $("#top").classList.toggle("c",view!=="season");
   head();
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
   for(const v of["season","find","trn","cmp","more"])$("#v-"+v).hidden=v!==view;
   if(view==="season")season();else if(view==="find")find();else if(view==="trn")trnView();else if(view==="cmp")cmpView();else more();
+  cmQueue(view);
 }
 function go(v,fp){if(!fp&&v!==view)history.pushState({v},"");view=v;try{localStorage.setItem("plan2027tab",v)}catch(e){}render();window.scrollTo(0,v==="find"?$("main").offsetTop:0)}
 
@@ -1853,6 +1927,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.here){hereLocate();return}
   if(t.dataset.hrax){HRA=null;HRASRC=null;hraSave();trnView();return}
   if(t.dataset.hraadd&&HRA){const id="h"+HRA.at;if(TR.some(x=>x.id===id)){toast("이미 훈련 기록에 있어요");return}TR.push({id,d:HRA.date,t:HRA.title,km:r1(HRA.dist/1000),h:HRA.dur/3600,el:Math.round(HRA.gain),hr:Math.round(HRA.avg)});TR.sort((a,b)=>a.d<b.d?-1:1);saveTR();trnView();toast("훈련 기록에 추가했어요");return}
+  if(t.id==="cmre"){CMSEEN={};cmSave();toast("각 탭에 처음 들어갈 때 안내가 다시 나와요");cmQueue(view);return}
   if(t.id==="bell"){regOpen(false);return}
   if(t.id==="rgok"||t.id==="rgx"){regClose();return}
   if(t.id==="rgday"){try{localStorage.setItem("plan2027rgday",iso(today()))}catch(er){}regClose();toast("오늘은 접수 알림을 다시 띄우지 않을게요. 위쪽 '접수' 버튼으로 언제든 볼 수 있어요");return}
