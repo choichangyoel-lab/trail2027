@@ -155,7 +155,7 @@ mark{background:#e8336d33;color:inherit;border-radius:3px}
 .pf{background:var(--paper);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
 .pf-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pf-h b{font-size:18px}.pf-h button{font-size:26px;line-height:1;color:var(--mute);min-width:40px;min-height:40px}
 .pf-up{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.pf-u{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--rib) 45%,var(--line));background:color-mix(in srgb,var(--rib) 6%,var(--card));font-weight:800;font-size:13px;color:var(--ink);text-align:center;cursor:pointer;padding:4px}.pf-u small{font-weight:600;color:var(--mute);font-size:11px}.pf-u input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.pf-msg{font-size:13px;background:color-mix(in srgb,var(--amb) 14%,transparent);border-radius:10px;padding:8px 10px;margin:0 0 8px;line-height:1.5}
+.pf-up.hl .pf-u{animation:pfhl .8s ease 2}@keyframes pfhl{50%{background:color-mix(in srgb,var(--rib) 22%,var(--card));border-color:var(--rib)}}@media (prefers-reduced-motion:reduce){.pf-up.hl .pf-u{animation:none}}.pf-msg{font-size:13px;background:color-mix(in srgb,var(--amb) 14%,transparent);border-radius:10px;padding:8px 10px;margin:0 0 8px;line-height:1.5}
 .pf-f{display:block;margin-bottom:8px}.pf-f span{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:3px}
 .pf-f input,.pf-f select,.pf-f textarea{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;padding:0 10px;font-family:inherit}.pf-f textarea{padding:8px 10px;min-height:56px}.pf-f input:disabled{opacity:.45}
 .pf-f input.filled{border:2px solid var(--amb)}
@@ -905,7 +905,7 @@ function pastCard(){
     const c=pcat(x),dnf=x.st==="DNF",[,mo,da]=x.d.split("-").map(Number),an=x.an;
     h+=`<button type="button" class="pc-ev${dnf?" dnf":""}" data-pid="${x.id}" style="--dot:${dnf?"var(--rib)":(PCF[c]||"var(--fin)")}"><span class="pc-l"><span class="pc-d">${mo}월 ${da}일${PYR==="all"?"":""} ${pbadge(c,dnf)}${dnf?`<span class="pc-tag">DNF</span>`:""}${x.auto?`<span class="pc-auto">내 시즌</span>`:""}</span><span class="pc-n">${esc(x.n)}${x.c?` <small>${esc(x.c)}</small>`:""}</span><span class="pc-s"><b>${pT(x)||"–"}</b>${dnf&&num(x.dk)?`${r1(num(x.dk))}km 지점`:num(x.km)?`${r1(num(x.km))}km${num(x.el)?` · ${fmt(Math.round(num(x.el)))}m↑`:""}`:""}${x.rk?` · <span class="pc-rk">${esc(String(x.rk).replace(/\s+/g,""))}${/위/.test(x.rk)?"":"위"}</span>`:""}</span>${an&&(an.g.length||an.b.length)?`<span class="pc-cm">${an.g.slice(0,1).map(s=>"👍 "+esc(s)).concat(an.b.slice(0,1).map(s=>"👎 "+esc(s))).join(" · ")}</span>`:""}</span>${pmini(x)}</button>`}
     h+=`</div>`}
-  h+=`<div class="pc-btns"><button type="button" class="a" data-padd="cert">📷 기록증으로 추가</button><button type="button" class="b" data-padd="new">+ 직접 추가</button></div></section>`;
+  h+=`<div class="pc-btns"><button type="button" class="a" data-padd="file">📷 기록증·GPX로 추가</button><button type="button" class="b" data-padd="new">+ 직접 추가</button></div></section>`;
   return h}
 function pAuto(){const linked=new Set(PAST.map(x=>String(x.rid||"")));return mine().filter(r=>(r.st==="완주"||r.st==="DNF")&&!linked.has(String(r.id))).map(r=>({id:"r"+r.id,rid:r.id,auto:1,d:r.d,n:r.n,c:r.ev||"",km:aKm(r)?r1(aKm(r)):"",el:aEl(r)?Math.round(aEl(r)):"",t:r.rt||"",rk:r.rk||"",st:r.st,dk:"",memo:""}))}
 const pAll=()=>PAST.concat(pAuto());
@@ -930,7 +930,7 @@ function pastOpen(id,auto){
   <div id="pfan">${pAnHTML(PED.an)}</div>
   <div class="pf-b">${x?`<button type="button" class="del" data-pfx="del">삭제</button>`:""}<button type="button" class="sv" data-pfx="save">저장</button></div></div>`;
   o.hidden=false;document.body.style.overflow="hidden";pfCat();
-  if(auto==="cert")setTimeout(()=>{const i=$("#pfcert");if(i)i.click()},50);
+  if(auto==="file"){const u=o.querySelector(".pf-up");if(u){u.classList.add("hl");setTimeout(()=>u.classList.remove("hl"),1600)}}
 }
 function pAnHTML(an){if(!an)return"";return `<div class="pf-an"><b>대회 돌아보기</b>${an.g.map(s=>`<p class="g">👍 ${esc(s)}</p>`).join("")}${an.b.map(s=>`<p class="b">👎 ${esc(s)}</p>`).join("")}${!an.g.length&&!an.b.length?`<p>특별히 튀는 구간 없이 고르게 달렸어요.</p>`:""}<small>${an.hr?"심박·속도 기준":"심박이 없어 경사를 감안한 속도로만 봤어요"} · 그래프의 어두운 띠가 가장 힘들었던 구간이에요</small></div>`}
 function pfRead(){const v=id=>{const e=$("#"+id);return e?e.value.trim():""};return{...PED,d:v("pf-d")||PED.d,st:v("pf-st"),n:v("pf-n"),c:v("pf-c"),km:v("pf-km"),el:v("pf-el"),dk:v("pf-dk"),t:v("pf-t"),rk:v("pf-rk"),memo:v("pf-memo")}}
