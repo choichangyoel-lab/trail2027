@@ -399,11 +399,18 @@ details[open] summary::after{content:"–"}
 .wxs button{border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700;padding:0 14px}
 .wxr{display:flex;flex-direction:column;gap:4px;margin-top:6px}.wxr button{text-align:start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px}
 .wxr button small{color:var(--mute);margin-left:6px}
-.gear summary small{font:800 15px var(--num);color:var(--mute);margin-left:auto;margin-right:10px}
+.gear{background:var(--card);border:1.5px solid color-mix(in srgb,var(--fin) 45%,var(--line));border-radius:16px;padding:4px 14px 10px;margin:0 0 14px;box-shadow:0 2px 10px #0000000d}
+.gear.ok{border-color:var(--fin);background:color-mix(in srgb,var(--fin) 7%,var(--card))}
+.gear summary{align-items:center;gap:10px;padding:12px 0 10px}.gear summary::after{font-size:20px;color:var(--mute)}
+.gear .gi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--fin) 16%,transparent);color:var(--fin)}
+.gear .gt{display:flex;flex-direction:column;min-width:0;flex:1}.gear .gt b{font-size:16.5px;font-weight:800}.gear .gt small{font-size:12px;font-weight:500;color:var(--mute);margin-top:1px}
+.gear .gp{font:800 15px var(--num);color:var(--fin);background:color-mix(in srgb,var(--fin) 13%,transparent);border-radius:99px;padding:4px 10px;white-space:nowrap;margin-right:4px}.gear .gp.ok{background:var(--fin);color:#fff;font:800 13px var(--sans)}
+.gbar{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--mute) 16%,transparent);overflow:hidden;margin:8px 0 0}.gbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--fin);transition:width .25s ease}
+
 .gl{display:flex;flex-direction:column;margin:0 0 6px}
-.gl label{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.gl label{display:flex;align-items:center;gap:11px;padding:11px 8px;margin:0 -8px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink)}.gl label:last-child{border-bottom:0}
 .gl input{width:22px;height:22px;accent-color:var(--fin);flex:none}
-.gl label.ck span{color:var(--mute);text-decoration:line-through}
+.gl label.ck{border-radius:10px;background:color-mix(in srgb,var(--fin) 9%,transparent);border-bottom-color:transparent}.gl label.ck span{color:var(--fin);font-weight:700}
 .gl em{font-style:normal;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:auto;white-space:nowrap}
 .gl em.w{background:color-mix(in srgb,var(--plan) 15%,transparent);color:var(--plan)}
 .gl em.n{background:color-mix(in srgb,var(--amb) 20%,transparent);color:var(--warn)}
@@ -1009,7 +1016,7 @@ function gearList(r){
   return{L,cold,hot,rain};
 }
 function gearFill(r){const box=$("#gear");if(!box||!cur||cur!==r)return;const{L,cold,hot,rain}=gearList(r),ck=new Set(String(r.gc||"").split(",").filter(Boolean));
-  const done=L.filter(i=>ck.has(i[0])).length;$("#gearn").textContent=`${done}/${L.length}`;
+  const done=L.filter(i=>ck.has(i[0])).length,all=done===L.length,gn=$("#gearn");gn.textContent=all?"다 챙겼어요":`${done} / ${L.length}`;gn.classList.toggle("ok",all);$(".gear").classList.toggle("ok",all);const gb=$("#gearbar");if(gb)gb.style.width=`${L.length?done/L.length*100:0}%`;
   box.innerHTML=`<div class="gl">${L.map(([k,lab,w])=>`<label class="${ck.has(k)?"ck":""}"><input type="checkbox" data-gk="${k}" ${ck.has(k)?"checked":""}><span>${esc(lab)}</span>${k==="band"?`<a class="tv" href="https://www.youtube.com/results?search_query=%EB%9F%AC%EB%8B%9D+%ED%85%8C%EC%9D%B4%ED%95%91" target="_blank" rel="noopener">▶ 영상</a>`:""}${w==="w"?`<em class="w">날씨</em>`:w?`<em class="n">해외</em>`:""}</label>`).join("")}</div>
   <p class="wxn">${rain||cold||hot?[rain&&"비",cold&&"추위",hot&&"더위"].filter(Boolean).join("·")+"에 대비해 날씨 장비를 추가했어요. ":""}트레일 대회에서 공통으로 많이 요구하는 장비 기준이에요. 대회마다 필수장비가 다르니 공식 공지를 꼭 확인하세요.</p>`}
 
@@ -1530,7 +1537,7 @@ function openSheet(r){if(!(history.state&&history.state.sh))history.pushState({v
   ${isNew?"":`<div class="gpbox">${gpxBox(r)}</div>`}
   ${isNew?"":nuBox(r)}
   ${isNew||!ST2.includes(r.st)?"":`<div class="wx" id="wx"></div><div class="wxloc" id="wxl" hidden><div class="wxs"><input id="lq" placeholder="지역 이름 (예: 장수군, 샤모니)" autocomplete="off"><button type="button" id="lqb">찾기</button></div><div class="wxr" id="lqr"></div></div>`}
-  ${isNew||!ST.includes(r.st)?"":`<details class="gear"><summary>필수장비 체크 <small id="gearn"></small></summary><div id="gear"></div></details>`}
+  ${isNew||!ST.includes(r.st)?"":`<details class="gear"><summary><span class="gi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5a4 4 0 0 1 8 0v2"/><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M9 13h6M9 17h6"/></svg></span><span class="gt"><b>필수장비 체크</b><small>짐 쌀 때 하나씩 체크하세요</small><span class="gbar"><i id="gearbar"></i></span></span><span class="gp" id="gearn"></span></summary><div id="gear"></div></details>`}
   ${isNew?"":regBox(r)}
   ${okU(r.u)?`<a class="golink" href="${esc(r.u)}" target="_blank" rel="noopener">${lt(r.u)} 열기 ${ext}</a>`:""}
   ${isNew||!r.n?"":`<a class="golink yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.n.replace(/\s*\(.*?\)/g,"")+(/트레일|trail|ultra|울트라/i.test(r.n)?"":String(r.k).startsWith("국내")?" 트레일러닝":" trail"))}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg> 유튜브에서 대회 영상 보기 ${ext}</a>${aiBox(r)}`}
