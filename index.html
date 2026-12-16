@@ -485,6 +485,19 @@ details[open] summary::after{content:"–"}
 </style>
 <style>
 .tadd{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin:14px 0 6px}
+.tadd .hrup{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--rib) 45%,var(--line));background:color-mix(in srgb,var(--rib) 7%,var(--card));color:var(--rib);font-weight:800;cursor:pointer;position:relative}
+.tadd .hrup small{font-weight:600;color:var(--mute);font-size:12px}.tadd .hrup input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hra{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0 16px}
+.hra-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.hra-h b{font-size:16px;display:block}.hra-h small{font-size:12px;color:var(--mute)}.hra-h button{font-size:22px;line-height:1;background:none;border:0;color:var(--mute);padding:0 4px;cursor:pointer}
+.hra-s{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 6px;text-align:center}.hra-s div{font-size:10.5px;color:var(--mute)}.hra-s b{display:block;font:800 17px var(--num);color:var(--ink)}
+.hrch{display:block;width:100%;height:auto;margin:4px 0 0}.hra-lg{font-size:11px;color:var(--mute);margin:2px 0 10px}.hra-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.hra h5{font-size:14px;margin:12px 0 6px}.hra h5 small{font-size:11.5px;color:var(--mute);font-weight:500;margin-left:6px}
+.zbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line)}.zbar i{display:block;height:100%}
+.zl{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:6px 0 0;font-size:12px}.zl span{display:flex;align-items:center;gap:5px}.zl i{width:9px;height:9px;border-radius:2px;flex:none}.zl b{font-weight:800}
+.hrmx{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:13px;font-weight:700}.hrmx input{width:78px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:800 16px var(--num);text-align:center}.hrmx small{font-weight:500;color:var(--mute);font-size:11.5px}
+.hra-a{list-style:none;padding:0;margin:0;display:grid;gap:6px}.hra-a li{font-size:13.5px;line-height:1.55;padding:9px 10px;border-radius:10px;background:color-mix(in srgb,var(--mute) 8%,transparent)}.hra-a li.w{background:color-mix(in srgb,var(--amb) 14%,transparent)}.hra-a li.g{background:color-mix(in srgb,var(--fin) 11%,transparent)}
+.hra-load{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.hra-load div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.hra-load small{display:block;font-size:10.5px;color:var(--mute)}.hra-load b{display:block;font-size:14.5px;margin:2px 0}
+.hra-k summary{font-size:13.5px}.hra-k table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}.hra-k th,.hra-k td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center}.hra-k th{color:var(--mute);font-weight:600}.hra-k tr.hot td{background:color-mix(in srgb,var(--rib) 10%,transparent);font-weight:700}.hra-k td small{color:var(--mute);margin-left:2px}
 .tadd label,.tadd button{min-height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--card)}
 .tadd label{background:var(--forest);color:#fff;border-color:transparent}
 .tadd input{position:absolute;width:1px;height:1px;opacity:0}
@@ -1211,11 +1224,116 @@ function trnStats(){
 }
 function wkChart(W,key,col,unit){const mx=Math.max(1,...W.map(w=>w[key])),Wd=340,H=120,bw=Wd/12;
   return `<svg class="tch" viewBox="0 0 ${Wd} ${H+18}" role="img" aria-label="최근 12주 주간 ${unit}">${W.map((w,i)=>{const h=w[key]/mx*(H-16);return `<rect x="${i*bw+4}" y="${H-h}" width="${bw-8}" height="${Math.max(h,w[key]?2:0)}" rx="3" fill="${col}" opacity="${i===11?1:.65}"/>${w[key]&&(i===11||w[key]===mx)?`<text x="${i*bw+bw/2}" y="${H-h-4}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${fmt(Math.round(w[key]))}</text>`:""}${i%2===1?`<text x="${i*bw+bw/2}" y="${H+14}" text-anchor="middle" font-size="10" fill="var(--mute)">${md(w.a)}</text>`:""}`}).join("")}<line x1="0" x2="${Wd}" y1="${H}" y2="${H}" stroke="var(--line)"/></svg>`}
+
+/* ---------- 심박 분석 (GPX·TCX·FIT) ---------- */
+let HRA=null;try{HRA=JSON.parse(localStorage.getItem("plan2027hra")||"null")}catch(e){}
+let HRMAX=0;try{HRMAX=+localStorage.getItem("plan2027hrmax")||0}catch(e){}
+const hraSave=()=>{try{localStorage.setItem("plan2027hra",JSON.stringify(HRA))}catch(e){}};
+const ZC=["#8fb3d6","#3fbf7f","#e3a008","#f07b2e","#e8336d"],ZN=["Z1 회복","Z2 지구력","Z3 템포","Z4 역치","Z5 최대"];
+const hvs=(a,b,c,d)=>{const R=6371000,toR=x=>x*Math.PI/180,dl=toR(c-a),dn=toR(d-b),s=Math.sin(dl/2)**2+Math.cos(toR(a))*Math.cos(toR(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(s)))};
+async function hraParse(file){
+  const nm=file.name.toLowerCase();let P=[],title=file.name.replace(/\.(gpx|tcx|fit)$/i,"");
+  if(nm.endsWith(".fit")){
+    const buf=new Uint8Array(await file.arrayBuffer());
+    const {Decoder,Stream}=await import("https://cdn.jsdelivr.net/npm/@garmin/fitsdk@21/+esm");
+    const dec=new Decoder(Stream.fromByteArray(buf));if(!dec.isFIT())throw new Error("FIT 파일이 아니에요");
+    const {messages}=dec.read();const S=180/2**31;
+    for(const m of messages.recordMesgs||[]){if(!m.timestamp)continue;P.push({t:new Date(m.timestamp).getTime()/1000,la:m.positionLat!=null?m.positionLat*S:null,lo:m.positionLong!=null?m.positionLong*S:null,e:m.enhancedAltitude??m.altitude??null,hr:m.heartRate??null,d:m.distance??null})}
+  }else{
+    const txt=await file.text(),x=new DOMParser().parseFromString(txt,"application/xml");
+    const first=(el,n)=>{const L=el.getElementsByTagNameNS("*",n);return L.length?L[0].textContent:null};
+    const tn=first(x,"name");if(tn)title=tn.trim();
+    if(nm.endsWith(".tcx")||x.getElementsByTagNameNS("*","Trackpoint").length){
+      for(const tp of x.getElementsByTagNameNS("*","Trackpoint")){const tm=first(tp,"Time");if(!tm)continue;const hrv=tp.getElementsByTagNameNS("*","HeartRateBpm")[0];
+        P.push({t:Date.parse(tm)/1000,la:+first(tp,"LatitudeDegrees")||null,lo:+first(tp,"LongitudeDegrees")||null,e:first(tp,"AltitudeMeters")!=null?+first(tp,"AltitudeMeters"):null,d:first(tp,"DistanceMeters")!=null?+first(tp,"DistanceMeters"):null,hr:hrv?+first(hrv,"Value"):null})}
+    }else{
+      for(const tp of x.getElementsByTagNameNS("*","trkpt")){const tm=first(tp,"time");if(!tm)continue;const hrs=[...tp.getElementsByTagNameNS("*","*")].find(n=>/^(hr|heartrate)$/i.test(n.localName));
+        P.push({t:Date.parse(tm)/1000,la:+tp.getAttribute("lat"),lo:+tp.getAttribute("lon"),e:first(tp,"ele")!=null?+first(tp,"ele"):null,d:null,hr:hrs?+hrs.textContent:null})}
+    }
+  }
+  P=P.filter(p=>isFinite(p.t)).sort((a,b)=>a.t-b.t);if(P.length<20)throw new Error("기록된 점이 너무 적어요");
+  /* 거리 채우기 */
+  if(P.some(p=>p.d==null)){let d=0;for(let i=0;i<P.length;i++){if(i&&P[i].la!=null&&P[i-1].la!=null)d+=hvs(P[i-1].la,P[i-1].lo,P[i].la,P[i].lo);P[i].d=d}}
+  /* 고도 다듬기 */
+  const E=P.map(p=>p.e);for(let i=0;i<P.length;i++){let s=0,n=0;for(let k=-3;k<=3;k++){const v=E[i+k];if(v!=null){s+=v;n++}}P[i].es=n?s/n:null}
+  if(!P.some(p=>p.hr))throw new Error("이 파일에는 심박 기록이 없어요. 시계에서 심박을 켜고 기록한 활동인지 확인하세요");
+  return{title,P,date:iso(new Date(P[0].t*1000))};
+}
+function hraAnalyze(src,hrmax){
+  const P=src.P,N=P.length,t0=P[0].t;let maxObs=0;for(const p of P)if(p.hr>maxObs)maxObs=p.hr;
+  const MX=hrmax||Math.max(maxObs,150);const zof=h=>h<MX*.6?0:h<MX*.7?1:h<MX*.8?2:h<MX*.9?3:4;
+  let mov=0,zt=[0,0,0,0,0],hrS=0,hrT=0,gain=0,loss=0,lastE=P[0].es;
+  for(let i=1;i<N;i++){const a=P[i-1],b=P[i],dt=Math.min(30,b.t-a.t);if(dt<=0)continue;const v=(b.d-a.d)/(b.t-a.t);if(v>0.4)mov+=dt;
+    if(a.hr){zt[zof(a.hr)]+=dt;hrS+=a.hr*dt;hrT+=dt}
+    if(b.es!=null&&lastE!=null){const de=b.es-lastE;if(Math.abs(de)>=2){if(de>0)gain+=de;else loss-=de;lastE=b.es}}else if(b.es!=null)lastE=b.es}
+  const dist=P[N-1].d,dur=P[N-1].t-t0,avg=hrT?hrS/hrT:0;
+  /* 100m 구간 */
+  const seg=[];let j=0;for(let s=0;s<dist;s+=100){const a=j;while(j<N-1&&P[j].d<s+100)j++;const b=j;if(b<=a)continue;let hs=0,hn=0;for(let k=a;k<b;k++)if(P[k].hr){hs+=P[k].hr;hn++}
+    const de=(P[b].es??0)-(P[a].es??0),dd=Math.max(1,P[b].d-P[a].d);seg.push({x:P[a].d/1000,e:P[a].es,hr:hn?hs/hn:null,g:de/dd*100,dt:P[b].t-P[a].t})}
+  /* km 스플릿 */
+  const km=[];j=0;for(let s=0;s<dist;s+=1000){const a=j;while(j<N-1&&P[j].d<s+1000)j++;const b=j;if(b<=a)continue;let hs=0,hn=0,g=0,l=0,le=P[a].es;for(let k=a+1;k<=b;k++){if(P[k].hr){hs+=P[k].hr;hn++}if(P[k].es!=null&&le!=null){const de=P[k].es-le;if(Math.abs(de)>=2){de>0?g+=de:l-=de;le=P[k].es}}}
+    km.push({k:km.length+1,len:(P[b].d-P[a].d)/1000,t:P[b].t-P[a].t,hr:hn?hs/hn:null,up:g,dn:l})}
+  /* 고심박 구간 (최대의 85% 이상 90초 이상) */
+  const th=MX*.85,ep=[];let st=-1,gap=0;for(let i=0;i<N;i++){const hi=P[i].hr&&P[i].hr>=th;if(hi){if(st<0)st=i;gap=0}else if(st>=0){gap+=i?P[i].t-P[i-1].t:0;if(gap>30){const en=i;if(P[en].t-P[st].t>=90)ep.push([st,en]);st=-1;gap=0}}}
+  if(st>=0&&P[N-1].t-P[st].t>=90)ep.push([st,N-1]);
+  const EP=ep.map(([a,b])=>{let pk=0,hs=0,hn=0;for(let k=a;k<=b;k++){if(P[k].hr){pk=Math.max(pk,P[k].hr);hs+=P[k].hr;hn++}}const dd=Math.max(1,P[b].d-P[a].d);return{a:P[a].d/1000,b:P[b].d/1000,dur:P[b].t-P[a].t,pk,avg:hs/hn,g:((P[b].es??0)-(P[a].es??0))/dd*100}}).sort((x,y)=>y.dur-x.dur);
+  /* 오르막·평지 심박 */
+  const wavg=f=>{let s=0,w=0;for(const g of seg)if(g.hr&&f(g.g)){s+=g.hr*g.dt;w+=g.dt}return w>60?s/w:null};
+  const upHR=wavg(g=>g>=8),flHR=wavg(g=>Math.abs(g)<3),dnHR=wavg(g=>g<=-8);
+  /* 심박 드리프트: 노력거리(km+상승/100) 당 심박, 전반 vs 후반 */
+  const half=i0=>{let ef=0,hs=0,hn=0,tt=0;const a=i0?Math.floor(N/2):0,b=i0?N-1:Math.floor(N/2);let up=0,le=P[a].es;for(let k=a+1;k<=b;k++){if(P[k].hr){hs+=P[k].hr;hn++}if(P[k].es!=null&&le!=null){const de=P[k].es-le;if(de>=2){up+=de;le=P[k].es}else if(de<=-2)le=P[k].es}}tt=P[b].t-P[a].t;ef=((P[b].d-P[a].d)/1000+up/100)/(tt/3600);return{ef,hr:hs/Math.max(1,hn)}};
+  const h1=half(0),h2=half(1),dec=h1.ef&&h2.ef?((h1.ef/h1.hr)-(h2.ef/h2.hr))/(h1.ef/h1.hr)*100:0;
+  /* 초반 15% */
+  let e15=0,e15n=0;for(const p of P){if(p.t-t0>dur*.15)break;if(p.hr){e15+=p.hr;e15n++}}e15=e15n?e15/e15n:0;
+  /* 훈련 부하 (Edwards TRIMP) */
+  const trimp=zt.reduce((s,v,i)=>s+v/60*(i+1),0);
+  const load=trimp<90?["가벼움","12~24시간"]:trimp<180?["보통","24~36시간"]:trimp<300?["힘듦","36~48시간"]:trimp<450?["매우 힘듦","48~72시간"]:["극한","72시간 이상"];
+  /* 조언 */
+  const A=[],tot=zt.reduce((a,b)=>a+b,0)||1,hiPct=(zt[3]+zt[4])/tot*100,z12=(zt[0]+zt[1])/tot*100;
+  if(e15&&avg&&e15>avg+5&&zof(e15)>=3)A.push(["w",`초반이 빨랐어요. 처음 ${Math.round(dur*.15/60)}분 평균 심박이 ${Math.round(e15)}bpm으로 전체 평균(${Math.round(avg)})보다 높아요. 처음 30분은 대화가 되는 강도로 시작하세요.`]);
+  for(const e of EP.slice(0,3)){A.push(["w",`${r1(e.a)}~${r1(e.b)}km 구간에서 ${Math.round(e.dur/60)}분 동안 최대심박의 85% 이상(최고 ${e.pk}bpm)이 이어졌어요${e.g>=6?` · 평균 경사 ${Math.round(e.g)}% 오르막`:""}. ${e.g>=6?"이런 오르막은 뛰지 말고 빠르게 걷는 파워하이킹으로 바꾸면 후반 체력을 아낄 수 있어요.":"이 강도는 오래 유지하면 후반에 무너지기 쉬워요."}`])}
+  if(upHR&&flHR&&upHR-flHR>=12)A.push(["w",`경사 8% 이상 오르막에서 평균 ${Math.round(upHR)}bpm으로 평지(${Math.round(flHR)}bpm)보다 ${Math.round(upHR-flHR)}bpm 높았어요. 오르막에서 보폭을 줄이고, 심박이 ${Math.round(MX*.85)}을 넘으면 걷기로 바꾸세요.`]);
+  else if(upHR&&flHR)A.push(["g",`오르막 심박(${Math.round(upHR)})과 평지 심박(${Math.round(flHR)}) 차이가 작아요. 오르막 강도 조절이 잘 됐어요.`]);
+  if(dur>=5400&&dec>=5)A.push(["w",`후반 심박 드리프트가 ${Math.round(dec)}%예요. 같은 노력에 심박이 점점 올라갔다는 뜻이라, 초반 과속이나 수분·보급 부족을 의심해 보세요. 5% 아래가 안정적이에요.`]);
+  else if(dur>=5400)A.push(["g",`후반 심박 드리프트가 ${Math.max(0,Math.round(dec))}%로 안정적이에요. 이 거리에서는 유산소 지구력이 충분해요.`]);
+  if(dur>=7200&&hiPct>=25)A.push(["w",`Z4·Z5 시간이 ${Math.round(hiPct)}%예요. 2시간 넘는 훈련에서 이 비율이 높으면 회복이 오래 걸리고 부상 위험이 커져요. 장거리 훈련은 Z2 위주로 하세요.`]);
+  if(dur>=3600&&z12>=70)A.push(["g",`Z1·Z2 비율이 ${Math.round(z12)}%예요. 울트라 준비에 좋은 지구력 훈련이에요.`]);
+  if(!hrmax)A.unshift(["i",`최대심박을 입력하지 않아서 이 기록의 최고 심박(${maxObs}bpm)을 기준으로 계산했어요. 실제 최대심박을 넣으면 구간이 더 정확해져요.`]);
+  return{title:src.title,date:src.date,dist,dur,mov,gain,loss,avg,maxObs,MX,zt,seg,km,EP,upHR,flHR,dnHR,dec,trimp,load,A,at:Date.now()};
+}
+function hraChart(R){
+  const W=340,H=150,top=8,bot=124,S=R.seg,mx=R.dist/1000||1;if(!S.length)return"";
+  const es=S.map(s=>s.e).filter(v=>v!=null),emin=Math.min(...es),emax=Math.max(...es),er=Math.max(50,emax-emin);
+  const hs=S.map(s=>s.hr).filter(Boolean),hmin=Math.min(...hs)-5,hmaxv=Math.max(...hs)+5;
+  const X=x=>x/mx*W,YE=e=>bot-(e-emin)/er*(bot-top)*.75,YH=h=>bot-(h-hmin)/(hmaxv-hmin)*(bot-top);
+  let s=`<svg class="hrch" viewBox="0 0 ${W} ${H}" role="img" aria-label="거리별 고도와 심박">`;
+  for(const e of R.EP)s+=`<rect x="${X(e.a)}" y="${top}" width="${Math.max(2,X(e.b)-X(e.a))}" height="${bot-top}" fill="#e8336d" opacity=".12"/>`;
+  if(es.length)s+=`<path d="M0,${bot} ${S.map(g=>g.e!=null?`L${X(g.x).toFixed(1)},${YE(g.e).toFixed(1)}`:"").join(" ")} L${W},${bot}Z" fill="var(--mute)" opacity=".18"/>`;
+  for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];if(!a.hr||!b.hr)continue;const z=b.hr<R.MX*.6?0:b.hr<R.MX*.7?1:b.hr<R.MX*.8?2:b.hr<R.MX*.9?3:4;s+=`<line x1="${X(a.x).toFixed(1)}" y1="${YH(a.hr).toFixed(1)}" x2="${X(b.x).toFixed(1)}" y2="${YH(b.hr).toFixed(1)}" stroke="${ZC[z]}" stroke-width="2.2" stroke-linecap="round"/>`}
+  const st=mx>30?10:mx>12?5:mx>5?2:1;for(let k=0;k<=mx;k+=st)s+=`<text x="${Math.min(W-18,Math.max(4,X(k)))}" y="${H-10}" font-size="10" fill="var(--mute)" text-anchor="${k?"middle":"start"}">${k}</text>`;
+  s+=`<text x="${W}" y="${H-10}" font-size="10" fill="var(--mute)" text-anchor="end">km</text><text x="2" y="${top+10}" font-size="10" fill="var(--mute)">${Math.round(hmaxv)}bpm</text><text x="2" y="${bot-3}" font-size="10" fill="var(--mute)">${Math.round(hmin)}</text></svg>`;
+  return s}
+function hraHTML(){
+  if(!HRA)return"";const R=HRA,tot=R.zt.reduce((a,b)=>a+b,0)||1,pace=R.mov&&R.dist?R.mov/(R.dist/1000):0;
+  return `<div class="hra"><div class="hra-h"><div><b>${esc(R.title)}</b><small>${esc(R.date)} · 심박 분석</small></div><button type="button" data-hrax="1" aria-label="분석 닫기">×</button></div>
+  <div class="hra-s"><div><b>${fmt(r1(R.dist/1000))}</b>km</div><div><b>${hms2(R.dur/3600)}</b>시간</div><div><b>${fmt(Math.round(R.gain))}</b>m↑</div><div><b>${Math.round(R.avg)}</b>평균 bpm</div><div><b>${R.maxObs}</b>최고 bpm</div></div>
+  ${hraChart(R)}<p class="hra-lg"><i style="background:#e8336d;opacity:.3"></i>붉은 띠 = 최대심박 85% 이상이 90초 넘게 이어진 구간 · 회색 = 고도</p>
+  <h5>심박 구간 시간 <small>최대심박 ${R.MX}bpm 기준</small></h5>
+  <div class="zbar">${R.zt.map((v,i)=>v/tot>.005?`<i style="width:${v/tot*100}%;background:${ZC[i]}"></i>`:"").join("")}</div>
+  <div class="zl">${R.zt.map((v,i)=>`<span><i style="background:${ZC[i]}"></i>${ZN[i]} <b>${Math.round(v/tot*100)}%</b> ${Math.round(v/60)}분</span>`).join("")}</div>
+  <label class="hrmx">최대심박<input inputmode="numeric" id="hrmx" value="${HRMAX||""}" placeholder="${R.maxObs}"><small>bpm · 바꾸면 다시 계산돼요</small></label>
+  <h5>분석 결과</h5><ul class="hra-a">${R.A.map(([k,tx])=>`<li class="${k}">${k==="w"?"⚠️":k==="g"?"✅":"ℹ️"} ${esc(tx)}</li>`).join("")}</ul>
+  <div class="hra-load"><div><small>훈련 부하</small><b>${R.load[0]}</b><small>TRIMP ${Math.round(R.trimp)}</small></div><div><small>권장 회복</small><b>${R.load[1]}</b><small>다음 강훈련까지</small></div><div><small>오르막 / 평지 심박</small><b>${R.upHR?Math.round(R.upHR):"–"} / ${R.flHR?Math.round(R.flHR):"–"}</b><small>경사 8%↑ / ±3%</small></div></div>
+  <details class="hra-k"><summary>1km 구간별 기록</summary><table><tr><th>km</th><th>시간</th><th>심박</th><th>↑/↓</th></tr>${R.km.map(k=>`<tr${k.hr&&k.hr>=R.MX*.85?' class="hot"':""}><td>${k.k}${k.len<.95?`<small>(${r1(k.len)})</small>`:""}</td><td>${Math.floor(k.t/60)}:${String(Math.round(k.t%60)).padStart(2,"0")}</td><td>${k.hr?Math.round(k.hr):"–"}</td><td>${Math.round(k.up)}/${Math.round(k.dn)}</td></tr>`).join("")}</table></details>
+  <button type="button" class="golink calone" data-hraadd="1">훈련 기록에 추가</button>
+  <p class="wxsrc">심박 구간은 최대심박 비율(60·70·80·90%)로 나눴어요. 훈련 부하와 회복 시간은 일반적인 추정치이고 의학적 판단이 아니에요. 가슴 통증·어지러움·평소와 다른 숨참이 있으면 운동을 멈추고 진료를 받으세요. 파일은 폰 안에서만 읽고 어디에도 보내지 않아요.</p></div>`}
+let HRASRC=null;
+async function hraFile(f){toast("활동 파일을 읽는 중이에요…");try{HRASRC=await hraParse(f);HRA=hraAnalyze(HRASRC,HRMAX);hraSave();trnView();setTimeout(()=>{const e=$(".hra");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50)}catch(e){toast(e&&e.message?e.message:"파일을 읽지 못했어요. GPX·TCX·FIT 파일인지 확인하세요")}}
 function trnView(){
   const el=$("#v-trn");if(!el)return;const S=trnStats(),pct=(a,b)=>b?Math.round((a-b)/b*100):null,ch=v=>v==null?"":`<span class="${v>=0?"up":"dn"}">${v>=0?"▲":"▼"}${Math.abs(v)}%</span>`;
   const nx=mine().filter(r=>ST.includes(r.st)&&ed(r)>=iso(today())).sort((a,b)=>a.d<b.d?-1:1)[0];
-  let h=`<div class="tadd"><label>${shareI.replace('M12 3v12M8 7l4-4 4 4','M12 15V3M8 11l4 4 4-4')} 캡처로 기록 추가<input type="file" accept="image/*" multiple id="ocrin"></label><button type="button" id="trman">직접 입력</button></div>
-  <p class="tnote">가민 커넥트·순토 앱의 운동 요약 화면을 캡처해서 올리면 거리·시간·상승·심박을 자동으로 읽어요. 여러 장을 한 번에 골라도 돼요. 사진은 폰 안에서만 읽고 저장하지 않아요.</p>`;
+  let h=`<div class="tadd"><label>${shareI.replace('M12 3v12M8 7l4-4 4 4','M12 15V3M8 11l4 4 4-4')} 캡처로 기록 추가<input type="file" accept="image/*" multiple id="ocrin"></label><button type="button" id="trman">직접 입력</button><label class="hrup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg> 심박 분석 <small>GPX·TCX·FIT 활동 파일</small><input type="file" accept=".gpx,.tcx,.fit,application/gpx+xml,application/octet-stream" id="hrain"></label></div>
+  <p class="tnote">가민 커넥트·순토 앱의 운동 요약 화면을 캡처해서 올리면 거리·시간·상승·심박을 자동으로 읽어요. 여러 장을 한 번에 골라도 돼요. 사진은 폰 안에서만 읽고 저장하지 않아요.</p>${hraHTML()}`;
   h+=OQ.map(oqHTML).join("");
   if(!S.T.length){el.innerHTML=h+`<div class="empty" style="padding:36px 12px"><b>아직 훈련 기록이 없어요</b><br>운동 기록 캡처를 올리면 주간 거리와 상승,<br>장거리 기록, 성장 추이가 여기에 쌓여요.</div>`;return}
   const v4=pct(S.r4.km,S.p4.km),e4=pct(S.r4.el,S.p4.el),ef=S.e4&&S.ep?pct(S.e4,S.ep):null;
@@ -1733,6 +1851,8 @@ document.addEventListener("click",async e=>{
   if(t.dataset.pv){PV=t.dataset.pv;try{localStorage.setItem("plan2027pv",PV)}catch(er){}prof(mine());toast(PV==="line"?"1년 시즌을 고도표 한 장으로 보여줘요":"완주하면 산이 초록색으로 바뀌어요");return}
   if(t.dataset.hereopen){HEREOPEN=HEREOPEN?0:1;try{localStorage.setItem("plan2027hereopen",HEREOPEN)}catch(er){}const b=$("#here");if(b)b.innerHTML=hereHTML();return}
   if(t.dataset.here){hereLocate();return}
+  if(t.dataset.hrax){HRA=null;HRASRC=null;hraSave();trnView();return}
+  if(t.dataset.hraadd&&HRA){const id="h"+HRA.at;if(TR.some(x=>x.id===id)){toast("이미 훈련 기록에 있어요");return}TR.push({id,d:HRA.date,t:HRA.title,km:r1(HRA.dist/1000),h:HRA.dur/3600,el:Math.round(HRA.gain),hr:Math.round(HRA.avg)});TR.sort((a,b)=>a.d<b.d?-1:1);saveTR();trnView();toast("훈련 기록에 추가했어요");return}
   if(t.id==="bell"){regOpen(false);return}
   if(t.id==="rgok"||t.id==="rgx"){regClose();return}
   if(t.id==="rgday"){try{localStorage.setItem("plan2027rgday",iso(today()))}catch(er){}regClose();toast("오늘은 접수 알림을 다시 띄우지 않을게요. 위쪽 '접수' 버튼으로 언제든 볼 수 있어요");return}
@@ -1783,6 +1903,8 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   const done=()=>toast("질문을 복사했어요. Gemini 입력창에 붙여넣기 하세요");
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(done).catch(()=>{fb()});}else fb()}catch(er){fb()}
   function fb(){try{const ta=document.createElement("textarea");ta.value=q;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done()}catch(er){}}},true);
+document.addEventListener("change",e=>{if(e.target.id==="hrain"&&e.target.files&&e.target.files[0]){hraFile(e.target.files[0]);e.target.value=""}});
+document.addEventListener("input",e=>{if(e.target.id!=="hrmx")return;clearTimeout(hraFile.t);hraFile.t=setTimeout(()=>{const v=+e.target.value;if(v&&(v<120||v>230))return;HRMAX=v||0;try{localStorage.setItem("plan2027hrmax",HRMAX)}catch(er){}if(HRASRC){HRA=hraAnalyze(HRASRC,HRMAX);hraSave();const y=window.scrollY;trnView();window.scrollTo(0,y);const n=$("#hrmx");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}else toast("최대심박을 저장했어요. 다음 분석부터 적용돼요")},700)});
 document.addEventListener("input",e=>{const f=e.target.dataset&&e.target.dataset.nuf;if(!f)return;const b=e.target.closest(".nu");if(!b)return;const k=b.dataset.nuk;NU[k]=NU[k]||{};const v=e.target.value.trim();if(v)NU[k][f]=v;else delete NU[k][f];saveNU();clearTimeout(nuRefresh.t);nuRefresh.t=setTimeout(()=>nuRefresh(k),f==="h"?700:350)});
 phPick.addEventListener("change",phGo);phPick.addEventListener("input",phGo);
 document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest("[data-phpick]");if(!l)return;PHT=l.dataset.phpick;try{sessionStorage.setItem("plan2027pht",PHT)}catch(er){}phPick.value=""},true);
