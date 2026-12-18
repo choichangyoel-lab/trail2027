@@ -149,6 +149,7 @@ mark{background:#e8336d33;color:inherit;border-radius:3px}
 .cal-ym .sp{display:flex;height:6px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mute) 12%,transparent);width:100%}.cal-ym .sp i{display:block;height:100%}
 .cal-ym .my{font-size:10.5px;color:var(--plan);font-weight:800;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cal-ym.pk{background:color-mix(in srgb,#fc5a00 7%,var(--card))}.cal-ym.now{outline:2px solid var(--ink)}
+.sbar{margin:16px 2px 8px}.sbar .count{font-weight:800;font-size:15px;color:var(--ink)}.scal{margin-bottom:12px}
 .cal-note{font-size:12px;color:var(--mute);margin:6px 2px 10px;line-height:1.5}
 .pc{margin:16px 0 14px}.pc-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}.pc-h b{font-size:18px}.pc-h small{font-size:12px;color:var(--mute)}
 .pc-yr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}.pc-yr::-webkit-scrollbar{display:none}
@@ -1089,7 +1090,7 @@ document.addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.data
 function season(){
   const m=mine(),C=clash(),el=$("#v-season");
   if(!m.length){el.innerHTML=`<div id="hint" hidden></div><div class="here" id="here"></div><div class="quick"><button type="button" id="recb" style="grid-column:1/-1">나에게 맞는 대회 추천받기</button><a href="https://utmb.world" target="_blank" rel="noopener">UTMB 공식 ${ext}</a><a href="https://itra.run" target="_blank" rel="noopener">ITRA 공식 ${ext}</a><div class="tape"><span>테이핑 방법 영상</span><a href="https://www.youtube.com/results?search_query=%ED%97%88%EB%B2%85%EC%A7%80+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>허벅지</a><a href="https://www.youtube.com/results?search_query=%EB%AC%B4%EB%A6%8E+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>무릎</a><a href="https://www.youtube.com/results?search_query=%EC%A2%85%EC%95%84%EB%A6%AC+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>종아리</a><a href="https://www.youtube.com/results?search_query=%EB%B0%9C%EB%AA%A9+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>발목</a></div><button type="button" class="ngbtn" data-nug="1">🍌 트레일 보급 가이드</button></div><div class="empty"><b>아직 고른 대회가 없어요.</b><br>대회 찾기에서 대회를 누르고<br>확정·예정·후보·대기 중 하나를 고르면<br>여기에 내 시즌 코스가 그려져요.<br><button type="button" data-go="find">대회 찾기</button></div>`;hint();hereRender();return}
-  let h=`<div id="hint" hidden></div><div class="here" id="here"></div><div class="quick"><button type="button" class="poster" id="pstb">2027 확정·예정 대회 한 장으로 보기</button><button type="button" class="poster fin" id="pstf">2027 완주한 대회 한 장으로 보기</button><button type="button" id="recb" style="grid-column:1/-1">나에게 맞는 대회 추천받기</button><a href="https://utmb.world" target="_blank" rel="noopener">UTMB 공식 ${ext}</a><a href="https://itra.run" target="_blank" rel="noopener">ITRA 공식 ${ext}</a><div class="tape"><span>테이핑 방법 영상</span><a href="https://www.youtube.com/results?search_query=%ED%97%88%EB%B2%85%EC%A7%80+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>허벅지</a><a href="https://www.youtube.com/results?search_query=%EB%AC%B4%EB%A6%8E+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>무릎</a><a href="https://www.youtube.com/results?search_query=%EC%A2%85%EC%95%84%EB%A6%AC+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>종아리</a><a href="https://www.youtube.com/results?search_query=%EB%B0%9C%EB%AA%A9+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>발목</a></div><button type="button" class="ngbtn" data-nug="1">🍌 트레일 보급 가이드</button></div><div class="nxw" id="nxw" hidden><div class="wx"></div></div>${recCard()}${calCard()}<div class="tl">`,lm=0,open=false;
+  let h=`<div id="hint" hidden></div><div class="here" id="here"></div><div class="quick"><button type="button" class="poster" id="pstb">2027 확정·예정 대회 한 장으로 보기</button><button type="button" class="poster fin" id="pstf">2027 완주한 대회 한 장으로 보기</button><button type="button" id="recb" style="grid-column:1/-1">나에게 맞는 대회 추천받기</button><a href="https://utmb.world" target="_blank" rel="noopener">UTMB 공식 ${ext}</a><a href="https://itra.run" target="_blank" rel="noopener">ITRA 공식 ${ext}</a><div class="tape"><span>테이핑 방법 영상</span><a href="https://www.youtube.com/results?search_query=%ED%97%88%EB%B2%85%EC%A7%80+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>허벅지</a><a href="https://www.youtube.com/results?search_query=%EB%AC%B4%EB%A6%8E+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>무릎</a><a href="https://www.youtube.com/results?search_query=%EC%A2%85%EC%95%84%EB%A6%AC+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>종아리</a><a href="https://www.youtube.com/results?search_query=%EB%B0%9C%EB%AA%A9+%ED%85%8C%EC%9D%B4%ED%95%91+%EB%9F%AC%EB%8B%9D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>발목</a></div><button type="button" class="ngbtn" data-nug="1">🍌 트레일 보급 가이드</button></div><div class="nxw" id="nxw" hidden><div class="wx"></div></div>${recCard()}${calCard()}<div class="fbar sbar"><span class="count">내 대회 ${m.length}개</span><div class="fvs" role="group" aria-label="내 대회 보기 방식"><button type="button" data-sv="l" aria-pressed="${SV==="l"}">☰ 리스트</button><button type="button" data-sv="c" aria-pressed="${SV==="c"}">▦ 캘린더</button></div></div>${SV==="c"?`<div class="scal">${calView(m.slice().sort((a,b)=>a.d.localeCompare(b.d)),s=>esc(s),SCS)}</div>`:""}<div class="tl"${SV==="c"?" hidden":""}>`,lm=0,open=false;
   m.forEach((r,i)=>{
     const mo=pd(r.d).getMonth()+1;
     if(mo!==lm){if(open)h+=`</div></div>`;h+=`<div class="mo"><div class="ml">${mo}<small>월</small></div><div class="rail">`;lm=mo;open=true}
@@ -2092,7 +2093,8 @@ function recRes(){
 
 /* ---------- 대회 찾기: 리스트 / 캘린더 ---------- */
 let FV="l";try{FV=localStorage.getItem("plan2027fv")==="c"?"c":"l"}catch(e){}
-let CALY="m",CALM="",CALD="";
+const FCS={M:"",D:"",Y:"m",k:"f"},SCS={M:"",D:"",Y:"m",k:"s"};const SCC={"확정":"#1f8a5b","예정":"#2d5b86","대기":"#e3a008","완주":"#14241d","DNF":"#e8336d","드랍":"#9aa39f"};
+let SV="l";try{SV=localStorage.getItem("plan2027sv")==="c"?"c":"l"}catch(e){}
 const CALC={M:"#f42525",K:"#5cc443","5":"#fc5a00","2":"#d6c800",x:"#9aa39f"};
 function ccat(r){const c=catsOf(r),s=subsOf(r);return c.has("M")?"M":c.has("K")?"K":s.has("5")?"5":s.has("2")?"2":"x"}
 const CALN={M:"100M",K:"100K",5:"50K",2:"20K"};
@@ -2100,36 +2102,39 @@ function rowH(r,hl){return `<div class="row${r.st==="드랍"?" drop":""}"><butto
 function fbar(n){return `<div class="fbar"><span class="count">${n}개 대회</span><div class="fvs" id="fvseg" role="group" aria-label="보기 방식"><button type="button" data-fv="l" aria-pressed="${FV==="l"}">☰ 리스트</button><button type="button" data-fv="c" aria-pressed="${FV==="c"}">▦ 캘린더</button></div></div>`}
 const ymk=d=>d.slice(0,7),addM=(k,n)=>{const[y,m]=k.split("-").map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
 function calRange(){const ks=data.races.map(r=>ymk(r.d)).sort();return[ks[0],ks[ks.length-1]]}
-function calView(l,hl){
+const shortN=n=>{const w=n.replace(/\s*by UTMB.*$/i,"").replace(/\(.*?\)/g,"").trim().split(/\s+/);return(w[0].length<=5||/^(ultra-?trail|trail|grand|mt\.?|the|hoka|tor)$/i.test(w[0]))&&w[1]?w[0]+" "+w[1]:w[0]};
+function calView(l,hl,S){S=S||FCS;const sk=S.k==="s",dot=r=>sk?(SCC[r.st]||"#9aa39f"):CALC[ccat(r)];
   const[lo,hi]=calRange(),today=iso(new Date());
-  if(!CALM){const nx=l.find(r=>r.e>=today)||l[0];CALM=nx?ymk(nx.d<today?today:nx.d):ymk(today);if(CALM<lo)CALM=lo;if(CALM>hi)CALM=hi}
-  const[Y,M]=CALM.split("-").map(Number);
-  const leg=`<div class="cal-leg">${["M","K","5","2"].map(c=>`<span><i style="background:${CALC[c]}"></i>${CALN[c]}</span>`).join("")}<span><i class="my"></i>내 대회</span></div>`;
-  const ym=`<div class="fvs sm" role="group" aria-label="달력 단위"><button type="button" data-caly="m" aria-pressed="${CALY==="m"}">월</button><button type="button" data-caly="y" aria-pressed="${CALY==="y"}">연</button></div>`;
-  if(CALY==="y"){
+  if(!S.M){const nx=l.find(r=>(r.e||r.d)>=today)||l[0];S.M=nx?ymk(nx.d<today?today:nx.d):ymk(today);if(S.M<lo)S.M=lo;if(S.M>hi)S.M=hi}
+  const[Y,M]=S.M.split("-").map(Number);
+  const leg=sk?`<div class="cal-leg">${["확정","예정","대기","완주","DNF"].filter(s=>l.some(r=>r.st===s)).map(s=>`<span><i style="background:${SCC[s]}"></i>${s}</span>`).join("")}</div>`:`<div class="cal-leg">${["M","K","5","2"].map(c=>`<span><i style="background:${CALC[c]}"></i>${CALN[c]}</span>`).join("")}<span><i class="my"></i>내 대회</span></div>`;
+  const ym=`<div class="fvs sm" role="group" aria-label="달력 단위"><button type="button" data-caly="m" aria-pressed="${S.Y==="m"}">월</button><button type="button" data-caly="y" aria-pressed="${S.Y==="y"}">연</button></div>`;
+  if(S.Y==="y"){
     const ys=[...new Set(data.races.map(r=>+r.d.slice(0,4)))].sort(),y=Y;
     let h=`<div class="cal-h">${ym}<b>${y}년</b><div class="cal-nv"><button type="button" data-calyr="${y-1}" aria-label="이전 해" ${ys.includes(y-1)?"":"disabled"}>‹</button><button type="button" data-calyr="${y+1}" aria-label="다음 해" ${ys.includes(y+1)?"":"disabled"}>›</button></div></div><div class="cal-yg">`;
     const cnt=[];for(let m=1;m<=12;m++)cnt.push(l.filter(r=>r.d.startsWith(`${y}-${String(m).padStart(2,"0")}`)).length);const pk=Math.max(...cnt);
-    for(let m=1;m<=12;m++){const k=`${y}-${String(m).padStart(2,"0")}`,Rm=l.filter(r=>r.d.startsWith(k)),C={};Rm.forEach(r=>{const c=ccat(r);C[c]=(C[c]||0)+1});const my=Rm.filter(r=>r.st&&r.st!=="드랍");
-      h+=`<button type="button" class="cal-ym${k===CALM?" now":""}${Rm.length&&Rm.length>=pk*.8?" pk":""}" data-calm="${k}"><b>${m}월</b><span class="n">${Rm.length}<small>개</small></span><span class="sp">${["M","K","5","2","x"].filter(c=>C[c]).map(c=>`<i style="width:${C[c]/Rm.length*100}%;background:${CALC[c]}"></i>`).join("")}</span>${my.length?`<span class="my">● ${esc(my.map(r=>r.n.replace(/\s*by UTMB.*$/i,"").split(/[ (]/)[0]).join(", "))}</span>`:""}</button>`}
-    return h+`</div>${leg}<p class="cal-note">주황 배경은 대회가 많은 달이에요. 막대 색은 거리급 비율이에요. 달을 누르면 그 달 달력이 열려요.</p>`}
+    for(let m=1;m<=12;m++){const k=`${y}-${String(m).padStart(2,"0")}`,Rm=l.filter(r=>r.d.startsWith(k)),C={};Rm.forEach(r=>{const c=sk?r.st:ccat(r);C[c]=(C[c]||0)+1});const my=Rm.filter(r=>r.st&&r.st!=="드랍");
+      h+=`<button type="button" class="cal-ym${k===S.M?" now":""}${!sk&&Rm.length&&Rm.length>=pk*.8?" pk":""}" data-calm="${k}"><b>${m}월</b><span class="n">${Rm.length}<small>개</small></span><span class="sp">${(sk?["확정","예정","대기","완주","DNF","드랍"]:["M","K","5","2","x"]).filter(c=>C[c]).map(c=>`<i style="width:${C[c]/Rm.length*100}%;background:${sk?SCC[c]:CALC[c]}"></i>`).join("")}</span>${my.length?`<span class="my">● ${esc(my.map(r=>shortN(r.n)).join(", "))}</span>`:""}</button>`}
+    return h+`</div>${leg}<p class="cal-note">${sk?"막대 색은 확정·예정·대기 비율이에요.":"주황 배경은 대회가 많은 달이에요. 막대 색은 거리급 비율이에요."} 달을 누르면 그 달 달력이 열려요.</p>`}
   const st=new Date(Y,M-1,1).getDay(),n=new Date(Y,M,0).getDate();
-  let h=`<div class="cal-h">${ym}<b>${Y}년 ${M}월</b><div class="cal-nv"><button type="button" data-calm="${addM(CALM,-1)}" aria-label="이전 달" ${CALM<=lo?"disabled":""}>‹</button><button type="button" data-calm="${addM(CALM,1)}" aria-label="다음 달" ${CALM>=hi?"disabled":""}>›</button></div></div>
+  let h=`<div class="cal-h">${ym}<b>${Y}년 ${M}월</b><div class="cal-nv"><button type="button" data-calm="${addM(S.M,-1)}" aria-label="이전 달" ${S.M<=lo?"disabled":""}>‹</button><button type="button" data-calm="${addM(S.M,1)}" aria-label="다음 달" ${S.M>=hi?"disabled":""}>›</button></div></div>
   <div class="cal-wk">${"일월화수목금토".split("").map(s=>`<span>${s}</span>`).join("")}</div><div class="cal-gr">`;
   for(let i=0;i<st;i++)h+=`<span class="cal-c o"></span>`;
-  for(let d=1;d<=n;d++){const ds=`${CALM}-${String(d).padStart(2,"0")}`,Rd=l.filter(r=>r.d<=ds&&(r.e||r.d)>=ds),dw=(st+d-1)%7,my=Rd.find(r=>r.st&&r.st!=="드랍");
-    h+=`<button type="button" class="cal-c${dw===0?" su":dw===6?" sa":""}${ds===CALD?" sel":""}${ds===today?" td":""}${my?" my t-"+my.st:""}" data-cald="${ds}" aria-label="${M}월 ${d}일 대회 ${Rd.length}개"${Rd.length?"":" disabled"}><span class="dn">${d}</span>${Rd.length?`<span class="cn">${Rd.length}</span><span class="dots">${Rd.slice().sort((a,b)=>"MK52x".indexOf(ccat(a))-"MK52x".indexOf(ccat(b))).slice(0,6).map(r=>`<i style="background:${CALC[ccat(r)]}"></i>`).join("")}</span>`:""}</button>`}
+  for(let d=1;d<=n;d++){const ds=`${S.M}-${String(d).padStart(2,"0")}`,Rd=l.filter(r=>r.d<=ds&&(r.e||r.d)>=ds),dw=(st+d-1)%7,my=sk?null:Rd.find(r=>r.st&&r.st!=="드랍");
+    h+=`<button type="button" class="cal-c${dw===0?" su":dw===6?" sa":""}${ds===S.D?" sel":""}${ds===today?" td":""}${my?" my t-"+my.st:""}" data-cald="${ds}" aria-label="${M}월 ${d}일 대회 ${Rd.length}개"${Rd.length?"":" disabled"}><span class="dn">${d}</span>${Rd.length?`<span class="cn">${Rd.length}</span><span class="dots">${Rd.slice().sort((a,b)=>"MK52x".indexOf(ccat(a))-"MK52x".indexOf(ccat(b))).slice(0,6).map(r=>`<i style="background:${dot(r)}"></i>`).join("")}</span>`:""}</button>`}
   h+=`</div>${leg}`;
-  const L=CALD&&CALD.startsWith(CALM)?l.filter(r=>r.d<=CALD&&(r.e||r.d)>=CALD):l.filter(r=>r.d.startsWith(CALM)||(r.d<CALM+"-01"&&(r.e||r.d)>=CALM+"-01"));
-  const dd=CALD&&CALD.startsWith(CALM)?pd(CALD):null;
+  const L=S.D&&S.D.startsWith(S.M)?l.filter(r=>r.d<=S.D&&(r.e||r.d)>=S.D):l.filter(r=>r.d.startsWith(S.M)||(r.d<S.M+"-01"&&(r.e||r.d)>=S.M+"-01"));
+  const dd=S.D&&S.D.startsWith(S.M)?pd(S.D):null;
   h+=`<div class="cal-day"><div class="cal-dh">${dd?`${M}월 ${dd.getDate()}일 (${"일월화수목금토"[dd.getDay()]}) · ${L.length}개 대회<button type="button" data-cald="" class="cal-all">${M}월 전체 보기</button>`:`${M}월 전체 · ${L.length}개 대회<small>날짜를 누르면 그날 대회만 보여요</small>`}</div>${L.length?L.map(r=>rowH(r,hl)).join(""):`<div class="empty">이 달에는 조건에 맞는 대회가 없어요.</div>`}</div>`;
   return h}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-fv],[data-caly],[data-calm],[data-cald],[data-calyr]");if(!t||!t.closest("#v-find"))return;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-fv],[data-sv],[data-caly],[data-calm],[data-cald],[data-calyr]");if(!t)return;const inF=t.closest("#v-find"),inS=t.closest("#v-season");if(!inF&&!inS)return;
+  const S=inS?SCS:FCS,re=()=>{if(inS){const y=scrollY;season();scrollTo(0,y)}else list()};
   if(t.dataset.fv){FV=t.dataset.fv;try{localStorage.setItem("plan2027fv",FV)}catch(er){}list();return}
-  if(t.dataset.caly){CALY=t.dataset.caly;list();return}
-  if(t.dataset.calyr){CALM=t.dataset.calyr+"-"+(CALM.slice(5)||"01");list();return}
-  if(t.dataset.calm!==undefined){CALM=t.dataset.calm;CALD="";CALY="m";list();const g=$(".cal-h");if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView({block:"start"});return}
-  if(t.dataset.cald!==undefined){CALD=t.dataset.cald===CALD?"":t.dataset.cald;list();const s=$(".cal-day");if(s&&CALD)s.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(t.dataset.sv){SV=t.dataset.sv;try{localStorage.setItem("plan2027sv",SV)}catch(er){}re();return}
+  if(t.dataset.caly){S.Y=t.dataset.caly;re();return}
+  if(t.dataset.calyr){S.M=t.dataset.calyr+"-"+(S.M.slice(5)||"01");re();return}
+  if(t.dataset.calm!==undefined){S.M=t.dataset.calm;S.D="";S.Y="m";re();return}
+  if(t.dataset.cald!==undefined){S.D=t.dataset.cald===S.D?"":t.dataset.cald;re();const s=$((inS?"#v-season ":"#v-find ")+".cal-day");if(s&&S.D)s.scrollIntoView({behavior:"smooth",block:"start"});return}
 },true);
 function find(){
   const el=$("#v-find");
@@ -2156,7 +2161,7 @@ function list(){
     if(flt==="m"&&!catsOf(r).has("M"))return false;
     return !qq||hay(r).includes(qq.replace(/\s/g,""))});
   const hl=s=>{const e=esc(s);if(!qq)return e;const i=s.toLowerCase().indexOf(qq);return i<0?e:esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+qq.length))+"</mark>"+esc(s.slice(i+qq.length))};
-  if(FV==="c"){$("#list").innerHTML=fbar(l.length)+calView(l,hl);return}
+  if(FV==="c"){$("#list").innerHTML=fbar(l.length)+calView(l,hl,FCS);return}
   let h=fbar(l.length),lm="";
   for(const r of l){
     const d=pd(r.d),key=d.getFullYear()+"-"+d.getMonth();
@@ -2268,6 +2273,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;docume
 /* ---------- 따라하기 안내 (코치마크) ---------- */
 const CMS={
  season:[
+  [".sbar .fvs","리스트·캘린더","내 대회를 달력으로 볼 수 있어요. 색은 확정·예정·대기 상태예요."],
   ["#prof","내 시즌 고도표","고른 대회가 산 모양으로 쌓여요. 산을 누르면 그 대회가 열리고, 위 버튼으로 그림 모양을 바꿀 수 있어요."],
   ["#bell","접수 알림","다가오는 참가 접수 일정을 모아서 알려줘요. 숫자가 보이면 눌러보세요."],
   ["#here","내 위치 날씨","누르면 지금 있는 곳의 기온·미세먼지와 달리기 팁이 나와요."],
