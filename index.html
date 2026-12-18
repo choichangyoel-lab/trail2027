@@ -1028,7 +1028,7 @@ function pastOpen(id,auto){
   o.hidden=false;document.body.style.overflow="hidden";if(!(history.state&&history.state.pf))history.pushState({v:view,pf:1},"");ppBox();pfCat();pfCourses();
   if(auto==="file"){const u=o.querySelector(".pf-up");if(u){u.classList.add("hl");setTimeout(()=>u.classList.remove("hl"),1600)}}
 }
-function pAnHTML(an){if(!an)return"";return `<div class="pf-an"><b>대회 돌아보기</b>${an.g.map(s=>`<p class="g">👍 ${esc(s)}</p>`).join("")}${an.b.map(s=>`<p class="b">👎 ${esc(s)}</p>`).join("")}${!an.g.length&&!an.b.length?`<p>특별히 튀는 구간 없이 고르게 달렸어요.</p>`:""}<small>${an.hr?"심박·속도 기준":"심박이 없어 경사를 감안한 속도로만 봤어요"} · 그래프의 어두운 띠가 가장 힘들었던 구간이에요</small></div>`}
+function pAnHTML(an){if(!an)return"";an={...an,b:(an.b||[]).filter(s=>{const m=String(s).match(/평균보다 (\d+)% 빨랐/);return!m||+m[1]<=150})};return `<div class="pf-an"><b>대회 돌아보기</b>${an.g.map(s=>`<p class="g">👍 ${esc(s)}</p>`).join("")}${an.b.map(s=>`<p class="b">👎 ${esc(s)}</p>`).join("")}${!an.g.length&&!an.b.length?`<p>특별히 튀는 구간 없이 고르게 달렸어요.</p>`:""}<small>${an.hr?"심박·속도 기준":"심박이 없어 경사를 감안한 속도로만 봤어요"} · 그래프의 어두운 띠가 가장 힘들었던 구간이에요</small></div>`}
 function pfRead(){const v=id=>{const e=$("#"+id);return e?e.value.trim():""};return{...PED,d:v("pf-d")||PED.d,st:v("pf-st"),n:v("pf-n"),c:v("pf-c"),km:v("pf-km"),el:v("pf-el"),dk:v("pf-dk"),t:v("pf-t"),rk:v("pf-rk"),bib:v("pf-bib"),memo:v("pf-memo")}}
 function pfCourses(){const e=$("#pfcs");if(!e)return;const n=($("#pf-n")||{}).value||"",r=data.races.find(x=>x.n===n.trim());const cs=r&&r.cs&&r.cs.length?r.cs:[];
   e.innerHTML=cs.length?`<div class="pf-cs"><span>코스 고르기</span>${cs.map((c,i)=>`<button type="button" data-pcs="${i}">${esc(c.n)}<small>${c.km?r1(num(c.km))+"km":""}${c.el?" · "+fmt(Math.round(num(c.el)))+"m↑":""}</small></button>`).join("")}</div>`:""}
@@ -1062,18 +1062,20 @@ async function pfFile(f){
     if(pfSet("pf-km",r1(an.dist/1000)))put.push("거리");if(pfSet("pf-el",Math.round(an.gain)))put.push("상승");if(pfSet("pf-t",hms2(an.dur/3600)))put.push("기록");
     const e=$("#pf-d");if(e&&e.value===iso(today())&&src.date){e.value=src.date;put.push("날짜")}
     $("#pfan").innerHTML=pAnHTML(an)+p3dBtn();pfCat();pfMsg(`파일을 분석했어요${put.length?` · 채운 칸: <b>${put.join(" · ")}</b>`:""}`)}
-  catch(e){pfMsg(esc(e&&e.message?e.message:"파일을 읽지 못했어요. GPX·TCX·FIT 파일인지 확인하세요"))}}
+  catch(e){if(e&&e.crs){try{const g=parseGPX(await f.text());if(!PED)return;PSRC=null;PTK={...g,tr:1,crs:1,hr:null,s0:360,cp:g.cp||[]};const put=[];if(pfSet("pf-km",r1(g.km)))put.push("거리");if(pfSet("pf-el",g.up))put.push("상승");
+      $("#pfan").innerHTML=pAnHTML(PED.an)+p3dBtn();pfCat();pfMsg(`대회 <b>코스 GPX</b>예요. 시간 기록이 없어서 구간별 분석은 못 하지만, 고도표와 3D는 <b>완주 기록 시간</b>으로 페이스를 나눠서 보여줘요${put.length?` · 채운 칸: <b>${put.join(" · ")}</b>`:""}`);return}catch(e2){}}
+    pfMsg(esc(e&&e.message?e.message:"파일을 읽지 못했어요. GPX·TCX·FIT 파일인지 확인하세요"))}}
 function pastAn(src){
   const P=src.P,N=P.length,dist=P[N-1].d,dur=P[N-1].t-P[0].t;let gain=0,le=P[0].es;
   for(const p of P)if(p.es!=null&&le!=null){const de=p.es-le;if(Math.abs(de)>=2){if(de>0)gain+=de;le=p.es}}else if(p.es!=null)le=p.es;
   const S=[];let j=0;for(let s=0;s<dist;s+=1000){const a=j;while(j<N-1&&P[j].d<s+1000)j++;const b=j;if(b<=a)continue;let up=0,l2=P[a].es,hs=0,hn=0;for(let k=a+1;k<=b;k++){if(P[k].hr){hs+=P[k].hr;hn++}if(P[k].es!=null&&l2!=null){const de=P[k].es-l2;if(Math.abs(de)>=2){if(de>0)up+=de;l2=P[k].es}}}
-    const len=(P[b].d-P[a].d)/1000,dt=(P[b].t-P[a].t)/3600;if(len<.3||dt<=0)continue;S.push({k:s/1000,len,e:(len+up/100)/dt,v:len/dt,g:((P[b].es??0)-(P[a].es??0))/(len*1000)*100,hr:hn?hs/hn:0})}
+    const len=(P[b].d-P[a].d)/1000,dt=(P[b].t-P[a].t)/3600;if(len<.3||dt<=0||len/dt>22||dt<len/60)continue;S.push({k:s/1000,len,e:(len+up/100)/dt,v:len/dt,g:((P[b].es??0)-(P[a].es??0))/(len*1000)*100,hr:hn?hs/hn:0})}
   const G=[],B=[],avg=(a)=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,hasHR=S.filter(s=>s.hr).length>S.length*.6;
   let w=null;
   if(S.length>=4){
     const q=Math.max(1,Math.floor(S.length/4)),fe=avg(S.slice(0,q).map(s=>s.e)),lE=avg(S.slice(-q).map(s=>s.e)),fade=fe?(fe-lE)/fe*100:0,AE=(dist/1000+gain/100)/(dur/3600);
     const ek=Math.min(5,q),early=avg(S.slice(0,ek).map(s=>s.e)),over=AE?(early/AE-1)*100:0;
-    if(over>=15)B.push(`초반 ${ek}km가 평균보다 ${Math.round(over)}% 빨랐어요`);
+    if(over>=15&&over<=150)B.push(`초반 ${ek}km가 평균보다 ${Math.round(over)}% 빨랐어요`);
     if(fade>=22)B.push(`후반 페이스가 ${Math.round(fade)}% 떨어졌어요 · 보급·수분 점검`);else if(fade<12)G.push(`후반 페이스 하락 ${Math.max(0,Math.round(fade))}%로 배분이 좋았어요`);
     const ws=Math.max(3,Math.round(S.length*.1));let wi=-1,wv=1e9,bi=-1,bv=0;for(let i=0;i+ws<=S.length;i++){const m=avg(S.slice(i,i+ws).map(s=>s.e));if(m<wv){wv=m;wi=i}if(i>=S.length/2&&m>bv){bv=m;bi=i}}
     if(wi>=0&&wv<AE*.78){const a=S[wi].k,b=S[wi+ws-1].k+S[wi+ws-1].len;w=[a*1000/dist,Math.min(1,b*1000/dist)];B.push(`${Math.round(a)}~${Math.round(b)}km 구간이 가장 힘들었어요`)}
@@ -1589,9 +1591,10 @@ async function hraParse(file,noHR){
         P.push({t:Date.parse(tm)/1000,la:+tp.getAttribute("lat"),lo:+tp.getAttribute("lon"),e:first(tp,"ele")!=null?+first(tp,"ele"):null,d:null,hr:hrs?+hrs.textContent:null})}
     }
   }
-  P=P.filter(p=>isFinite(p.t)).sort((a,b)=>a.t-b.t);if(P.length<20)throw new Error("기록된 점이 너무 적어요");
+  P=P.filter(p=>isFinite(p.t)).sort((a,b)=>a.t-b.t);if(P.length<20){const e=new Error(nm.endsWith(".gpx")?"시간 기록이 없는 GPX예요. 대회 코스 파일 말고 시계로 기록한 활동 파일을 넣어 주세요":"기록된 점이 너무 적어요");e.crs=nm.endsWith(".gpx");throw e}
   /* 거리 채우기 */
-  if(P.some(p=>p.d==null)){let d=0;for(let i=0;i<P.length;i++){if(i&&P[i].la!=null&&P[i-1].la!=null)d+=hvs(P[i-1].la,P[i-1].lo,P[i].la,P[i].lo);P[i].d=d}}
+  if(P.some(p=>p.d==null)){let d=0,lp=null;for(let i=0;i<P.length;i++){const p=P[i];if(p.la!=null&&p.lo!=null){if(lp){const s=hvs(lp.la,lp.lo,p.la,p.lo),dt=Math.max(1,p.t-lp.t);if(s/dt>12&&s>200){p.la=p.lo=null}else{d+=s;lp=p}}else lp=p}p.d=d}}
+  else{let lp=null;for(const p of P){if(p.la==null||p.lo==null)continue;if(lp){const s=hvs(lp.la,lp.lo,p.la,p.lo),dt=Math.max(1,p.t-lp.t);if(s/dt>12&&s>200){p.la=p.lo=null;continue}}lp=p}}
   /* 고도 다듬기 */
   const E=P.map(p=>p.e);for(let i=0;i<P.length;i++){let s=0,n=0;for(let k=-3;k<=3;k++){const v=E[i+k];if(v!=null){s+=v;n++}}P[i].es=n?s/n:null}
   if(!noHR&&!P.some(p=>p.hr))throw new Error("이 파일에는 심박 기록이 없어요. 시계에서 심박을 켜고 기록한 활동인지 확인하세요");
@@ -1896,9 +1899,9 @@ const g3Mi=s=>{const m=String(s||"").match(/^(\d+):(\d{2})$/);return m?+m[1]*60+
 function g3Prep(G){const g=G.g,n=g.e.length,st=(g.km||1)/(n-1),w=Math.max(1,Math.round(.12/st));
   G.gr=g.e.map((_,i)=>{const a=Math.max(0,i-w),b=Math.min(n-1,i+w),dd=(g.d[b]-g.d[a])*1000;return dd>0?(g.e[b]-g.e[a])/dd:0});
   const U=[0];for(let i=1;i<n;i++)U.push(U[i-1]+Math.max(0,g.e[i]-g.e[i-1]));const k=(g.up||U[n-1]||1)/(U[n-1]||1);G.up=U.map(v=>v*k);
-  const T=[0];if(g.tr&&g.tm)for(let i=1;i<n;i++)T.push(g.tm[i]);else for(let i=1;i<n;i++){const s=G.gr[i],dk=g.d[i]-g.d[i-1],f=s>=0?1+9*s:s>-.1?1+2.2*s:.78+(-s-.1)*1.6;T.push(T[i-1]+dk*f)}G.T=T;G.look=Math.max(3,Math.round(.45/st));
+  const T=[0];if(g.tr&&g.tm)for(let i=1;i<n;i++)T.push(g.tm[i]);else for(let i=1;i<n;i++){const s=G.gr[i],dk=g.d[i]-g.d[i-1],f=s>=0?1+9*s:s>-.1?1+2.2*s:.78+(-s-.1)*1.6;T.push(T[i-1]+dk*f)}if(g.tr&&!g.tm){const tot=(g.rec||g.km/6.5+g.up/550)*3600,k2=tot/(T[n-1]||1);for(let i=0;i<n;i++)T[i]*=k2}G.T=T;G.look=Math.max(3,Math.round(.45/st));
   const P=[{i:0,n:"출발"}];(g.cp||[]).forEach((c,j)=>{const i=Math.round(c.d/(g.km||1)*(n-1));if(i>1&&i<n-2&&i>P[P.length-1].i)P.push({i,n:c.n,j})});P.push({i:n-1,n:"도착"});G.pts=P;g3Plan(G)}
-function g3Plan(G){if(G.g.tr){const g=G.g,n=g.e.length;G.tk=1/60;G.s0=g.s0;G.dw=g.dw;G.src="실제 기록";G.tg=G.T[n-1]/3600;G.tl=0;for(const p of G.pts)p.co=NaN;const hv=g.hr,ha=hv?Math.round(hv.reduce((a,b)=>a+b,0)/Math.max(1,hv.filter(Boolean).length)):0;const sb=$("#g3sub");if(sb)sb.textContent=`${g.date} ${String(Math.floor(g.s0/60)).padStart(2,"0")}:${String(g.s0%60).padStart(2,"0")} 출발 · 평균 페이스 ${pcs(G.T[n-1]/(g.km||1))}/km${ha?` · 평균 심박 ${ha}`:""}`;return}const g=G.g,{r,ev}=gpRace(G.k),c=r&&r.cs&&r.cs.find(x=>x.n===ev),tl=hrs((c&&c.tl)||(r&&r.tl)||""),n=g.e.length;
+function g3Plan(G){if(G.g.tr){const g=G.g,n=g.e.length;G.tk=1/60;G.s0=g.s0;G.dw=g.dw;G.src="실제 기록";G.tg=G.T[n-1]/3600;G.tl=0;for(const p of G.pts)p.co=NaN;const hv=g.hr,ha=hv?Math.round(hv.reduce((a,b)=>a+b,0)/Math.max(1,hv.filter(Boolean).length)):0;const sb=$("#g3sub");if(sb)sb.textContent=g.crs?`${g.date||""} · 코스 GPX · ${g.rec?`완주 기록 ${hms(g.rec)}`:"예상 시간"}으로 페이스를 나눠 계산했어요`:`${g.date} ${String(Math.floor(g.s0/60)).padStart(2,"0")}:${String(g.s0%60).padStart(2,"0")} 출발 · 평균 페이스 ${pcs(G.T[n-1]/(g.km||1))}/km${ha?` · 평균 심박 ${ha}`:""}`;return}const g=G.g,{r,ev}=gpRace(G.k),c=r&&r.cs&&r.cs.find(x=>x.n===ev),tl=hrs((c&&c.tl)||(r&&r.tl)||""),n=g.e.length;
   let tg=g3Mi(g.tg)/60,src="내 목표";if(!(tg>0)&&r&&hrs(r.goal))tg=hrs(r.goal);if(!(tg>0)&&r){const p=predict(r);if(p){tg=p;src="예상 기록"}}if(!(tg>0)&&tl){tg=tl*.85;src="제한시간의 85%"}if(!(tg>0)){tg=g.km/6.5+g.up/550;src="거리·고도 추정"}
   G.tg=tg;G.src=src;G.tl=tl;G.s0=g3Mi(g.t0||"06:00");if(!isFinite(G.s0))G.s0=360;G.tk=tg*60/(G.T[n-1]||1);G.dw=r&&r.d?new Date(r.d+"T00:00").getDay():-1;
   let prev=G.s0;for(const p of G.pts){p.co=NaN;const raw=p.n==="도착"&&p.j==null?(g.co&&g.co.fin)||"":p.j!=null&&g.co?g.co[p.j]||"":"";let m=g3Mi(raw);if(isFinite(m)){while(m<prev)m+=1440;p.co=m;prev=m}}
@@ -1909,7 +1912,7 @@ function g3Clk(G,m){const off=Math.floor(m/1440),mm=((Math.round(m)%1440)+1440)%
 const g3Min=(G,i)=>G.s0+G.T[Math.round(i)]*G.tk;
 function g3Open(k,gx){const g=gx||GP[k];if(!g)return;const TR=!!g.tr;if(!g.xy||g.xy.length<3){toast("3D에는 코스 위치가 필요해요. GPX 파일을 한 번 다시 넣어 주세요");return}
   const{r,ev}=TR?{r:{n:g.title},ev:""}:gpRace(k),el=$("#g3v"),lb=["급내리막","완만","+5%","+10%","+15%","+20%↑"];
-  el.innerHTML=`<div class="g3t"><div><b>${esc(r?r.n:"")}${ev?` · ${esc(ev)}`:""}</b><span class="g3k">${TR?"3D 다시 달리기 · 실제 기록":"3D 미리 달리기"}</span><small id="g3sub"></small></div><button type="button" class="x" data-g3="x" aria-label="닫기">×</button></div>
+  el.innerHTML=`<div class="g3t"><div><b>${esc(r?r.n:"")}${ev?` · ${esc(ev)}`:""}</b><span class="g3k">${TR?(g.crs?"3D 다시 달리기 · 기록 시간 기준":"3D 다시 달리기 · 실제 기록"):"3D 미리 달리기"}</span><small id="g3sub"></small></div><button type="button" class="x" data-g3="x" aria-label="닫기">×</button></div>
   <div class="g3st${TR&&g.hr?" s4":""}"><div>거리<b id="g3sd"></b></div><div>누적 상승<b id="g3se"></b></div><div>${TR?"경과 시간":"예상 시각"}<b id="g3sc"></b></div>${TR&&g.hr?`<div>심박<b id="g3hr"></b></div>`:""}</div>
   <div class="g3lg"><span>경사</span><div class="g3bar">${[-.12,-.07,0,.05,.075,.1,.125,.15,.175,.22].map(s=>`<i style="background:${g3Gc(s)}"></i>`).join("")}</div></div><div class="g3lgl">${lb.map(x=>`<span>${x}</span>`).join("")}</div>
   <div class="g3md"><div class="fvs sm" role="group" aria-label="지도 종류"><button type="button" data-g3m="sat" aria-pressed="false">🛰 위성</button><button type="button" data-g3m="plain" aria-pressed="true">기본 3D</button></div><div class="fvs sm" role="group" aria-label="높이 과장"><button type="button" data-g3ex="1" aria-pressed="false">낮게</button><button type="button" data-g3ex="2" aria-pressed="true">보통</button><button type="button" data-g3ex="3.5" aria-pressed="false">높게</button></div></div>
@@ -2057,14 +2060,14 @@ async function pElevImg(g,x,an){try{await document.fonts.ready}catch(e){}
   X.fillStyle="#9fb0cf";X.font=F(600,30);X.textAlign="left";X.fillText(`${String(x.d||"").replace(/-/g,". ")}${x.c?" · "+x.c:""}`,72,112);
   if(cat||dnf){const tx=dnf?"DNF":cat;X.font=F(800,30,"n");const tw=X.measureText(tx).width+28;X.fillStyle=cc;X.beginPath();X.roundRect?X.roundRect(W-72-tw,82,tw,44,10):X.rect(W-72-tw,82,tw,44);X.fill();X.fillStyle=cat==="20K"&&!dnf?"#1a1a1a":"#fff";X.textAlign="center";X.fillText(tx,W-72-tw/2,114)}
   X.textAlign="left";X.fillStyle="#fff";let nm=x.n||g.title||"";X.font=F(800,nm.length>16?56:68);while(X.measureText(nm).width>W-144&&nm.length>4)nm=nm.slice(0,-2)+"…";X.fillText(nm,72,196);
-  const tm=pT(x)||hms(g.dur/3600);X.font=F(800,150,"n");X.fillStyle="#fff";X.fillText(tm,68,368);
+  const tm=pT(x)||(g.dur?hms(g.dur/3600):"–");X.font=F(800,150,"n");X.fillStyle="#fff";X.fillText(tm,68,368);
   X.font=F(600,30);X.fillStyle="#9fb0cf";X.fillText([dnf?(num(x.dk)?`${r1(num(x.dk))}km 지점에서 멈춤`:"DNF"):"완주 기록",x.rk?`${String(x.rk).replace(/\s+/g,"")}${/위/.test(x.rk)?"":"위"}`:"",x.bib?`#${x.bib}`:""].filter(Boolean).join("  ·  "),74,420);
   const km=num(x.km)||g.km,el=num(x.el)||g.up,hv=g.hr,ha=hv?Math.round(hv.reduce((a,b)=>a+b,0)/Math.max(1,hv.filter(Boolean).length)):0,dur=hrs(x.t)*3600||g.dur;
   const st=[[r1(km),"km"],[fmt(Math.round(el)),"m 상승"],[pcs(dur/Math.max(.1,km)),"평균 /km"]];if(ha)st.push([ha,"평균 심박"]);
   const cw=(W-144)/st.length;st.forEach(([v,l],i)=>{X.fillStyle="#fff";X.font=F(800,64,"n");X.fillText(String(v),72+i*cw,540);X.fillStyle="#9fb0cf";X.font=F(500,26);X.fillText(l,74+i*cw,580)});
   X.fillStyle="rgba(255,255,255,.12)";X.fillRect(72,628,W-144,2);
   const n=g.e.length,L=120,R=W-72,T=720,B=1130,mx=g.km||1,lo=Math.floor((g.min-40)/100)*100,hi=Math.ceil((g.max+80)/100)*100,PX=v=>L+(R-L)*v/mx,PY=v=>B-(B-T)*(v-lo)/Math.max(1,hi-lo);
-  X.fillStyle="#9fb0cf";X.font=F(600,26);X.fillText("고도표 · 실제 기록 GPX",72,684);
+  X.fillStyle="#9fb0cf";X.font=F(600,26);X.fillText(g.crs?"고도표 · 대회 코스 GPX":"고도표 · 실제 기록 GPX",72,684);
   const st2=(g.km||1)/(n-1),w2=Math.max(1,Math.round(.12/st2)),gr=g.e.map((_,i)=>{const a=Math.max(0,i-w2),b=Math.min(n-1,i+w2),dd=(g.d[b]-g.d[a])*1000;return dd>0?(g.e[b]-g.e[a])/dd:0});
   X.strokeStyle="rgba(255,255,255,.12)";X.lineWidth=1.5;X.font=F(600,24,"n");X.fillStyle="#9fb0cf";const ys=nice(hi-lo,4),xs=nice(mx,6);
   for(let v=Math.ceil(lo/ys)*ys;v<=hi;v+=ys){X.beginPath();X.moveTo(L,PY(v));X.lineTo(R,PY(v));X.stroke();X.textAlign="right";X.fillText(fmt(v),L-12,PY(v)+8)}
@@ -2518,7 +2521,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.nureset){const b=t.closest(".nu");if(b){delete NU[b.dataset.nuk];saveNU();nuRefresh(b.dataset.nuk)}return}
   if(t.dataset.gp3d){g3Open(t.dataset.gp3d);return}
   if(t.dataset.g3tr){if(TRK)g3Open("trk",TRK);return}
-  if(t.dataset.g3p){const nm=($("#pf-n")||{}).value||"",g=PTK?{...PTK,title:nm||PTK.title,st:($("#pf-st")||{}).value}:PED&&PTRK[PED.id];if(g)g3Open("past",g);return}
+  if(t.dataset.g3p){const nm=($("#pf-n")||{}).value||"",g0=PTK?{...PTK,title:nm||PTK.title,st:($("#pf-st")||{}).value}:PED&&PTRK[PED.id];if(g0){const g=g0.crs?{...g0,title:nm||g0.title,rec:hrs(($("#pf-t")||{}).value||""),date:($("#pf-d")||{}).value||g0.date,dw:new Date((($("#pf-d")||{}).value||iso(today()))+"T00:00").getDay()}:g0;g3Open("past",g)}return}
   if(t.dataset.gpbig){gpBig(t.dataset.gpbig);return}
   if(t.dataset.gpsave){gpSave(t.dataset.gpsave);return}
   if(t.dataset.gpdel){const k=t.dataset.gpdel,old=GP[k];delete GP[k];saveGP();if(cur)openSheet(cur);undo=()=>{GP[k]=old;saveGP();if(cur)openSheet(cur)};toast("고도표를 지웠어요",true);return}
