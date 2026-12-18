@@ -330,6 +330,26 @@ nav.tabs button[aria-selected=true] svg{color:var(--rib)}
 .g3hud{z-index:3}.g3tip{z-index:3;text-shadow:0 0 4px var(--paper)}
 .g3pin{color:#fff;font:800 11px system-ui;padding:3px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .g3run{width:16px;height:16px;border-radius:50%;background:#e8336d;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.25),0 2px 8px rgba(0,0,0,.4)}
+#g3v{--paper:#0f1412;--card:#1a221f;--ink:#eef2ef;--line:#2c3833;--mute:#9aa39f;background:#0f1412;color:#eef2ef;color-scheme:dark}
+.g3t{padding-bottom:2px}.g3t small{display:block;color:#f5b041;font-weight:700;font-size:11.5px;margin-top:2px}
+.g3st{display:flex;gap:18px;padding:2px 16px 0}.g3st div{font-size:10.5px;color:var(--mute)}.g3st b{display:block;font-size:21px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+.g3lg{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mute);padding:8px 16px 0}.g3bar{display:flex;height:7px;border-radius:4px;overflow:hidden;flex:1}.g3bar i{flex:1}
+.g3lgl{display:flex;justify-content:space-between;font-size:9.5px;color:#7d8682;padding:2px 16px 0 44px}
+.g3md{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px 6px}
+.g3hud:empty{display:none}
+.g3card{margin:8px 12px 0;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:7px 11px;min-height:58px}.g3card.t{border-color:#e0311f}
+.g3card b{font-size:14px}.g3card div{font-size:11.5px;color:#c9d0cd;margin-top:2px}.g3card .w{color:#ffb44a}.g3card .bad{color:#ff6b6b;font-weight:700}.g3card .m{color:var(--mute)}
+.g3pf{padding:8px 12px 0}.g3pf canvas{display:block;touch-action:none;cursor:pointer}
+.g3s{border-top:0;background:none}.g3b2{gap:8px}.g3gear{width:42px;padding:0!important;font-size:17px!important}.g3t small button{color:#eef2ef;text-decoration:underline;font-size:11.5px;font-weight:700;padding:0 2px;min-height:0;background:none}.g3pl{width:42px;height:42px;border-radius:50%;background:#eef2ef;color:#14241d;font-size:15px;font-weight:900;flex:none}
+.g3pin{display:flex;align-items:center;gap:5px;color:#fff;font:800 11px system-ui;white-space:nowrap;pointer-events:none}.g3pin i{width:12px;height:12px;border-radius:50%;background:#e0311f;border:2.5px solid #fff;flex:none}.g3pin span{background:rgba(15,20,18,.85);padding:3px 7px;border-radius:5px}.g3pin.pk span{background:#b0122a}
+.g3run{width:18px;height:18px;background:#e0311f;box-shadow:0 0 0 7px rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.5)}
+.g3set{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.5);z-index:5}.g3set[hidden]{display:none}
+.g3sh{display:flex;justify-content:space-between;align-items:center}.g3sh b{font-size:16px}.g3sh .x{font-size:26px;min-width:44px;min-height:44px;color:var(--mute)}
+.g3set label{display:block;font-size:13px;font-weight:700;margin-top:10px}.g3set input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 12px;font-size:16px}
+.g3set small{font-weight:400;color:var(--mute);font-size:11.5px}.g3set label>small{display:block;margin-top:3px}.g3h{margin:16px 0 0;font-size:13px;font-weight:800}.g3h small{display:block}.g3set .m{font-size:12px;color:var(--mute)}
+.g3co{display:grid!important;grid-template-columns:1fr 110px;align-items:center;gap:0 8px}.g3co input{margin:0}.g3co small{grid-column:1;grid-row:2}
+.g3sa{margin-top:14px}.g3sa .ok{width:100%;min-height:44px;border-radius:12px;background:#eef2ef;color:#14241d;font-weight:800;font-size:15px}
+#g3v{position:fixed}#g3v .g3w{min-height:200px}
 #g3m .maplibregl-ctrl-attrib{font-size:10px}
 .gph .g3b{background:var(--ink);color:var(--paper);border-radius:8px;padding:2px 9px;font-weight:800;margin-right:6px}
 #gpv .gd{max-width:640px;width:100%;margin:6px auto 0}
@@ -1827,91 +1847,154 @@ function nuGuide(){const el=$("#gpv");el.classList.add("guide");
 
 /* ---------- 3D 코스 ---------- */
 let G3=null;
+const G3C=[[-1,[91,156,240]],[-.1,[91,156,240]],[-.04,[236,240,238]],[.04,[236,240,238]],[.05,[255,170,150]],[.10,[255,95,70]],[.15,[220,30,25]],[.20,[150,0,10]],[1,[150,0,10]]];
+function g3Gc(s){for(let i=1;i<G3C.length;i++)if(s<=G3C[i][0]){const[a,ca]=G3C[i-1],[b,cb]=G3C[i],u=(s-a)/(b-a||1);return`rgb(${ca.map((v,j)=>Math.round(v+(cb[j]-v)*u))})`}return"rgb(150,0,10)"}
+const g3Du=m=>{m=Math.round(Math.abs(m));return m>=60?`${Math.floor(m/60)}시간${m%60?` ${m%60}분`:""}`:`${m}분`};
+function g3In(s,dur){s=String(s||"").trim();if(!s)return"";let h,mm;const m=s.match(/^(\d{1,3})\s*[:시.]\s*(\d{1,2})\s*분?$/);if(m){h=+m[1];mm=+m[2]}else{const d=s.replace(/\D/g,"");if(!d)return"";if(d.length<=2){h=+d;mm=0}else{h=+d.slice(0,-2);mm=+d.slice(-2)}}if(mm>59||(!dur&&h>23)||(dur&&!h&&!mm))return"";return(dur?h:String(h).padStart(2,"0"))+":"+String(mm).padStart(2,"0")}
+const g3Mi=s=>{const m=String(s||"").match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:NaN};
+function g3Prep(G){const g=G.g,n=g.e.length,st=(g.km||1)/(n-1),w=Math.max(1,Math.round(.12/st));
+  G.gr=g.e.map((_,i)=>{const a=Math.max(0,i-w),b=Math.min(n-1,i+w),dd=(g.d[b]-g.d[a])*1000;return dd>0?(g.e[b]-g.e[a])/dd:0});
+  const U=[0];for(let i=1;i<n;i++)U.push(U[i-1]+Math.max(0,g.e[i]-g.e[i-1]));const k=(g.up||U[n-1]||1)/(U[n-1]||1);G.up=U.map(v=>v*k);
+  const T=[0];for(let i=1;i<n;i++){const s=G.gr[i],dk=g.d[i]-g.d[i-1],f=s>=0?1+9*s:s>-.1?1+2.2*s:.78+(-s-.1)*1.6;T.push(T[i-1]+dk*f)}G.T=T;G.look=Math.max(3,Math.round(.45/st));
+  const P=[{i:0,n:"출발"}];(g.cp||[]).forEach((c,j)=>{const i=Math.round(c.d/(g.km||1)*(n-1));if(i>1&&i<n-2&&i>P[P.length-1].i)P.push({i,n:c.n,j})});P.push({i:n-1,n:"도착"});G.pts=P;g3Plan(G)}
+function g3Plan(G){const g=G.g,{r,ev}=gpRace(G.k),c=r&&r.cs&&r.cs.find(x=>x.n===ev),tl=hrs((c&&c.tl)||(r&&r.tl)||""),n=g.e.length;
+  let tg=g3Mi(g.tg)/60,src="내 목표";if(!(tg>0)&&r&&hrs(r.goal))tg=hrs(r.goal);if(!(tg>0)&&r){const p=predict(r);if(p){tg=p;src="예상 기록"}}if(!(tg>0)&&tl){tg=tl*.85;src="제한시간의 85%"}if(!(tg>0)){tg=g.km/6.5+g.up/550;src="거리·고도 추정"}
+  G.tg=tg;G.src=src;G.tl=tl;G.s0=g3Mi(g.t0||"06:00");if(!isFinite(G.s0))G.s0=360;G.tk=tg*60/(G.T[n-1]||1);G.dw=r&&r.d?new Date(r.d+"T00:00").getDay():-1;
+  let prev=G.s0;for(const p of G.pts){p.co=NaN;const raw=p.n==="도착"&&p.j==null?(g.co&&g.co.fin)||"":p.j!=null&&g.co?g.co[p.j]||"":"";let m=g3Mi(raw);if(isFinite(m)){while(m<prev)m+=1440;p.co=m;prev=m}}
+  const f=G.pts[G.pts.length-1];if(!isFinite(f.co)&&tl)f.co=G.s0+tl*60;f.tlc=!(g.co&&g.co.fin)&&!!tl;
+  const sb=$("#g3sub");if(sb)sb.innerHTML=`${esc(src)} ${hm(tg)} 기준 · 출발 ${g.t0||"06:00"} <button type="button" data-g3="set">바꾸기</button>`}
+const g3At=(G,t)=>{const i=Math.floor(t),u=t-i,j=Math.min(G.g.e.length-1,i+1);return[G.T[i]+(G.T[j]-G.T[i])*u]};
+function g3Clk(G,m){const off=Math.floor(m/1440),mm=((Math.round(m)%1440)+1440)%1440;return(G.dw>=0?"일월화수목금토"[(G.dw+off)%7]+" ":off?`+${off}일 `:"")+String(Math.floor(mm/60)).padStart(2,"0")+":"+String(mm%60).padStart(2,"0")}
+const g3Min=(G,i)=>G.s0+G.T[Math.round(i)]*G.tk;
 function g3Open(k){const g=GP[k];if(!g)return;if(!g.xy||g.xy.length<3){toast("3D에는 코스 위치가 필요해요. GPX 파일을 한 번 다시 넣어 주세요");return}
-  const{r,ev}=gpRace(k),el=$("#g3v");
-  el.innerHTML=`<div class="g3t"><div><b>${esc(r?r.n:"")}</b><small>${esc(ev||"")} · ${g.km}km · ${fmt(g.up)}m↑ · 최고 ${fmt(g.max)}m</small></div><button type="button" class="x" data-g3="x" aria-label="닫기">×</button></div>
-  <div class="g3md"><div class="fvs sm" role="group" aria-label="지도 종류"><button type="button" data-g3m="sat" aria-pressed="false">🛰 위성 지도</button><button type="button" data-g3m="plain" aria-pressed="true">기본 3D</button></div></div>
-  <div class="g3w"><div id="g3m" hidden></div><canvas id="g3c" aria-label="3D 코스. 한 손가락으로 돌리고 두 손가락으로 확대해요"></canvas><div class="g3hud" id="g3hud"></div><p class="g3tip" id="g3tip">한 손가락으로 돌리고, 두 손가락으로 확대해요</p></div>
-  <div class="g3s"><input type="range" id="g3r" min="0" max="${g.e.length-1}" value="0" aria-label="코스 위 위치"><div class="g3b2"><div class="fvs sm" role="group" aria-label="높이 과장"><button type="button" data-g3ex="1" aria-pressed="false">낮게</button><button type="button" data-g3ex="2" aria-pressed="true">보통</button><button type="button" data-g3ex="3.5" aria-pressed="false">높게</button></div><button type="button" class="g3rot" data-g3="rot" aria-pressed="true">⟳ 자동 회전</button><button type="button" class="g3rot" data-g3="top">위에서</button></div></div>`;
+  const{r,ev}=gpRace(k),el=$("#g3v"),lb=["급내리막","완만","+5%","+10%","+15%","+20%↑"];
+  el.innerHTML=`<div class="g3t"><div><b>${esc(r?r.n:"")}${ev?` · ${esc(ev)}`:""}</b><small id="g3sub"></small></div><button type="button" class="x" data-g3="x" aria-label="닫기">×</button></div>
+  <div class="g3st"><div>거리<b id="g3sd"></b></div><div>누적 상승<b id="g3se"></b></div><div>예상 시각<b id="g3sc"></b></div></div>
+  <div class="g3lg"><span>경사</span><div class="g3bar">${[-.12,-.07,0,.05,.075,.1,.125,.15,.175,.22].map(s=>`<i style="background:${g3Gc(s)}"></i>`).join("")}</div></div><div class="g3lgl">${lb.map(x=>`<span>${x}</span>`).join("")}</div>
+  <div class="g3md"><div class="fvs sm" role="group" aria-label="지도 종류"><button type="button" data-g3m="sat" aria-pressed="false">🛰 위성</button><button type="button" data-g3m="plain" aria-pressed="true">기본 3D</button></div><div class="fvs sm" role="group" aria-label="높이 과장"><button type="button" data-g3ex="1" aria-pressed="false">낮게</button><button type="button" data-g3ex="2" aria-pressed="true">보통</button><button type="button" data-g3ex="3.5" aria-pressed="false">높게</button></div></div>
+  <div class="g3w"><div id="g3m" hidden></div><canvas id="g3c" aria-label="3D 코스"></canvas><div class="g3hud" id="g3hud"></div><p class="g3tip" id="g3tip">▶를 누르면 러너가 코스를 따라 달려요</p></div>
+  <div class="g3card" id="g3card" aria-live="polite"></div>
+  <div class="g3pf"><canvas id="g3p" role="slider" tabindex="0" aria-label="고도표를 눌러 위치를 옮겨요" aria-valuemin="0" aria-valuemax="${g.km}"></canvas></div>
+  <div class="g3s"><div class="g3b2"><button type="button" class="g3pl" data-g3="play" aria-label="재생">▶</button><div class="fvs sm" role="group" aria-label="재생 속도"><button type="button" data-g3sp="1" aria-pressed="true">×1</button><button type="button" data-g3sp="2" aria-pressed="false">×2</button><button type="button" data-g3sp="4" aria-pressed="false">×4</button></div><button type="button" class="g3rot" data-g3="all" aria-pressed="true">전체 보기</button><button type="button" class="g3rot g3gear" data-g3="set" aria-label="목표·컷오프 설정">⚙</button></div></div>
+  <div class="g3set" id="g3set" hidden></div>`;
   el.hidden=false;document.body.style.overflow="hidden";if(!(history.state&&history.state.g3))history.pushState({v:view,g3:1},"");
   const la0=g.xy.reduce((a,p)=>a+p[0],0)/g.xy.length,lo0=g.xy.reduce((a,p)=>a+p[1],0)/g.xy.length,cs=Math.cos(la0*Math.PI/180);
   const X=g.xy.map(p=>(p[1]-lo0)*111.32*cs),Y=g.xy.map(p=>(p[0]-la0)*110.57);
   let ext=0;for(let i=0;i<X.length;i++)ext=Math.max(ext,Math.hypot(X[i],Y[i]));ext=Math.max(ext,.5);
   const zr=Math.max(.05,(g.max-g.min)/1000),base=Math.max(.6,.34*ext/zr);
-  G3={k,g,X,Y,ext,base,ex:2,yaw:-.6,pitch:.62,zoom:1,rot:true,pos:0,run:0,mode:"plain"};g3Size();g3Loop();
+  G3={k,g,X,Y,ext,base,ex:2,yaw:-.6,pitch:.62,zoom:1,rot:true,pos:0,t:0,play:false,sp:1,follow:false,run:0,mode:"plain",lt:0,li:-1};g3Prep(G3);g3Size();g3Upd(1);g3Btn();g3Loop();
   if(navigator.onLine!==false&&localStorage.getItem("plan2027g3m")!=="plain")g3Sat()}
 /* 위성 지도 3D (MapLibre + EOX Sentinel-2 cloudless + AWS 지형) */
 let MLP=null;
 function mlLoad(){if(window.maplibregl)return Promise.resolve();if(MLP)return MLP;MLP=new Promise((ok,no)=>{const V="4.7.1",l=document.createElement("link");l.rel="stylesheet";l.href=`https://cdn.jsdelivr.net/npm/maplibre-gl@${V}/dist/maplibre-gl.css`;document.head.appendChild(l);const s=document.createElement("script");s.src=`https://cdn.jsdelivr.net/npm/maplibre-gl@${V}/dist/maplibre-gl.js`;s.onload=()=>ok();s.onerror=()=>{MLP=null;no(new Error("load"))};document.head.appendChild(s)});return MLP}
 function g3Mode(m){if(!G3)return;G3.mode=m;document.querySelectorAll("[data-g3m]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g3m===m)));const c=$("#g3c"),mp=$("#g3m");if(c)c.hidden=m==="sat";if(mp)mp.hidden=m!=="sat";
-  const tp=$("#g3tip");if(tp)tp.textContent=m==="sat"?"한 손가락으로 이동, 두 손가락으로 돌리고 기울여요":"한 손가락으로 돌리고, 두 손가락으로 확대해요";
-  if(m==="plain"){if(G3.map){G3.map.remove();G3.map=null}cancelAnimationFrame(G3.run);g3Size();g3Loop()}}
-async function g3Sat(){if(!G3)return;const G=G3,g=G.g;cancelAnimationFrame(G.run);g3Mode("sat");const hud=$("#g3hud");if(hud)hud.textContent="위성 지도를 불러오는 중…";
-  try{await mlLoad()}catch(e){if(G3===G){toast("위성 지도를 불러오지 못했어요. 인터넷 연결을 확인하세요");g3Mode("plain")}return}
+  if(m==="plain"){if(G3.map){G3.map.remove();G3.map=null;G3.runner=null}g3Size()}}
+const g3Ll=(G,t)=>{const i=Math.floor(t),u=t-i,a=G.g.xy[i],b=G.g.xy[Math.min(G.g.xy.length-1,i+1)];return[a[1]+(b[1]-a[1])*u,a[0]+(b[0]-a[0])*u]};
+async function g3Sat(){if(!G3)return;const G=G3,g=G.g;g3Mode("sat");const hud=$("#g3hud");if(hud)hud.textContent="위성 지도를 불러오는 중…";
+  try{await mlLoad()}catch(e){if(G3===G){if(hud)hud.textContent="";toast("위성 지도를 불러오지 못했어요. 인터넷 연결을 확인하세요");g3Mode("plain")}return}
   if(G3!==G||G.mode!=="sat")return;
-  const coords=g.xy.map(p=>[p[1],p[0]]),b=coords.reduce((a,c)=>[[Math.min(a[0][0],c[0]),Math.min(a[0][1],c[1])],[Math.max(a[1][0],c[0]),Math.max(a[1][1],c[1])]],[[180,90],[-180,-90]]);
+  const coords=g.xy.map(p=>[p[1],p[0]]),b=coords.reduce((a,c)=>[[Math.min(a[0][0],c[0]),Math.min(a[0][1],c[1])],[Math.max(a[1][0],c[0]),Math.max(a[1][1],c[1])]],[[180,90],[-180,-90]]);G.bb=b;
   let failed=0;
-  const map=new maplibregl.Map({container:"g3m",attributionControl:{compact:true},maxPitch:80,pitch:62,bearing:-25,bounds:b,fitBoundsOptions:{padding:50},
+  const map=new maplibregl.Map({container:"g3m",attributionControl:{compact:true},maxPitch:80,pitch:58,bearing:-25,bounds:b,fitBoundsOptions:{padding:40},
     style:{version:8,sources:{
       sat:{type:"raster",tiles:["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg"],tileSize:256,maxzoom:15,attribution:'<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)'},
       dem:{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:'지형: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>'}},
-      layers:[{id:"bg",type:"background",paint:{"background-color":"#1d2a24"}},{id:"sat",type:"raster",source:"sat"},{id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":.3,"hillshade-shadow-color":"#000"}}],
+      layers:[{id:"bg",type:"background",paint:{"background-color":"#1d2a24"}},{id:"sat",type:"raster",source:"sat",paint:{"raster-brightness-max":.85,"raster-saturation":-.35}},{id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":.35,"hillshade-shadow-color":"#000"}}],
       terrain:{source:"dem",exaggeration:G.ex*.75}}});
   G.map=map;
   map.on("error",e=>{if(++failed===12&&G3===G&&!map.loaded()){toast("위성 지도가 잘 안 불러와져요. 기본 3D로 볼 수도 있어요")}});
-  map.on("load",()=>{if(G3!==G)return;
+  map.on("load",()=>{if(G3!==G)return;if(hud)hud.textContent="";const at=document.querySelector("#g3m .maplibregl-ctrl-attrib");if(at)at.classList.remove("maplibregl-compact-show");
     map.addSource("rt",{type:"geojson",lineMetrics:true,data:{type:"Feature",geometry:{type:"LineString",coordinates:coords}}});
-    map.addLayer({id:"rt-c",type:"line",source:"rt",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"#fff","line-width":7,"line-opacity":.9}});
-    map.addLayer({id:"rt",type:"line",source:"rt",layout:{"line-join":"round","line-cap":"round"},paint:{"line-width":4,"line-gradient":(()=>{const rg=(g.max-g.min)||1,s=["interpolate",["linear"],["line-progress"]];let last=-1;for(let i=0;i<g.e.length;i+=6){const pr=Math.round(g.d[i]/(g.km||1)*1e4)/1e4;if(pr<=last)continue;last=pr;s.push(pr,`rgb(${g3Col((g.e[i]-g.min)/rg)})`)}if(last<1)s.push(1,`rgb(${g3Col((g.e[g.e.length-1]-g.min)/rg)})`);return s})()}});
-    const mk=(i,txt,bg)=>{const el=document.createElement("div");el.className="g3pin";el.style.background=bg;el.textContent=txt;return new maplibregl.Marker({element:el,anchor:"bottom",offset:[0,-4]}).setLngLat(coords[i]).addTo(map)};
-    const n=coords.length,im=g.e.indexOf(g.max),fin=Math.hypot(G.X[0]-G.X[n-1],G.Y[0]-G.Y[n-1])<.3;
-    for(const c2 of (g.cp||[]).slice(0,12)){const i=Math.min(n-1,Math.round(c2.d/(g.km||1)*(n-1)));if(i>2&&i<n-3&&Math.abs(i-im)>n*.04)mk(i,c2.n.slice(0,10),"rgba(45,91,134,.92)")}
-    mk(im,`▲ ${fmt(g.max)}m`,"#e8336d");mk(n-1,fin?"출발·도착":"도착","#14241d");if(!fin)mk(0,"출발","#1f8a5b");
-    const re=document.createElement("div");re.className="g3run";G.runner=new maplibregl.Marker({element:re}).setLngLat(coords[G.pos]).addTo(map);g3Hud();
-    const spin=()=>{if(G3!==G||!G.map)return;if(G.rot&&!map.isMoving())map.setBearing(map.getBearing()+.06);G.run=requestAnimationFrame(spin)};spin()});
-  const stop=()=>{if(G.rot){G.rot=false;const r2=$('[data-g3="rot"]');if(r2)r2.setAttribute("aria-pressed","false")}const tp=$("#g3tip");if(tp)tp.hidden=true};
-  map.on("dragstart",stop);map.on("rotatestart",stop);map.on("pitchstart",e=>{if(e.originalEvent)stop()});map.on("zoomstart",e=>{if(e.originalEvent)stop()})}
-function g3Hud(){const G=G3;if(!G)return;const g=G.g,n=g.e.length,i=G.pos,hud=$("#g3hud");if(!hud)return;let gr=0;const j=Math.min(n-1,i+5),dd=(g.d[j]-g.d[Math.max(0,i-5)])*1000;if(dd>0)gr=(g.e[j]-g.e[Math.max(0,i-5)])/dd*100;hud.innerHTML=`<b>${r1(g.d[i])}km</b> · ${fmt(g.e[i])}m · 경사 ${gr>0?"+":""}${Math.round(gr)}%`}
+    map.addSource("dn",{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:[coords[0],coords[0]]}}});
+    map.addLayer({id:"rt-c",type:"line",source:"rt",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"rgba(0,0,0,.6)","line-width":9}});
+    map.addLayer({id:"rt",type:"line",source:"rt",layout:{"line-join":"round","line-cap":"round"},paint:{"line-width":5.5,"line-gradient":(()=>{const s=["interpolate",["linear"],["line-progress"]];let last=-1;for(let i=0;i<g.e.length;i++){const pr=Math.round(g.d[i]/(g.km||1)*1e5)/1e5;if(pr<=last||pr>1)continue;last=pr;s.push(pr,g3Gc(G.gr[i]))}if(last<1)s.push(1,g3Gc(G.gr[g.e.length-1]));return s})()}});
+    map.addLayer({id:"dn",type:"line",source:"dn",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"#a3aca8","line-width":5.5}});
+    const mk=(i,txt,cls)=>{const el=document.createElement("div");el.className="g3pin "+cls;el.innerHTML=`<i></i><span>${esc(txt)}</span>`;return new maplibregl.Marker({element:el,anchor:"left",offset:[-7,0]}).setLngLat(coords[i]).addTo(map)};
+    const n=coords.length,im=g.e.indexOf(g.max);
+    for(const p of G.pts.slice(1,-1).slice(0,14))if(Math.abs(p.i-im)>n*.02)mk(p.i,`${p.n.slice(0,12)} ${r1(g.d[p.i])}km`,"");
+    mk(im,`▲ ${fmt(g.max)}m`,"pk");const fin=Math.hypot(G.X[0]-G.X[n-1],G.Y[0]-G.Y[n-1])<.3;mk(n-1,fin?"출발·도착":`도착 ${r1(g.km)}km`,"");if(!fin)mk(0,"출발","");
+    const re=document.createElement("div");re.className="g3run";G.runner=new maplibregl.Marker({element:re,opacity:"1",opacityWhenCovered:"1"}).setLngLat(g3Ll(G,G.t)).addTo(map);G.li=-1;g3Upd(1);
+    if(G.follow)g3Follow(1)});
+  const stop=e=>{if(e&&!e.originalEvent)return;G.rot=false;if(G.follow){G.follow=false;g3Btn()}const tp=$("#g3tip");if(tp)tp.hidden=true};
+  map.on("dragstart",stop);map.on("rotatestart",stop);map.on("pitchstart",stop);map.on("zoomend",e=>{if(e.originalEvent&&G.follow)G.zf=map.getZoom()})}
+function g3Head(G){const n=G.g.xy.length,i=Math.min(n-2,Math.floor(G.t)),j=Math.min(n-1,i+G.look),a=G.g.xy[i],b=G.g.xy[j],cs=Math.cos(a[0]*Math.PI/180);return Math.atan2((b[1]-a[1])*cs,b[0]-a[0])}
+function g3Follow(jump){const G=G3;if(!G)return;const h=g3Head(G);if(G.map&&G.map.loaded()){const hd=h*180/Math.PI;if(G.br==null||jump)G.br=hd;else{let d=((hd-G.br+540)%360)-180;G.br+=d*.05}
+    if(G.zf==null){const km=G.g.km;G.zf=km>120?13.4:km>50?13.7:14}G.map.jumpTo({center:g3Ll(G,G.t),bearing:G.br,pitch:64,zoom:G.zf})}
+  else if(G.mode==="plain"){const ty=Math.atan2(Math.sin(h),Math.cos(h));let d=ty-G.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));G.yaw+=jump?d:d*.05}}
+function g3Btn(){const G=G3;if(!G)return;const p=$('[data-g3="play"]');if(p){p.textContent=G.play?"❚❚":"▶";p.setAttribute("aria-label",G.play?"일시정지":"재생")}const a=$('[data-g3="all"]');if(a){a.textContent=G.follow?"전체 보기":"따라가기";a.setAttribute("aria-pressed",String(!G.follow))}}
+function g3Upd(force){const G=G3;if(!G)return;const g=G.g,n=g.e.length,i=Math.round(G.t);G.pos=i;if(G.runner)G.runner.setLngLat(g3Ll(G,G.t));
+  if(G.map&&G.map.loaded()&&G.map.getSource("dn")){const c=g.xy.slice(0,Math.floor(G.t)+1).map(p=>[p[1],p[0]]);c.push(g3Ll(G,G.t));if(c.length<2)c.push(c[0]);G.map.getSource("dn").setData({type:"Feature",geometry:{type:"LineString",coordinates:c}})}
+  if(i===G.li&&!force)return;G.li=i;
+  const s=(id,v)=>{const e=$(id);if(e)e.textContent=v};s("#g3sd",r1(g.d[i])+"km");s("#g3se","+"+fmt(Math.round(G.up[i]))+"m");s("#g3sc",g3Clk(G,g3Min(G,i)));
+  const P=G.pts;let k=0;while(k<P.length-2&&P[k+1].i<=i)k++;const a=P[k],b=P[k+1],cd=$("#g3card");
+  if(cd){const km=g.d[b.i]-g.d[a.i],up=G.up[b.i]-G.up[a.i],mx=Math.round(Math.max(0,...G.gr.slice(a.i,b.i+1))*100),eta=g3Min(G,b.i);let w="",bd="";
+    if(isFinite(b.co)){const mg=b.co-eta;w=mg>=0?`<div class="w">${esc(b.n)} 컷오프 ${g3Clk(G,b.co)}${b.tlc?" (제한시간)":""} · 여유 ${g3Du(mg)}</div>`:`<div class="bad">${esc(b.n)} 컷오프 ${g3Clk(G,b.co)}보다 ${g3Du(mg)} 늦어요 · 목표 시간을 당겨야 해요</div>`;bd=mg<60?"t":""}
+    else if(!g.co)w=`<div class="m">⚙ 목표·컷오프에서 CP 컷오프를 넣으면 여유 시간을 알려줘요</div>`;
+    const dn=i>=n-1;cd.className="g3card"+(bd?" t":"");cd.innerHTML=dn?`<b>도착 ${r1(g.km)}km · 예상 ${g3Clk(G,g3Min(G,n-1))}</b><div>${G.src} ${hm(G.tg)} 기준 · 누적 상승 +${fmt(g.up)}m</div>${isFinite(b.co)?w:""}`:`<b>${esc(a.n)} → ${esc(b.n)}</b><div>구간 ${r1(km)}km · 상승 +${fmt(Math.round(up))}m · 최대 경사 ${mx}% · 도착 예상 ${g3Clk(G,eta)}</div>${w}`}
+  g3Prof()}
+function g3Prof(){const G=G3,c=$("#g3p");if(!G||!c)return;const w=c.parentElement.clientWidth-24,h=72,dp=Math.min(2.5,devicePixelRatio||1);if(c.width!==Math.round(w*dp)){c.width=Math.round(w*dp);c.height=h*dp;c.style.width=w+"px";c.style.height=h+"px"}
+  const x=c.getContext("2d"),g=G.g,n=g.e.length,B=h-16,lo=g.min-20,hi=g.max+20,X=i=>g.d[i]/(g.km||1)*w,Y=e=>B-(e-lo)/(hi-lo||1)*(B-6);x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);
+  for(let i=1;i<n;i++){x.globalAlpha=i<=G.pos?.35:1;x.fillStyle=g3Gc(G.gr[i]);x.beginPath();x.moveTo(X(i-1),B);x.lineTo(X(i-1),Y(g.e[i-1]));x.lineTo(X(i)+.7,Y(g.e[i]));x.lineTo(X(i)+.7,B);x.fill()}x.globalAlpha=1;
+  x.font="600 10px system-ui";x.fillStyle="#9aa39f";x.textAlign="center";let lx=-99;for(const p of G.pts){const px=X(p.i);x.fillRect(px-.5,B,1,4);const t=p.n==="출발"||p.n==="도착"?p.n:p.n.split(/\s/)[0].slice(0,6),tw=x.measureText(t).width;const cx=Math.max(tw/2,Math.min(w-tw/2,px));if(cx-tw/2>lx+3){x.fillText(t,cx,h-2);lx=cx+tw/2}}
+  const px=X(G.pos);x.strokeStyle="#fff";x.lineWidth=1.5;x.beginPath();x.moveTo(px,2);x.lineTo(px,B);x.stroke();x.fillStyle="#fff";x.beginPath();x.arc(px,Y(g.e[G.pos]),4.5,0,7);x.fill();
+  c.setAttribute("aria-valuenow",String(r1(g.d[G.pos])));c.setAttribute("aria-valuetext",`${r1(g.d[G.pos])}km, 해발 ${fmt(g.e[G.pos])}m`)}
+function g3Set(){const G=G3,el=$("#g3set");if(!G||!el)return;const g=G.g,co=g.co||{},cps=G.pts.filter(p=>p.j!=null);
+  el.innerHTML=`<div class="g3sh"><b>목표·컷오프</b><button type="button" class="x" data-g3="setx" aria-label="닫기">×</button></div>
+  <label>목표 완주 시간<input id="g3tg" inputmode="numeric" placeholder="${hm(G.tg)}" value="${esc(g.tg||"")}"><small>숫자만 쳐도 돼요. 930 → 9:30, 38 → 38:00. 비우면 ${G.src==="내 목표"?"내 목표":"예상 기록이나 제한시간"}으로 계산해요.</small></label>
+  <label>출발 시각<input id="g3t0" inputmode="numeric" placeholder="06:00" value="${esc(g.t0||"")}"><small>0600 → 06:00</small></label>
+  <p class="g3h">CP 컷오프 시각 <small>대회 공식 안내의 시각을 넣어요. 다음 날이면 자동으로 넘어가요.</small></p>
+  ${cps.length?cps.map(p=>`<label class="g3co">${esc(p.n)} <small>${r1(g.d[p.i])}km</small><input data-g3co="${p.j}" inputmode="numeric" placeholder="예: 1530" value="${esc((co[p.j])||"")}"></label>`).join(""):`<p class="m">이 GPX에는 CP 위치가 없어요. CP(웨이포인트)가 들어 있는 GPX를 넣으면 CP별 컷오프를 넣을 수 있어요.</p>`}
+  <label class="g3co">도착 <small>${r1(g.km)}km</small><input data-g3co="fin" inputmode="numeric" placeholder="${G.tl?"제한시간 "+hm(G.tl):"예: 2130"}" value="${esc(co.fin||"")}"></label>
+  <div class="g3sa"><button type="button" class="ok" data-g3="setok">저장</button></div>`;el.hidden=false;G.play=false;g3Btn()}
+function g3SetSave(){const G=G3;if(!G)return;const g=G.g,bad=[];const tv=$("#g3tg").value,tz=$("#g3t0").value;const tg=g3In(tv,1),t0=g3In(tz,0);if(tv.trim()&&!tg)bad.push("목표 완주 시간");if(tz.trim()&&!t0)bad.push("출발 시각");
+  const co={};document.querySelectorAll("[data-g3co]").forEach(i=>{const v=g3In(i.value,0);if(i.value.trim()&&!v)bad.push(i.closest("label").firstChild.textContent.trim());if(v)co[i.dataset.g3co]=v});
+  if(bad.length){toast(bad.join(", ")+" 형식을 확인해 주세요");return}
+  if(tg)g.tg=tg;else delete g.tg;if(t0)g.t0=t0;else delete g.t0;if(Object.keys(co).length)g.co=co;else delete g.co;if(!saveGP())toast("저장 공간이 부족해요");
+  $("#g3set").hidden=true;g3Plan(G);g3Upd(1);toast("목표·컷오프를 저장했어요")}
+function g3Hud(){}
 function g3Size(){const c=$("#g3c");if(!c||!G3)return;const w=c.parentElement.clientWidth,h=c.parentElement.clientHeight,dp=Math.min(2.5,devicePixelRatio||1);c.width=w*dp;c.height=h*dp;c.style.width=w+"px";c.style.height=h+"px";G3.W=w;G3.H=h;G3.dp=dp}
-function g3Col(f){const st=[[0,[31,138,91]],[.45,[227,160,8]],[.75,[232,90,40]],[1,[232,51,109]]];for(let i=1;i<st.length;i++)if(f<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],u=(f-a)/(b-a||1);return ca.map((v,j)=>Math.round(v+(cb[j]-v)*u))}return st[3][1]}
 function g3Draw(){const G=G3,c=$("#g3c");if(!G||!c)return;const x=c.getContext("2d"),{W,H,dp,g}=G;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);
-  const dark=matchMedia("(prefers-color-scheme: dark)").matches,s=Math.min(W,H)*.5/G.ext*G.zoom,zs=G.base*G.ex/(G.base*2)*G.base,cy=Math.cos(G.yaw),sy=Math.sin(G.yaw),cp=Math.cos(G.pitch),sp=Math.sin(G.pitch),D=G.ext*3.2;
+  const s=Math.min(W,H)*.5/G.ext*G.zoom,cy=Math.cos(G.yaw),sy=Math.sin(G.yaw),cp=Math.cos(G.pitch),sp=Math.sin(G.pitch),D=G.ext*3.2;
   const zf=e=>(e-g.min)/1000*G.base*G.ex/2;
   const P=(px,py,pz)=>{const xr=px*cy-py*sy,yr=px*sy+py*cy,Y2=yr*cp-pz*sp,Z2=pz*cp+yr*sp,dep=D+Y2,k=D/Math.max(.2,dep);return[W/2+xr*s*k,H*.56-Z2*s*k,dep]};
-  // 바닥 격자
-  const step=G.ext>40?10:G.ext>15?5:G.ext>6?2:1,gx=Math.ceil(G.ext*1.15/step)*step;x.lineWidth=1;x.strokeStyle=dark?"rgba(255,255,255,.08)":"rgba(20,36,29,.08)";
+  const step=G.ext>40?10:G.ext>15?5:G.ext>6?2:1,gx=Math.ceil(G.ext*1.15/step)*step;x.lineWidth=1;x.strokeStyle="rgba(255,255,255,.07)";
   for(let v=-gx;v<=gx;v+=step){let a=P(v,-gx,0),b=P(v,gx,0);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();a=P(-gx,v,0);b=P(gx,v,0);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
-  const nA=P(0,gx*1.05,0);x.fillStyle=dark?"rgba(255,255,255,.55)":"rgba(20,36,29,.5)";x.font="800 12px system-ui";x.textAlign="center";x.fillText("N",nA[0],nA[1]);
-  // 그림자(바닥 경로)
-  x.strokeStyle=dark?"rgba(255,255,255,.18)":"rgba(20,36,29,.16)";x.lineWidth=2;x.beginPath();for(let i=0;i<G.X.length;i++){const a=P(G.X[i],G.Y[i],0);i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1])}x.stroke();
-  // 커튼 + 능선 (뒤에서부터)
+  const nA=P(0,gx*1.05,0);x.fillStyle="rgba(255,255,255,.5)";x.font="800 12px system-ui";x.textAlign="center";x.fillText("N",nA[0],nA[1]);
+  x.strokeStyle="rgba(255,255,255,.14)";x.lineWidth=2;x.beginPath();for(let i=0;i<G.X.length;i++){const a=P(G.X[i],G.Y[i],0);i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1])}x.stroke();
   const n=G.X.length,Q=[];for(let i=0;i<n-1;i++){const z1=zf(g.e[i]),z2=zf(g.e[i+1]),a=P(G.X[i],G.Y[i],z1),b=P(G.X[i+1],G.Y[i+1],z2),a0=P(G.X[i],G.Y[i],0),b0=P(G.X[i+1],G.Y[i+1],0);Q.push({i,a,b,a0,b0,d:(a[2]+b[2]+a0[2]+b0[2])/4})}
-  Q.sort((p,q)=>q.d-p.d);const rg=(g.max-g.min)||1;
-  for(const q of Q){const col=g3Col((g.e[q.i]-g.min)/rg);x.fillStyle=`rgba(${col},${dark?.30:.24})`;x.beginPath();x.moveTo(q.a0[0],q.a0[1]);x.lineTo(q.a[0],q.a[1]);x.lineTo(q.b[0],q.b[1]);x.lineTo(q.b0[0],q.b0[1]);x.closePath();x.fill();
-    x.strokeStyle=`rgb(${col})`;x.lineWidth=3;x.lineCap="round";x.beginPath();x.moveTo(q.a[0],q.a[1]);x.lineTo(q.b[0],q.b[1]);x.stroke()}
-  // 표시
+  Q.sort((p,q)=>q.d-p.d);
+  for(const q of Q){const done=q.i<G.pos,col=done?"rgb(163,172,168)":g3Gc(G.gr[q.i+1]);x.fillStyle=col.replace("rgb","rgba").replace(")",done?",.10)":",.22)");x.beginPath();x.moveTo(q.a0[0],q.a0[1]);x.lineTo(q.a[0],q.a[1]);x.lineTo(q.b[0],q.b[1]);x.lineTo(q.b0[0],q.b0[1]);x.closePath();x.fill();
+    x.strokeStyle=col;x.lineWidth=3.5;x.lineCap="round";x.beginPath();x.moveTo(q.a[0],q.a[1]);x.lineTo(q.b[0],q.b[1]);x.stroke()}
   const im=g.e.indexOf(g.max);
-  const pin=(i,txt,bg)=>{const a=P(G.X[i],G.Y[i],zf(g.e[i]));x.font="800 11px system-ui";const w=x.measureText(txt).width+10;x.fillStyle=bg;x.beginPath();x.roundRect?x.roundRect(a[0]-w/2,a[1]-26,w,18,6):x.rect(a[0]-w/2,a[1]-26,w,18);x.fill();x.fillStyle="#fff";x.textAlign="center";x.fillText(txt,a[0],a[1]-13);x.beginPath();x.arc(a[0],a[1],3.5,0,7);x.fill();x.strokeStyle=bg;x.lineWidth=2;x.stroke()};
-  for(const c2 of (g.cp||[]).slice(0,12)){const i=Math.min(n-1,Math.round(c2.d/(g.km||1)*(n-1)));if(i>2&&i<n-3&&Math.abs(i-im)>n*.04)pin(i,c2.n.slice(0,8),"rgba(45,91,134,.85)")}
-  pin(im,`▲ ${fmt(g.max)}m`,"#e8336d");const fin=Math.hypot(G.X[0]-G.X[n-1],G.Y[0]-G.Y[n-1])<.3;pin(n-1,fin?"출발·도착":"도착","#14241d");if(!fin)pin(0,"출발","#1f8a5b");
-  // 현재 위치
-  const i=G.pos,a=P(G.X[i],G.Y[i],zf(g.e[i])),a0=P(G.X[i],G.Y[i],0);x.strokeStyle="rgba(20,36,29,.5)";x.setLineDash([3,3]);x.lineWidth=1.5;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a0[0],a0[1]);x.stroke();x.setLineDash([]);
-  x.fillStyle="#fff";x.beginPath();x.arc(a[0],a[1],7,0,7);x.fill();x.fillStyle="#e8336d";x.beginPath();x.arc(a[0],a[1],4.5,0,7);x.fill();
-  g3Hud()}
-function g3Loop(){if(!G3||G3.mode==="sat")return;if(G3.rot)G3.yaw+=.0035;g3Draw();G3.run=requestAnimationFrame(g3Loop)}
+  const pin=(i,txt,bg)=>{const a=P(G.X[i],G.Y[i],zf(g.e[i]));x.font="800 11px system-ui";const w=x.measureText(txt).width+10;x.fillStyle=bg;x.beginPath();x.roundRect?x.roundRect(a[0]-w/2,a[1]-26,w,18,6):x.rect(a[0]-w/2,a[1]-26,w,18);x.fill();x.fillStyle="#fff";x.textAlign="center";x.fillText(txt,a[0],a[1]-13);x.beginPath();x.arc(a[0],a[1],3.5,0,7);x.fill();x.strokeStyle="#e0311f";x.lineWidth=2;x.stroke()};
+  for(const p of G.pts.slice(1,-1).slice(0,12))if(Math.abs(p.i-im)>n*.03)pin(p.i,`${p.n.slice(0,8)} ${r1(g.d[p.i])}km`,"rgba(15,20,18,.85)");
+  pin(im,`▲ ${fmt(g.max)}m`,"#b0122a");const fin=Math.hypot(G.X[0]-G.X[n-1],G.Y[0]-G.Y[n-1])<.3;pin(n-1,fin?"출발·도착":"도착","rgba(15,20,18,.85)");if(!fin)pin(0,"출발","rgba(15,20,18,.85)");
+  const i=G.pos,a=P(G.X[i],G.Y[i],zf(g.e[i])),a0=P(G.X[i],G.Y[i],0);x.strokeStyle="rgba(255,255,255,.4)";x.setLineDash([3,3]);x.lineWidth=1.5;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a0[0],a0[1]);x.stroke();x.setLineDash([]);
+  x.fillStyle="rgba(255,255,255,.25)";x.beginPath();x.arc(a[0],a[1],12,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(a[0],a[1],7,0,7);x.fill();x.fillStyle="#e0311f";x.beginPath();x.arc(a[0],a[1],4.5,0,7);x.fill()}
+function g3Loop(ts){const G=G3;if(!G)return;const dt=G.lt&&ts?Math.min(100,ts-G.lt):0;G.lt=ts||0;const n=G.g.e.length;
+  if(G.play&&dt){G.t+=dt/1000*G.sp*(n-1)/Math.max(1,G.g.km);if(G.t>=n-1){G.t=n-1;G.play=false;g3Btn()}}
+  if(G.follow)g3Follow(0);else if(G.rot){if(G.mode==="plain")G.yaw+=.0035;else if(G.map&&G.map.loaded()&&!G.map.isMoving())G.map.setBearing(G.map.getBearing()+.06)}
+  if(G.play||G.li!==Math.round(G.t))g3Upd(0);if(G.mode==="plain")g3Draw();G.run=requestAnimationFrame(g3Loop)}
 function g3Close(fp){const el=$("#g3v");if(!el||el.hidden)return;if(G3){cancelAnimationFrame(G3.run);if(G3.map)try{G3.map.remove()}catch(e){}}G3=null;el.hidden=true;el.innerHTML="";if($("#sh").hidden&&$("#gpv").hidden)document.body.style.overflow="";if(!fp&&history.state&&history.state.g3)history.back()}
 (()=>{const pts=new Map();let pd0=0;
-  document.addEventListener("pointerdown",e=>{if(!G3||e.target.id!=="g3c"||G3.mode==="sat")return;e.target.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);G3.rot=false;const b=$('[data-g3="rot"]');if(b)b.setAttribute("aria-pressed","false");const tp=$("#g3tip");if(tp)tp.hidden=true;if(pts.size===2){const[a,b2]=[...pts.values()];pd0=Math.hypot(a[0]-b2[0],a[1]-b2[1])}});
-  document.addEventListener("pointermove",e=>{if(!G3||!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+  const tip=()=>{const tp=$("#g3tip");if(tp)tp.hidden=true};
+  document.addEventListener("pointerdown",e=>{if(!G3)return;if(e.target.id==="g3p"){e.target.setPointerCapture(e.pointerId);G3.seek=1;seek(e);return}if(e.target.id!=="g3c"||G3.mode==="sat")return;e.target.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);G3.rot=false;if(G3.follow){G3.follow=false;g3Btn()}tip();if(pts.size===2){const[a,b2]=[...pts.values()];pd0=Math.hypot(a[0]-b2[0],a[1]-b2[1])}});
+  const seek=e=>{const c=$("#g3p");if(!c||!G3)return;const r=c.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),km=f*G3.g.km,d=G3.g.d;let i=0;while(i<d.length-1&&d[i+1]<=km)i++;G3.t=i;G3.li=-1;g3Upd(1);if(G3.follow)g3Follow(1);tip()};
+  document.addEventListener("pointermove",e=>{if(!G3)return;if(G3.seek&&e.target.id==="g3p"){seek(e);return}if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pts.size===1){G3.yaw-=dx*.008;G3.pitch=Math.max(.05,Math.min(1.5,G3.pitch+dy*.006))}else if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd0){G3.zoom=Math.max(.5,Math.min(5,G3.zoom*d/pd0))}pd0=d}});
-  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pd0=0};document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+  const up=e=>{if(G3)G3.seek=0;pts.delete(e.pointerId);if(pts.size<2)pd0=0};document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
   document.addEventListener("wheel",e=>{if(!G3||e.target.id!=="g3c")return;e.preventDefault();G3.zoom=Math.max(.5,Math.min(5,G3.zoom*(e.deltaY<0?1.1:.9)))},{passive:false});
-  document.addEventListener("input",e=>{if(e.target.id==="g3r"&&G3){G3.pos=+e.target.value;if(G3.runner)G3.runner.setLngLat([G3.g.xy[G3.pos][1],G3.g.xy[G3.pos][0]]);if(G3.mode==="sat")g3Hud()}});
-  document.addEventListener("click",e=>{if(!G3)return;const b=e.target.closest("[data-g3],[data-g3ex],[data-g3m]");if(!b||!b.closest("#g3v"))return;
+  document.addEventListener("keydown",e=>{if(!G3)return;if(e.key==="Escape"){const s=$("#g3set");if(s&&!s.hidden){s.hidden=true;return}g3Close();return}if(e.target.id==="g3p"&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();const n=G3.g.e.length;G3.t=Math.max(0,Math.min(n-1,Math.round(G3.t)+(e.key==="ArrowRight"?1:-1)*Math.max(1,Math.round(n/100))));g3Upd(1)}});
+  document.addEventListener("click",e=>{if(!G3)return;const b=e.target.closest("[data-g3],[data-g3ex],[data-g3m],[data-g3sp]");if(!b||!b.closest("#g3v"))return;
     if(b.dataset.g3m){try{localStorage.setItem("plan2027g3m",b.dataset.g3m)}catch(er){}if(b.dataset.g3m==="sat"){if(G3.mode!=="sat")g3Sat()}else g3Mode("plain");return}
     if(b.dataset.g3ex){G3.ex=+b.dataset.g3ex;if(G3.map)G3.map.setTerrain({source:"dem",exaggeration:G3.ex*.75});b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));return}
-    const k=b.dataset.g3;if(k==="x")g3Close();else if(k==="rot"){G3.rot=!G3.rot;b.setAttribute("aria-pressed",String(G3.rot))}else if(k==="top"){G3.rot=false;const r2=$('[data-g3="rot"]');if(r2)r2.setAttribute("aria-pressed","false");G3.yaw=0;G3.pitch=1.5;if(G3.map)G3.map.easeTo({pitch:0,bearing:0,duration:800})}});
-  document.addEventListener("keydown",e=>{if(G3&&e.key==="Escape")g3Close()});addEventListener("resize",()=>{if(G3){g3Size();if(G3.map)G3.map.resize()}})})();
+    if(b.dataset.g3sp){G3.sp=+b.dataset.g3sp;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));return}
+    const k=b.dataset.g3;tip();
+    if(k==="x")g3Close();
+    else if(k==="play"){G3.play=!G3.play;if(G3.play){const n=G3.g.e.length;if(G3.t>=n-1){G3.t=0;G3.li=-1}if(!G3.follow){G3.follow=true;G3.rot=false;g3Follow(1)}}g3Btn()}
+    else if(k==="all"){if(G3.follow){G3.follow=false;G3.rot=!G3.play;if(G3.map&&G3.bb)G3.map.fitBounds(G3.bb,{padding:40,pitch:58,bearing:G3.map.getBearing(),duration:900});else{G3.pitch=.62;G3.zoom=1}}else{G3.follow=true;G3.rot=false;g3Follow(1)}g3Btn()}
+    else if(k==="set")g3Set();else if(k==="setx")$("#g3set").hidden=true;else if(k==="setok")g3SetSave()});
+  addEventListener("resize",()=>{if(G3){g3Size();if(G3.map)G3.map.resize();g3Upd(1)}})})();
 function gpBig(k){const g=GP[k];if(!g)return;$("#gpv").classList.remove("guide");const{r,ev}=gpRace(k);const el=$("#gpv"),W=Math.min(980,innerWidth-28),H=Math.max(220,Math.min(420,Math.round(W*.55)));
   el.innerHTML=`<div class="t"><h3>${esc(r?r.n:"")}<small>${esc(ev||"")} 고도표</small></h3><button type="button" class="x" id="gpx_x" aria-label="닫기">×</button></div>
   <div class="st"><div><b>${g.km}</b>km</div><div><b>${fmt(g.up)}</b>m 상승</div><div><b>${fmt(g.dn)}</b>m 하강</div><div><b>${fmt(g.max)}</b>m 최고점</div></div>
@@ -2331,6 +2414,7 @@ const GUIDE=`<div class="panel" id="guide"><h3>사용법</h3>
 <p class="g0">처음이라면 <b>대회 찾기</b>에서 대회를 골라 확정·예정·대기로 표시해 보세요. 고른 대회는 <b>내 시즌</b>에 모여요.</p>
 <dl class="ugd">
 <dt>내 시즌</dt><dd>고른 대회의 일정·고도표·완주 기록을 봐요. 대회를 누르면 코스, 필수장비 체크, 보급 계획, 날씨, 숙소·항공이 나와요. 종 아이콘은 참가 접수 알림이에요.</dd>
+<dt>3D 코스</dt><dd>고도표의 <b>3D</b>를 누르면 위성 지도 위에 코스가 떠요. <b>▶</b>를 누르면 러너가 코스를 따라 달리면서 거리·누적 상승·예상 시각을 보여줘요. 가파른 오르막일수록 진한 빨강, 급내리막은 파랑이에요. <b>⚙ 목표·컷오프</b>에 목표 완주 시간과 CP 컷오프 시각을 넣으면 CP마다 여유 시간을 알려줘요. 아래 고도표를 누르면 그 지점으로 이동해요.</dd>
 <dt>지난 대회</dt><dd>기록증 캡처나 시계 파일로 예전 대회를 남겨요. 대회마다 사진도 8장까지 넣을 수 있어요. 연도별로 보고, 파일을 넣으면 잘한 점·아쉬운 점도 알려줘요. 2027 대회를 완주·DNF로 바꾸면 여기에 자동으로 들어와요.</dd>
 <dt>대회 찾기</dt><dd><b>추천</b>을 누르면 최근 3년 대회 기록과 훈련을 분석해서 내년 대회를 골라줘요. 이름·지역으로 검색하고 국내·해외·UTMB·거리별로 걸러 봐요. 「캘린더」로 바꾸면 날짜별·1년 단위로 볼 수 있어요. 목록에 없는 대회는 직접 추가해요.</dd>
 <dt>훈련</dt><dd>운동 요약 화면 캡처를 올리면 기록이 자동으로 들어가요. 시계 활동 파일을 올리면 심박 분석을 받아요.</dd>
