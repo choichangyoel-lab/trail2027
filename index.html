@@ -185,6 +185,7 @@ mark{background:#e8336d33;color:inherit;border-radius:3px}
 .pf-f input.filled{border:2px solid var(--amb)}
 .pf-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pf-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .pf-cs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}.pf-cs>span{width:100%;font-size:12px;font-weight:700;color:var(--mute)}.pf-cs button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--ink);text-align:left;min-height:40px}.pf-cs button small{display:block;font-weight:500;font-size:11px;color:var(--mute)}.pf-cs button.on{border-color:var(--rib);background:color-mix(in srgb,var(--rib) 8%,var(--card))}.pf-cat{font-size:13px;margin:0 0 8px}.pf-cat small{color:var(--mute);margin-left:4px}
+.pgr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 10px}.pgr b{font-size:14px}.pgr .gbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 6px}.pgr .gbar i{display:block;height:100%}.pgr table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}.pgr th{font-weight:600;color:var(--mute);font-size:11px;text-align:right;padding:3px 2px}.pgr th:first-child,.pgr td:first-child{text-align:left}.pgr td{text-align:right;padding:5px 2px;border-top:1px solid var(--line);white-space:nowrap}.pgr .ch{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}.pgr .up{color:#c0392b}.pgr .dn{color:#2f7a4a}.pgr p{margin:6px 0 0;font-size:13.5px;line-height:1.5}.pgr small{display:block;color:var(--mute);font-size:11.5px;margin-top:6px}
 .pf-an{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 10px}.pf-an b{font-size:14px}.pf-an p{margin:6px 0 0;font-size:13.5px;line-height:1.5}.pf-an small{display:block;color:var(--mute);font-size:11.5px;margin-top:6px}
 .pf-b{display:flex;gap:8px;margin-top:4px}.pf-b button{min-height:48px;border-radius:12px;font-weight:800;font-size:15px}.pf-b .sv{flex:1;background:var(--forest,#123128);color:#fff}.pf-b .del{padding:0 18px;color:var(--bad);border:1.5px solid var(--line);background:var(--card)}
 .ugd{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;line-height:1.55}
@@ -1026,7 +1027,7 @@ function pastOpen(id,auto){
   <div class="pp" id="pfph"></div>
   <div class="pp" id="pfvid"></div>
   <button type="button" class="p3d shbtn" data-sh="open">🎬 쇼츠 영상 만들기<small>사진·영상·음악으로 세로 영상</small></button>
-  <div id="pfan">${pAnHTML(PED.an)}${p3dBtn()}</div>
+  <div id="pfan">${pAnHTML(PED.an)}${pGrHTML()}${p3dBtn()}</div>
   <div class="pf-b">${x?`<button type="button" class="del" data-pfx="del">삭제</button>`:""}<button type="button" class="sv" data-pfx="save">저장</button></div></div>`;
   o.hidden=false;document.body.style.overflow="hidden";if(!(history.state&&history.state.pf))history.pushState({v:view,pf:1},"");PED._ps=ppSig();PED._d=0;ppBox();pvBox();pfCat();pfCourses();
   if(auto==="file"){const u=o.querySelector(".pf-up");if(u){u.classList.add("hl");setTimeout(()=>u.classList.remove("hl"),1600)}}
@@ -1072,10 +1073,29 @@ async function pfFile(f){
   try{const src=await hraParse(f,1);if(!PED)return;PSRC=src;PTK=null;try{PTK=trkBuild(src)}catch(er){}const an=pastAn(src);PED.an=an;const put=[];
     if(pfSet("pf-km",r1(an.dist/1000)))put.push("거리");if(pfSet("pf-el",Math.round(an.gain)))put.push("상승");if(pfSet("pf-t",hms2(an.dur/3600)))put.push("기록");
     const e=$("#pf-d");if(e&&e.value===iso(today())&&src.date){e.value=src.date;put.push("날짜")}
-    $("#pfan").innerHTML=pAnHTML(an)+p3dBtn();pfCat();pfMsg(`파일을 분석했어요${put.length?` · 채운 칸: <b>${put.join(" · ")}</b>`:""}`)}
+    $("#pfan").innerHTML=pAnHTML(an)+pGrHTML()+p3dBtn();pfCat();pfMsg(`파일을 분석했어요${put.length?` · 채운 칸: <b>${put.join(" · ")}</b>`:""}`)}
   catch(e){if(e&&e.crs){try{const g=parseGPX(await f.text());if(!PED)return;PSRC=null;PTK={...g,tr:1,crs:1,hr:null,s0:360,cp:g.cp||[]};const put=[];if(pfSet("pf-km",r1(g.km)))put.push("거리");if(pfSet("pf-el",g.up))put.push("상승");
-      $("#pfan").innerHTML=pAnHTML(PED.an)+p3dBtn();pfCat();pfMsg(`대회 <b>코스 GPX</b>예요. 시간 기록이 없어서 구간별 분석은 못 하지만, 고도표와 3D는 <b>완주 기록 시간</b>으로 페이스를 나눠서 보여줘요${put.length?` · 채운 칸: <b>${put.join(" · ")}</b>`:""}`);return}catch(e2){}}
+      $("#pfan").innerHTML=pAnHTML(PED.an)+pGrHTML()+p3dBtn();pfCat();pfMsg(`대회 <b>코스 GPX</b>예요. 시간 기록이 없어서 구간별 분석은 못 하지만, 고도표와 3D는 <b>완주 기록 시간</b>으로 페이스를 나눠서 보여줘요${put.length?` · 채운 칸: <b>${put.join(" · ")}</b>`:""}`);return}catch(e2){}}
     pfMsg(esc(e&&e.message?e.message:"파일을 읽지 못했어요. GPX·TCX·FIT 파일인지 확인하세요"))}}
+const GRB=[{n:"급오르막",lo:15,c:"#b3121a",u:1},{n:"오르막",lo:5,c:"#ff6a4d",u:1},{n:"평지",lo:-5,c:"#b9c2bd"},{n:"내리막",lo:-15,c:"#6fa6ee",u:-1},{n:"급내리막",lo:-1e9,c:"#2f63c4",u:-1}];
+function gapF(g){g=Math.max(-40,Math.min(40,g));return g>=0?1+.03*g+.0013*g*g:1+.03*g+.0018*g*g}
+function pGrade(g){if(!g||g.crs||!g.d||!g.e||!g.tm||g.d.length<30)return null;const N=g.d.length,km=g.d[N-1];if(km<2)return null;
+  const st=Math.max(1,Math.round(.2/(km/(N-1)))),B=GRB.map(b=>({...b,km:0,t:0,v:0,eq:0,h:[[0,0],[0,0]]})),mid=km/2;let stop=0,skm=0,EQ=0,TT=0;
+  for(let i=0;i+st<N;i+=st){const j=i+st,dd=g.d[j]-g.d[i],de=g.e[j]-g.e[i],dt=g.tm[j]-g.tm[i];if(dd<=.02||dt<=0)continue;const v=dd/(dt/3600);if(v>25)continue;if(v<1.2){stop+=dt;skm+=dd;continue}
+    const gr=de/(dd*1000)*100,b=B.find(x=>gr>=x.lo),eq=dd*gapF(gr);b.km+=dd;b.t+=dt;b.v+=Math.abs(de);b.eq+=eq;EQ+=eq;TT+=dt;const hh=(g.d[i]+g.d[j])/2<mid?0:1;b.h[hh][0]+=dd;b.h[hh][1]+=dt}
+  if(TT<600)return null;const AE=EQ/TT,K=B.reduce((s,b)=>s+b.km,0);
+  for(const b of B){b.sh=b.km/K;b.pace=b.km?b.t/60/b.km:0;b.vs=b.t&&b.u?b.v/(b.t/3600):0;b.rel=b.t?(b.eq/b.t)/AE:0;const[[k1,t1],[k2,t2]]=b.h;b.ch=k1>=.5&&k2>=.5?((t2/k2)/(t1/k1)-1)*100:null}
+  const M=B.filter(b=>b.sh>=.08&&b.km>=.8),T=[];
+  if(M.length>=2){const s=[...M].sort((a,b)=>b.rel-a.rel),hi=s[0],lo=s[s.length-1];if(hi.rel-lo.rel>=.12){T.push(["g",`경사를 감안하면 ${hi.n}이 가장 강했어요`]);T.push(["b",`${lo.n}에서 상대적으로 시간을 가장 많이 잃었어요 · ${lo.u===1?"오르막 파워하이킹·계단 훈련":lo.u===-1?"다운힐 연습·대퇴사두 근력":"평지 템포런"} 추천`])}else T.push(["g","오르막·평지·내리막을 고르게 잘 달렸어요"])}
+  const cs=B.filter(b=>b.ch!=null&&b.sh>=.08).sort((a,b)=>b.ch-a.ch);if(cs[0]&&cs[0].ch>=20)T.push(["b",`후반 ${cs[0].n} 페이스가 ${Math.round(cs[0].ch)}% 느려졌어요`]);
+  if(stop>=180)T.push(["i",`멈춘 시간 약 ${Math.round(stop/60)}분 (보급소·휴식 등, 페이스 계산에서 뺐어요)`]);
+  return{B,T,stop,skm}}
+const fPace=m=>{if(!m||!isFinite(m))return"–";if(m>=60)return"60′+";const s=Math.round(m*60);return`${Math.floor(s/60)}′${String(s%60).padStart(2,"0")}″`};
+function pGrHTML(){const g=PTK||(PED&&PTRK[PED.id]);let r=null;try{r=pGrade(g)}catch(e){}if(!r)return"";const K=r.B.reduce((s,b)=>s+b.km,0)+(r.skm||0),ok=+(($("#pf-km")||{}).value||0),sc=ok&&K&&ok/K>.7&&ok/K<1.3&&Math.abs(ok/K-1)>.03?ok/K:1;const B=r.B.filter(b=>b.km>=.05).map(b=>({...b,km:b.km*sc,pace:b.pace/sc}));
+  return `<div class="pgr"><b>업힐·다운힐 페이스</b><div class="gbar">${B.map(b=>`<i style="width:${(b.sh*100).toFixed(1)}%;background:${b.c}" title="${b.n} ${Math.round(b.sh*100)}%"></i>`).join("")}</div>
+  <table><tr><th>구간</th><th>거리</th><th>페이스</th><th>오르내림</th><th>후반</th></tr>${B.map(b=>`<tr><td><span class="ch" style="background:${b.c}"></span>${b.n}</td><td>${b.km.toFixed(1)}km <small style="display:inline;color:var(--mute)">${Math.round(b.sh*100)}%</small></td><td>${fPace(b.pace)}</td><td>${b.u?`${b.u>0?"↑":"↓"}${Math.round(b.vs)}m/h`:"–"}</td><td>${b.ch==null?"–":`<span class="${b.ch>=5?"up":b.ch<=-5?"dn":""}">${b.ch>0?"+":b.ch<0?"−":""}${Math.abs(Math.round(b.ch))}%</span>`}</td></tr>`).join("")}</table>
+  ${r.T.map(([k,s])=>`<p>${k==="g"?"👍":k==="b"?"👎":"⏸"} ${esc(s)}</p>`).join("")}<small>${sc!==1?`GPS 거리를 기록 거리 ${ok}km에 맞춰 보정했어요 · `:""}오르막 ±5%·급경사 ±15% 기준 · 페이스는 1km당 시간 · '후반'은 후반부 같은 경사에서 얼마나 느려졌는지(+)·빨라졌는지(−)예요</small></div>`}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="pf-km"){const o=document.querySelector("#pfan .pgr");if(o){const h=pGrHTML();if(h)o.outerHTML=h}}});
 function pastAn(src){
   const P=src.P,N=P.length,dist=P[N-1].d,dur=P[N-1].t-P[0].t;let gain=0,le=P[0].es;
   for(const p of P)if(p.es!=null&&le!=null){const de=p.es-le;if(Math.abs(de)>=2){if(de>0)gain+=de;le=p.es}}else if(p.es!=null)le=p.es;
@@ -2882,7 +2902,7 @@ const GUIDE=`<div class="panel" id="guide"><h3>사용법</h3>
 <dt>지난 대회</dt><dd>기록은 고치는 대로 자동 저장돼요. 뒤로가기나 ×로 닫아도 마지막 내용이 남아요. 기록증 캡처나 시계 파일로 예전 대회를 남겨요. 대회마다 사진도 8장까지 넣을 수 있어요. 연도별로 보고, 파일을 넣으면 잘한 점·아쉬운 점도 알려줘요. 2027 대회를 완주·DNF로 바꾸면 여기에 자동으로 들어와요.</dd>
 <dt>대회 찾기</dt><dd><b>추천</b>을 누르면 최근 3년 대회 기록과 훈련을 분석해서 내년 대회를 골라줘요. 이름·지역으로 검색하고 국내·해외·UTMB·거리별로 걸러 봐요. 「캘린더」로 바꾸면 날짜별·1년 단위로 볼 수 있어요. 목록에 없는 대회는 직접 추가해요.</dd>
 <dt>훈련</dt><dd>운동 요약 화면 캡처를 올리면 기록이 자동으로 들어가요. 시계 활동 파일을 올리면 심박 분석을 받아요.</dd>
-<dt>코스 비교</dt><dd>코스를 2개 이상 골라 거리·고도·경사를 나란히 비교해요. GPX를 넣은 코스는 고도표가 겹쳐서 나와요. 「진행 %」로 바꾸면 길이가 다른 코스도 같은 폭으로 비교할 수 있어요.</dd>
+<dt>업힐·다운힐 페이스</dt><dd>지난 대회에 내 기록 GPX·FIT를 넣으면 <b>대회 돌아보기</b> 아래에 급오르막·오르막·평지·내리막·급내리막별 거리, 1km당 페이스, 시간당 오르내린 높이, 후반에 얼마나 느려졌는지가 나와요. 경사를 감안해 가장 강했던 구간과 약했던 구간도 알려줘요. 보급소처럼 멈춘 시간은 페이스 계산에서 빼요. 시간이 없는 코스 GPX로는 볼 수 없어요.</dd><dt>코스 비교</dt><dd>코스를 2개 이상 골라 거리·고도·경사를 나란히 비교해요. GPX를 넣은 코스는 고도표가 겹쳐서 나와요. 「진행 %」로 바꾸면 길이가 다른 코스도 같은 폭으로 비교할 수 있어요.</dd>
 <dt>백업</dt><dd>계획은 이 폰에만 저장돼요. 폰을 바꾸기 전에 <b>백업 복사</b>를 눌러 카톡 '나와의 채팅'에 붙여넣어 두세요.</dd>
 </dl><button type="button" class="btn" id="cmre">화면 안내 다시 보기</button></div>`;
 function render(){
