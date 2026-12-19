@@ -2297,8 +2297,10 @@ let SHA=null;
 function shHearLbl(){return SHA?(SHA.load?"불러오는 중… (누르면 취소)":"■ 멈추기"):"▶ 미리 듣기"}
 function shHearBtn(){document.querySelectorAll('#shv [data-sh="hear"]').forEach(b=>{b.textContent=shHearLbl();b.setAttribute("aria-pressed",String(!!SHA))})}
 function shHearStop(){const m=SHA;SHA=null;if(m){m.cancel=1;clearTimeout(m.to);if(m.a){try{m.a.pause();m.a.removeAttribute("src");m.a.load()}catch(e){}}if(m.u)URL.revokeObjectURL(m.u)}shHearBtn()}
+async function shBuf(ctx){if(SH.mu==="none")return null;let ab;if(SH.mu==="my"){const m=await shMyLoad();if(!m)return null;ab=m.buf.slice(0)}else{const b=BGM.find(z=>z.k===SH.mu)||BGM[0];const r=await fetch(`bgm_${b.k}.mp3`);if(!r.ok)throw new Error("음악 파일을 받지 못했어요");ab=await r.arrayBuffer()}return await ctx.decodeAudioData(ab)}
+function shHs(buf,total){if(SH.mu==="my"){const n=buf.length,ch=buf.getChannelData(0),hop=Math.round(buf.sampleRate/10),r=[];for(let i=0;i<n;i+=hop){let s=0;for(let j=i;j<Math.min(n,i+hop);j+=8)s+=ch[j]*ch[j];r.push(s)}const W2=Math.min(r.length,Math.round(total*10));let best=0,bi=0,acc=0;for(let i=0;i<r.length;i++){acc+=r[i];if(i>=W2)acc-=r[i-W2];if(i>=W2-1&&acc>best){best=acc;bi=i-W2+1}}return Math.max(0,Math.min(bi/10,buf.duration-total-.5))}const b=BGM.find(z=>z.k===SH.mu);return Math.max(0,Math.min(b?b.hs:0,buf.duration-total-.5))}
 function shHear(){if(SHA){shHearStop();return}if(!SH||SH.mu==="none")return;let u,hs=0,my=0;
-  if(SH.mu==="my"){if(!SHMY){toast("내 노래를 먼저 골라 주세요");return}u=URL.createObjectURL(new Blob([SHMY.buf],{type:"audio/mpeg"}));my=1}else{const b=BGM.find(z=>z.k===SH.mu)||BGM[0];u=`bgm_${b.k}.mp3`;hs=b.hs}
+  if(SH.mu==="my"){if(!SHMY){shMyLoad().then(m=>{if(m)shHear();else toast("내 노래를 먼저 골라 주세요")}).catch(()=>toast("내 노래를 먼저 골라 주세요"));return}u=URL.createObjectURL(new Blob([SHMY.buf],{type:"audio/mpeg"}));my=1}else{const b=BGM.find(z=>z.k===SH.mu)||BGM[0];u=`bgm_${b.k}.mp3`;hs=b.hs}
   const a=new Audio(),me=SHA={a,u:my?u:null,load:1,k:SH.mu};a.preload="auto";a.muted=true;a.src=u;shHearBtn();
   const fail=e=>{if(SHA===me){shHearStop();toast("노래를 재생하지 못했어요. 인터넷 연결을 확인해 주세요")}};
   a.play().catch(e=>{if(e&&e.name==="AbortError")return;fail(e)});a.onerror=fail;
@@ -2369,7 +2371,7 @@ async function shGo(){if(!SH||SH.busy)return;const st=$("#shst"),msg=h=>{if(st)s
       if(r.noAudio)toast("이 폰은 영상에 음악을 넣지 못해서 음악 없이 만들었어요");if(SH.prev){URL.revokeObjectURL(SH.prev.url);SH.prev=null}SH.out={url:URL.createObjectURL(r.blob),blob:r.blob,webm:false,ext:"mp4",name:info.name};SH.busy=0;SH.rec=null;shUI();
       const okA=await shAlbumAdd("r:"+SH.rid,{blob:r.blob,thumb:r.thumb,ext:"mp4",dur:P.total,at:Date.now(),name:info.name});if(okA){pvBox();const e2=$("#shst");if(e2)e2.insertAdjacentHTML("afterbegin",`<p class="shok">✓ 이 대회의 <b>만든 영상</b>에 자동으로 저장했어요</p>`)}const v2=$("#shv .shvid");if(v2)v2.scrollIntoView({block:"center"});return}
     const stream=cv.captureStream(30);
-    ctx=new (window.AudioContext||window.webkitAudioContext)();let buf=null;try{buf=await shBuf(ctx)}catch(e){toast(e.message)}
+    ctx=new (window.AudioContext||window.webkitAudioContext)();try{await ctx.resume()}catch(e){}let buf=null;try{buf=await shBuf(ctx)}catch(e){toast(e.message)}
     if(buf){const dst=ctx.createMediaStreamDestination(),s=ctx.createBufferSource(),gn=ctx.createGain();s.buffer=buf;s.connect(gn);gn.connect(dst);const t0=ctx.currentTime+.15;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(1,t0+.4);gn.gain.setValueAtTime(1,t0+P.total-2);gn.gain.linearRampToValueAtTime(0,t0+P.total);s.start(t0,shHs(buf,P.total));SH.asrc=s;dst.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}
     try{if(navigator.wakeLock)wl=await navigator.wakeLock.request("screen")}catch(e){}
     const ch=[],rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6,audioBitsPerSecond:160e3});SH.rec=rec;rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};const done=new Promise(ok=>rec.onstop=ok);
@@ -2450,7 +2452,7 @@ async function yrGo(){if(!SH||SH.busy)return;const msg=h=>{const e=$("#shst");if
       if(r.noAudio)toast("이 폰은 영상에 음악을 넣지 못해서 음악 없이 만들었어요");if(SH.prev){URL.revokeObjectURL(SH.prev.url);SH.prev=null}SH.out={url:URL.createObjectURL(r.blob),blob:r.blob,webm:false,ext:"mp4",name:`${SH.yr}_시즌`};SH.busy=0;SH.rec=null;
       const okA=await shAlbumAdd("yr:"+SH.yr,{blob:r.blob,thumb:r.thumb,ext:"mp4",dur:P.total,at:Date.now(),name:`${SH.yr} 시즌`});SH.alb=await shAlbumHTML("yr:"+SH.yr,`${SH.yr} 시즌 영상`);yrUI();if(okA){const e2=$("#shst");if(e2)e2.insertAdjacentHTML("afterbegin",`<p class="shok">✓ <b>${SH.yr} 시즌 영상</b>에 자동으로 저장했어요</p>`)}const v2=$("#shv .shvid");if(v2)v2.scrollIntoView({block:"center"});return}
     const stream=cv.captureStream(30);
-    ctx=new (window.AudioContext||window.webkitAudioContext)();let buf=null;try{buf=await shBuf(ctx)}catch(e){toast(e.message)}
+    ctx=new (window.AudioContext||window.webkitAudioContext)();try{await ctx.resume()}catch(e){}let buf=null;try{buf=await shBuf(ctx)}catch(e){toast(e.message)}
     if(buf){const dst=ctx.createMediaStreamDestination(),s=ctx.createBufferSource(),gn=ctx.createGain();s.buffer=buf;s.loop=buf.duration<P.total+2;s.connect(gn);gn.connect(dst);const t0=ctx.currentTime+.15;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(1,t0+.4);gn.gain.setValueAtTime(1,t0+P.total-2.5);gn.gain.linearRampToValueAtTime(0,t0+P.total);s.start(t0,s.loop?0:shHs(buf,P.total));SH.asrc=s;dst.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}
     try{if(navigator.wakeLock)wl=await navigator.wakeLock.request("screen")}catch(e){}
     const ch=[],rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6,audioBitsPerSecond:160e3});SH.rec=rec;rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};const done=new Promise(ok=>rec.onstop=ok);
